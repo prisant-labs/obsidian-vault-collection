@@ -17,13 +17,24 @@ Each tier is written to <out>/scale-<size>/ (default <out> is testing/).
 """
 
 import os
+import re
 import sys
+import json
 import random
 import shutil
+import hashlib
 import zipfile
 import argparse
 import datetime
 from collections import Counter
+
+# Version of this generator. Bump on any change that alters generated output or
+# the manifest schema. Recorded in each vault's manifest.json as generatorVersion.
+GENERATOR_VERSION = "1.0.0"
+
+# SemVer of the generated vaults themselves. Recorded as vaultVersion and used
+# to name release zips (testing-<tier>-v<vaultVersion>.zip).
+VAULT_VERSION = "0.1.0"
 
 # --------------------------------------------------------------------------
 # Tag pools: each list targets a specific edge case a tag parser must handle.
@@ -181,7 +192,8 @@ def note_body(title, hexv, extra=None):
 
 def write_note(path, title, tags, hexv, extra=None):
     content = frontmatter(tags) + "\n\n" + note_body(title, hexv, extra) + "\n"
-    with open(path, "w", encoding="utf-8") as fh:
+    # newline="\n" forces LF on every platform so regeneration stays byte-identical.
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(content)
 
 
@@ -223,7 +235,8 @@ ORPHAN_WORDS = [
 
 def generate_vault(target, out_root, seed):
     """Generate one vault of `target` notes under out_root/scale-<target>."""
-    random.seed(seed + target)  # per-tier seed keeps tiers independent yet reproducible
+    tier_seed = seed + target  # per-tier seed keeps tiers independent yet reproducible
+    random.seed(tier_seed)
     name = f"scale-{target}"
     root = os.path.join(out_root, name)
     if os.path.exists(root):
@@ -313,39 +326,162 @@ def generate_vault(target, out_root, seed):
         count += 1
 
     # --- a template (curation plugins usually exclude these) ---
-    with open(os.path.join(root, "06-Templates", "note-template.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(root, "06-Templates", "note-template.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("---\ntags:\n  - {{tag}}\n---\n\n# {{title}}\n\n#template\n")
 
-    stats = tag_census(root)
-    write_readme(root, name, target, alloc, paths, stats)
-    return name, root, count, stats
+    stats = census_vault(root)
+    manifest = write_manifest(root, target, tier_seed, stats)
+    write_readme(root, name, target, alloc, paths, stats, manifest)
+    return name, root, count, stats, manifest
 
 
-def tag_census(root):
-    """Count tag tokens from frontmatter and inline body for the README stats."""
-    import re
-    tc = Counter()
-    for dp, _, files in os.walk(root):
-        for fn in files:
-            if not fn.endswith(".md"):
+# --------------------------------------------------------------------------
+# Census + answer-key manifest.
+#
+# The census is the single source of truth for the four counted manifest fields
+# and for the README stats. It is deliberately reused by CI (verify_manifests.py
+# imports these functions rather than reimplementing them), so the definitions
+# here ARE the schema. Two files are excluded from the census by name:
+#   - note-template.md: a template scaffold, not a real note.
+#   - README.md: the vault's own generated documentation, not a note. It is also
+#     written AFTER the census runs, so excluding it by name keeps the
+#     generator-time count equal to the verify-time count (when README exists).
+# --------------------------------------------------------------------------
+
+CENSUS_EXCLUDE = {"note-template.md", "README.md"}
+
+# Frontmatter block and its list items ("  - tag").
+_FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---", re.S)
+_FRONTMATTER_TAG_RE = re.compile(r"-\s+([\w/\-]+)")
+# Obsidian-faithful inline tag: "#tag" NOT glued to a preceding non-space char.
+# The negative lookbehind drops URL fragments (docs#frag) and code-span fragments
+# (color:#fff), which is how Obsidian itself avoids parsing them as tags.
+_INLINE_TAG_RE = re.compile(r"(?<!\S)#([\w/\-]+)")
+# Naive tag: any "#token", including the deliberate false positives.
+_NAIVE_TAG_RE = re.compile(r"#([\w/\-]+)")
+# Inline code spans, stripped before inline-tag matching so code fragments cannot
+# register as tags even if a future body places one after whitespace.
+_CODE_SPAN_RE = re.compile(r"`[^`\n]*`")
+# Wikilink target: the text inside [[ ]].
+_WIKILINK_RE = re.compile(r"\[\[([^\]\n]+?)\]\]")
+
+
+def _registers_as_tag(token):
+    """Obsidian rule: a tag must contain at least one non-numerical character.
+    So #2024 and all-digit hex like #123456 do NOT register, while #FF5733 and
+    #a DO. Any letter, '/', '-', '_' or non-ASCII char counts as non-numerical."""
+    return any(not ch.isdigit() for ch in token)
+
+
+def census_vault(root):
+    """Walk the vault deterministically and compute every derived statistic.
+
+    Returns a dict:
+      note_count   - number of .md notes (excludes note-template.md, README.md).
+      link_count   - total [[wikilink]] occurrences across those notes.
+      display      - Counter of README-facing tokens: frontmatter tags plus
+                     Obsidian-faithful inline tags (glued URL/code fragments
+                     excluded). Used for README stats and for expectedTagCount.
+      raw          - set of naive-regex tokens (frontmatter tags plus every
+                     "#token" in bodies, including deliberate false positives).
+    """
+    display = Counter()
+    raw = set()
+    note_count = 0
+    link_count = 0
+    # Sorting dirs and files makes traversal order stable across platforms, so
+    # most_common tie-breaks resolve identically everywhere.
+    for dp, dirs, files in os.walk(root):
+        dirs.sort()
+        for fn in sorted(files):
+            if not fn.endswith(".md") or fn in CENSUS_EXCLUDE:
                 continue
-            txt = open(os.path.join(dp, fn), encoding="utf-8").read()
-            fm = re.search(r"^---\n(.*?)\n---", txt, re.S)
+            note_count += 1
+            with open(os.path.join(dp, fn), encoding="utf-8") as fh:
+                txt = fh.read()
+            fm = _FRONTMATTER_RE.search(txt)
             if fm:
-                for m in re.findall(r"-\s+([\w/\-]+)", fm.group(1)):
-                    tc[m] += 1
-            body = txt[fm.end():] if fm else txt
-            for m in re.findall(r"(?<!\S)#([\w/\-]+)", body):
-                tc[m] += 1
-    return tc
+                for m in _FRONTMATTER_TAG_RE.findall(fm.group(1)):
+                    display[m] += 1
+                    raw.add(m)
+                body = txt[fm.end():]
+            else:
+                body = txt
+            code_stripped = _CODE_SPAN_RE.sub(" ", body)
+            for m in _INLINE_TAG_RE.findall(code_stripped):
+                display[m] += 1
+            for m in _NAIVE_TAG_RE.findall(body):
+                raw.add(m)
+            link_count += len(_WIKILINK_RE.findall(body))
+    return dict(display=display, raw=raw, note_count=note_count, link_count=link_count)
 
 
-def write_readme(root, name, target, alloc, paths, tc):
+def generation_config(size, tier_seed):
+    """Stable, JSON-serializable view of everything that affects generated output.
+    Serialized and hashed into the manifest configHash so a change in generation
+    parameters is detectable independent of the generatorVersion string."""
+    return {
+        "generatorVersion": GENERATOR_VERSION,
+        "seed": tier_seed,
+        "size": size,
+        "structure": {
+            "TOP": TOP,
+            "SUB": SUB,
+            "DEEP": DEEP,
+            "HIER": HIER,
+            "CLEAN": CLEAN,
+            "MISSPELLED": MISSPELLED,
+            "UNICODE": UNICODE,
+            "NUMERIC": NUMERIC,
+            "SINGLE_CHAR": SINGLE_CHAR,
+            "URL_LINES": URL_LINES,
+            "FILLER": FILLER,
+            "ORPHAN_WORDS": ORPHAN_WORDS,
+            "HOT_TAG": HOT_TAG,
+            "hex_pool": {"n_valid": 120, "n_numeric": 30},
+        },
+    }
+
+
+def config_hash(size, tier_seed):
+    """sha256 hex of the stable, sorted serialization of the generation config."""
+    blob = json.dumps(generation_config(size, tier_seed),
+                      sort_keys=True, ensure_ascii=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def build_manifest(size, tier_seed, stats):
+    """Assemble the answer-key manifest dict from a census result."""
+    expected = {t for t in stats["display"] if _registers_as_tag(t)}
+    return {
+        "noteCount": stats["note_count"],
+        "expectedTagCount": len(expected),
+        "rawRegexTagCount": len(stats["raw"]),
+        "linkCount": stats["link_count"],
+        "seed": tier_seed,
+        "generatorVersion": GENERATOR_VERSION,
+        "configHash": config_hash(size, tier_seed),
+        "vaultVersion": VAULT_VERSION,
+    }
+
+
+def write_manifest(root, size, tier_seed, stats):
+    """Write manifest.json (LF, sorted keys) and return the manifest dict."""
+    manifest = build_manifest(size, tier_seed, stats)
+    with open(os.path.join(root, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(manifest, indent=2, ensure_ascii=True, sort_keys=True) + "\n")
+    return manifest
+
+
+def write_readme(root, name, target, alloc, paths, stats, manifest):
+    tc = stats["display"]
     valid_hex = sum(1 for t in tc if len(t) == 6 and all(c in "0123456789ABCDEFabcdef" for c in t) and any(c.isalpha() for c in t))
     hier = sum(1 for t in tc if "/" in t)
     numeric = sum(1 for t in tc if t.isdigit())
     single = sum(1 for t in tc if len(t) == 1)
-    top = tc.most_common(3)
+    # Deterministic tie-break: sort by descending count, then token, so equal
+    # counts never swap positions based on filesystem walk order.
+    top = sorted(tc.items(), key=lambda kv: (-kv[1], kv[0]))[:3]
     top_str = ", ".join(f"#{k} ({v})" for k, v in top)
 
     readme = f"""# {name}
@@ -353,15 +489,37 @@ def write_readme(root, name, target, alloc, paths, tc):
 Synthetic Obsidian vault sized at ~{target} notes, built to test tag-curation
 (and general) plugins. Part of the tiered scale testing vaults (20 / 200 / 2000 / 20000).
 
+## What this vault is
+This is deterministic, synthetic content: not real notes. It exists so a plugin
+(especially a tag-parsing or tag-curation plugin) has a fixed, known input to run
+against, with a machine-readable answer key in manifest.json. Every file here is
+output of scripts/generate_tester_vaults.py; nothing is hand-authored, and the
+vault is regenerated rather than edited.
+
 ## At a glance
 - Target note count: ~{target}
+- Notes (excludes template and this README): {manifest['noteCount']}
 - Folders: {len(paths)} (including deep nesting)
-- Unique tag tokens (incl. deliberate false positives): {len(tc)}
+- Expected tag count (Obsidian metadataCache semantics): {manifest['expectedTagCount']}
+- Raw regex tag count (naive scan, incl. false positives): {manifest['rawRegexTagCount']}
+- Wikilinks (total): {manifest['linkCount']}
+- Unique display tokens (frontmatter + inline, no glued fragments): {len(tc)}
 - Hierarchical tag tokens present: {hier}
 - Valid hex-color tags present: {valid_hex}
 - Pure-numeric tokens present: {numeric}
 - Single-character tokens present: {single}
 - Most frequent tags: {top_str}
+
+## Scaffolding and folder overview
+The same folder shape is used at every scale tier, so a given relative path means
+the same thing at 20 notes and at 20000.
+- 00-Inbox, 01-Projects, 02-Areas, 03-Resources, 04-Daily, 05-Meetings,
+  06-Literature, 07-People, 08-Archive: ordinary PARA-style content areas, with
+  nested subfolders and a few deliberately deep paths.
+- 06-Templates: a single template note that curation tools are expected to exclude.
+- 09-EdgeCases: the tag-parsing edge cases, in five subfolders - hex, numeric,
+  single-char, urls, orphans.
+- Misc and Junk, _attachments: catch-all and attachment folders a real vault grows.
 
 ## Note composition
 Each note has YAML frontmatter tags plus a richer body: a heading, 3-5
@@ -387,21 +545,45 @@ sample. Roughly 30% of notes also carry a misspelled tag.
 - Orphan tags: each used in exactly one note
 - A template note in 06-Templates/ that curation tools usually exclude
 
-## Important parser note
-In Obsidian, purely numeric tags (#2024) and all-digit hex (#123456) do NOT
-register as tags, while hex-with-letters (#FF5733) and single chars (#a) DO.
-The unique-token count above includes intentional false positives so you can
-verify whether your plugin matches Obsidian's metadata cache or its own regex.
+## How to use it
+- Open as a vault: in Obsidian choose "Open folder as vault" and select this
+  folder. Larger tiers take longer to index on first open.
+- Pull just this folder with degit, without cloning the whole repository:
+  `npx degit prisant-labs/obsidian-vault-collection/testing/{name}`
+- Or download the release zip `testing-{name}-v{manifest['vaultVersion']}.zip`
+  from the GitHub Release and unzip it; it unpacks straight to this vault folder.
 
-## Usage
-Unzip, then in Obsidian choose "Open folder as vault" and select this folder.
-Larger tiers take longer to index on first open.
+## Context primer and parser caveat
+This vault deliberately plants tokens on both sides of Obsidian's tag rule. In
+Obsidian, a tag must contain at least one non-numerical character: purely numeric
+tags (#2024) and all-digit hex (#123456) do NOT register, while hex-with-letters
+(#FF5733) and single chars (#a) DO. URL fragments (docs#installation) and code
+spans (`color:#fff`) are not tags either. manifest.json records both counts:
+expectedTagCount (what Obsidian's metadataCache registers) and rawRegexTagCount
+(what a naive #token scan matches). Assert your plugin against expectedTagCount;
+the gap between the two is exactly the false positives this vault plants.
+
+Source note: the Obsidian tag rule stated above is drawn from Obsidian Help and
+recorded in this project's verified-facts table; it is not asserted from memory.
+The counts in this README and in manifest.json are computed by the generator and
+recomputed by CI, so they stay honest against the content.
+
+## Version and changelog
+- vaultVersion: {manifest['vaultVersion']}
+- generatorVersion: {manifest['generatorVersion']}
+- Obsidian version tested against: not verified in-app (generated content) (DATE-TODO)
+
+### {manifest['vaultVersion']} - DATE-TODO
+- Initial generated release of the {name} testing vault, including its
+  manifest.json answer key (noteCount, expectedTagCount, rawRegexTagCount,
+  linkCount, seed, generatorVersion, configHash, vaultVersion).
 
 ## Provenance
-Generated deterministically by generate_tester_vaults.py (fixed seed). The
-script is the source of truth; this vault is reproducible output.
+Generated deterministically by scripts/generate_tester_vaults.py at the pinned
+base seed. The script is the source of truth; this vault is reproducible output.
+Do not hand-edit: change the generator and regenerate.
 """
-    with open(os.path.join(root, "README.md"), "w", encoding="utf-8") as fh:
+    with open(os.path.join(root, "README.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(readme)
 
 
@@ -427,8 +609,10 @@ def main():
 
     os.makedirs(args.out, exist_ok=True)
     for size in args.sizes:
-        name, root, count, tc = generate_vault(size, args.out, args.seed)
-        msg = f"{name}: {count} notes, {len(tc)} unique tag tokens"
+        name, root, count, stats, manifest = generate_vault(size, args.out, args.seed)
+        msg = (f"{name}: {manifest['noteCount']} notes, "
+               f"expected {manifest['expectedTagCount']} / raw {manifest['rawRegexTagCount']} tags, "
+               f"{manifest['linkCount']} links, seed {manifest['seed']}")
         if args.zip:
             zpath = zip_vault(root)
             mb = os.path.getsize(zpath) / 1e6

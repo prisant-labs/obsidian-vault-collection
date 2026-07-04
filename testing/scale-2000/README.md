@@ -1,17 +1,39 @@
-# TesterVault-2000
+# scale-2000
 
 Synthetic Obsidian vault sized at ~2000 notes, built to test tag-curation
-(and general) plugins. Part of the tiered TesterVault set (20 / 200 / 2000 / 20000).
+(and general) plugins. Part of the tiered scale testing vaults (20 / 200 / 2000 / 20000).
+
+## What this vault is
+This is deterministic, synthetic content: not real notes. It exists so a plugin
+(especially a tag-parsing or tag-curation plugin) has a fixed, known input to run
+against, with a machine-readable answer key in manifest.json. Every file here is
+output of scripts/generate_tester_vaults.py; nothing is hand-authored, and the
+vault is regenerated rather than edited.
 
 ## At a glance
 - Target note count: ~2000
+- Notes (excludes template and this README): 2000
 - Folders: 58 (including deep nesting)
-- Unique tag tokens (incl. deliberate false positives): 494
+- Expected tag count (Obsidian metadataCache semantics): 449
+- Raw regex tag count (naive scan, incl. false positives): 501
+- Wikilinks (total): 2000
+- Unique display tokens (frontmatter + inline, no glued fragments): 493
 - Hierarchical tag tokens present: 32
 - Valid hex-color tags present: 120
 - Pure-numeric tokens present: 44
 - Single-character tokens present: 16
 - Most frequent tags: #daily (2240), #reference (832), #research (637)
+
+## Scaffolding and folder overview
+The same folder shape is used at every scale tier, so a given relative path means
+the same thing at 20 notes and at 20000.
+- 00-Inbox, 01-Projects, 02-Areas, 03-Resources, 04-Daily, 05-Meetings,
+  06-Literature, 07-People, 08-Archive: ordinary PARA-style content areas, with
+  nested subfolders and a few deliberately deep paths.
+- 06-Templates: a single template note that curation tools are expected to exclude.
+- 09-EdgeCases: the tag-parsing edge cases, in five subfolders - hex, numeric,
+  single-char, urls, orphans.
+- Misc and Junk, _attachments: catch-all and attachment folders a real vault grows.
 
 ## Note composition
 Each note has YAML frontmatter tags plus a richer body: a heading, 3-5
@@ -37,16 +59,40 @@ sample. Roughly 30% of notes also carry a misspelled tag.
 - Orphan tags: each used in exactly one note
 - A template note in 06-Templates/ that curation tools usually exclude
 
-## Important parser note
-In Obsidian, purely numeric tags (#2024) and all-digit hex (#123456) do NOT
-register as tags, while hex-with-letters (#FF5733) and single chars (#a) DO.
-The unique-token count above includes intentional false positives so you can
-verify whether your plugin matches Obsidian's metadata cache or its own regex.
+## How to use it
+- Open as a vault: in Obsidian choose "Open folder as vault" and select this
+  folder. Larger tiers take longer to index on first open.
+- Pull just this folder with degit, without cloning the whole repository:
+  `npx degit prisant-labs/obsidian-vault-collection/testing/scale-2000`
+- Or download the release zip `testing-scale-2000-v0.1.0.zip`
+  from the GitHub Release and unzip it; it unpacks straight to this vault folder.
 
-## Usage
-Unzip, then in Obsidian choose "Open folder as vault" and select this folder.
-Larger tiers take longer to index on first open.
+## Context primer and parser caveat
+This vault deliberately plants tokens on both sides of Obsidian's tag rule. In
+Obsidian, a tag must contain at least one non-numerical character: purely numeric
+tags (#2024) and all-digit hex (#123456) do NOT register, while hex-with-letters
+(#FF5733) and single chars (#a) DO. URL fragments (docs#installation) and code
+spans (`color:#fff`) are not tags either. manifest.json records both counts:
+expectedTagCount (what Obsidian's metadataCache registers) and rawRegexTagCount
+(what a naive #token scan matches). Assert your plugin against expectedTagCount;
+the gap between the two is exactly the false positives this vault plants.
+
+Source note: the Obsidian tag rule stated above is drawn from Obsidian Help and
+recorded in this project's verified-facts table; it is not asserted from memory.
+The counts in this README and in manifest.json are computed by the generator and
+recomputed by CI, so they stay honest against the content.
+
+## Version and changelog
+- vaultVersion: 0.1.0
+- generatorVersion: 1.0.0
+- Obsidian version tested against: not verified in-app (generated content) (DATE-TODO)
+
+### 0.1.0 - DATE-TODO
+- Initial generated release of the scale-2000 testing vault, including its
+  manifest.json answer key (noteCount, expectedTagCount, rawRegexTagCount,
+  linkCount, seed, generatorVersion, configHash, vaultVersion).
 
 ## Provenance
-Generated deterministically by generate_tester_vaults.py (fixed seed). The
-script is the source of truth; this vault is reproducible output.
+Generated deterministically by scripts/generate_tester_vaults.py at the pinned
+base seed. The script is the source of truth; this vault is reproducible output.
+Do not hand-edit: change the generator and regenerate.
