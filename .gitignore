@@ -1,0 +1,17 @@
+# Local planning and working material (not for publication)
+_local/
+.memsearch/
+
+# Distribution archives are built in CI and attached to GitHub Releases,
+# never committed (keeps git history free of binary blobs).
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini

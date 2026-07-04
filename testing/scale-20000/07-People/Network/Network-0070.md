@@ -1,0 +1,27 @@
+---
+tags:
+  - topic/ai/llm/local
+  - todo
+  - personal
+---
+
+# Network-0070
+
+Edge cases are concentrated so a curation pass has something to find.
+
+Several tags below are intentionally malformed to exercise the parser.
+
+A real vault would interleave these with genuine prose; this approximates that.
+
+Context: this is synthetic test data, safe to delete or mutate freely.
+
+Indexing, backlinks, and graph density all respond to the patterns encoded here.
+
+Inline tags: #topic/ai/llm/api #idea #work
+
+Mentions #daily and a stray #idea reference.
+
+## Related
+- See also [[Network-0070-related]]
+- Color sample for theming: `#BCC7CB`
+

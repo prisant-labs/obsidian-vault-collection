@@ -1,0 +1,27 @@
+---
+tags:
+  - type/note/fleeting
+  - project/active/2025
+  - research
+---
+
+# Investing-0004
+
+Indexing, backlinks, and graph density all respond to the patterns encoded here.
+
+This note captures working thoughts and links out to related material.
+
+Where relevant, hierarchical tags express a small taxonomy of status and topic.
+
+Several tags below are intentionally malformed to exercise the parser.
+
+The structure here mirrors how an imported vault tends to accumulate cruft over time.
+
+Inline tags: #status/backlog/icebox
+
+Mentions #daily and a stray #reference reference.
+
+## Related
+- See also [[Investing-0004-related]]
+- Color sample for theming: `#507F47`
+

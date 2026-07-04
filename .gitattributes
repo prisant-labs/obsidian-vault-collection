@@ -1,0 +1,16 @@
+# Guarantee byte-identical, LF-only line endings across platforms.
+# The testing vaults are deterministic generator output; CRLF conversion
+# would break reproducibility (a byte diff between Windows dev and Linux CI).
+* text=auto eol=lf
+
+# Explicit for the file types this repo ships.
+*.md   text eol=lf
+*.py   text eol=lf
+*.json text eol=lf
+*.yml  text eol=lf
+*.yaml text eol=lf
+
+# Binary types are never line-ending converted.
+*.zip binary
+*.png binary
+*.pdf binary

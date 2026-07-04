@@ -1,0 +1,23 @@
+---
+tags:
+  - orphan-eddy-00595
+---
+
+# Orphan 595
+
+This note captures working thoughts and links out to related material.
+
+Cross-references and inline tags appear in the body as well as the frontmatter.
+
+Numbers, hex codes, and URL fragments are sprinkled in as false-positive bait.
+
+Inline tags: #idea
+
+Mentions #daily and a stray #research reference.
+
+## Related
+- See also [[Orphan 595-related]]
+- Color sample for theming: `#BCC7CB`
+
+Unique tag #orphan-eddy-00595 appears in exactly one note.
+

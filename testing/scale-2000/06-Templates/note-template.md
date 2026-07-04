@@ -1,0 +1,8 @@
+---
+tags:
+  - {{tag}}
+---
+
+# {{title}}
+
+#template
