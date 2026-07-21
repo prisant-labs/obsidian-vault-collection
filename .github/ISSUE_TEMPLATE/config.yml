@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Not sure which template to use?
+    url: https://github.com/prisant-labs/obsidian-vault-collection/blob/main/CONTRIBUTING.md
+    about: Read CONTRIBUTING.md for guidance on proposing changes, reporting bugs, or starting a discussion about the generator or vault design.

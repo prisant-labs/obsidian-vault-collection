@@ -1,0 +1,48 @@
+name: release
+
+# Release pipeline for obsidian-vault-collection (E-01 Phase 4, AC-9).
+# On an annotated v* tag, verify the answer keys, build one zip per testing
+# vault (named testing-<vault>-v<vaultVersion>.zip, unpacking to the vault
+# folder), and attach them to the GitHub Release. Zips are release assets only;
+# they are never committed (.gitignore excludes *.zip).
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build per-vault zips and attach to the Release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify answer keys before packaging
+        run: python scripts/verify_manifests.py
+
+      - name: Build one zip per testing vault
+        run: |
+          mkdir -p dist
+          for dir in testing/scale-*; do
+            name=$(basename "$dir")
+            version=$(python -c "import json; print(json.load(open('${dir}/manifest.json'))['vaultVersion'])")
+            zipname="testing-${name}-v${version}.zip"
+            # Zip from inside testing/ so the archive unpacks to <name>/,
+            # matching what a user gets from degit.
+            ( cd testing && zip -r "../dist/${zipname}" "${name}" )
+            echo "built dist/${zipname}"
+          done
+          ls -l dist
+
+      - name: Attach zips to the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.zip
+          fail_on_unmatched_files: true

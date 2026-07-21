@@ -1,0 +1,84 @@
+name: Bug report
+description: Report something wrong with a vault, a manifest answer key, or the generator.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to report a bug in a testing vault, its `manifest.json` answer key, the generator script, or a CI validator. For unclear or incorrect documentation, open a plain issue.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      description: Which part of the repo is affected?
+      options:
+        - "Testing vault content (a file inside testing/scale-*)"
+        - "manifest.json answer key (wrong counts, wrong metadata, or missing entries)"
+        - "Generator (scripts/generate_tester_vaults.py)"
+        - "Validator (scripts/verify_manifests.py or another script)"
+        - "CI workflow"
+        - "Documentation"
+    validations:
+      required: true
+
+  - type: input
+    id: vault-tier
+    attributes:
+      label: Vault or tier
+      description: Which vault or tier is affected? Leave blank if the bug is in the generator or CI only.
+      placeholder: "e.g. testing/scale-200, all tiers"
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+      placeholder: "manifest.json should report 200 notes with 47 unique tags..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happens? Paste error messages or wrong output here.
+      placeholder: "manifest.json reports 199 notes; the generator exits with KeyError on line 312..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reproduce the bug reliably.
+      placeholder: |
+        1. Run `python scripts/generate_tester_vaults.py --sizes 200`
+        2. Run `python scripts/verify_manifests.py`
+        3. Observe the assertion failure on the note count check
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "e.g. 3.11.2"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "e.g. macOS 14.4, Windows 11, Ubuntu 22.04"
+    validations:
+      required: true
+
+  - type: input
+    id: obsidian-version
+    attributes:
+      label: Obsidian version (if relevant)
+      description: Fill in only if the bug requires opening the vault in Obsidian to reproduce.
+      placeholder: "e.g. 1.6.3"

@@ -7,13 +7,21 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 ## [Unreleased]
 
-Foundation work toward the v0.1.0 testing-vault release. See the roadmap for release themes and gates.
+Nothing yet.
+
+## [0.1.0] - 2026-07-20
+
+The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults, CI validation, and the release pipeline.
 
 ### Added
 
 - Testing vaults `testing/scale-{20,200,2000,20000}`, each with a `manifest.json` answer key: `noteCount`, `expectedTagCount` (Obsidian metadataCache semantics), `rawRegexTagCount` (naive scan, for contrast), `linkCount`, `seed`, `generatorVersion`, `configHash`, `vaultVersion`.
 - Deterministic generator `scripts/generate_tester_vaults.py` as the source of truth for testing vaults: base seed 2026, LF-safe writes (`newline="\n"`), and a deterministic census (sorted traversal, explicit tie-breaks).
 - Continuous validation via `.github/workflows/validate.yml` on every push and pull request, in four lanes: answer-key assertion (`scripts/verify_manifests.py`, which recomputes each vault's counts by importing the generator's census so the rules cannot drift), generator reproducibility (regenerate and require a byte-identical `testing/`), local Markdown link resolution (`scripts/check_links.py`), and Markdown lint (`markdownlint-cli2` over docs and authored vaults per `.markdownlint-cli2.jsonc`; generated `testing/` content is excluded).
+- Release pipeline `.github/workflows/release.yml`: on a `v*` tag it verifies the answer keys, builds one zip per testing vault (`testing-<vault>-v<version>.zip`, unpacking to the vault folder), and attaches them to the GitHub Release. Zips are release assets only, never committed.
+- Catalog `README.md`: a per-vault table (counts and degit commands), usage instructions, the license-by-path split, and links into the documentation.
+- Contribution hygiene under `.github/`: issue forms (`new-vault`, `bug-report`) and a pull request template.
+- Architecture decision records under `docs/decisions/` (MADR v4): the eight foundational decisions (single monorepo, dual license, CI-built zips, LF pinning, machine-readable answer key, terminology, generator as source of truth, phased release sequencing).
 - Published documentation: `docs/ARCHITECTURE.md`; architecture references (`repository-structure`, `determinism-and-reproducibility`, `answer-key-schema`); `docs/ci/ci-plan.md`; developer guides (`using-a-testing-vault`, `for-plugin-developers`); the agentic operating model and prompt-template library; `AGENTS.md` and `CLAUDE.md`.
 - Community and contribution files: `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`.
 - Re-runnable multi-agent documentation orchestration harness under `scripts/orchestration/`.
@@ -25,4 +33,5 @@ Foundation work toward the v0.1.0 testing-vault release. See the roadmap for rel
 - Distribution zips are built in CI and attached to GitHub Releases; they are never committed.
 - The developer vault family is called "testing vaults", never "fixtures".
 
-[Unreleased]: https://github.com/OWNER/obsidian-vault-collection/commits/main
+[Unreleased]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.1.0

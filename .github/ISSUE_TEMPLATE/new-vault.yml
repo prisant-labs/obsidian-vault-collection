@@ -1,0 +1,77 @@
+name: Propose a new vault
+description: Suggest a new vault for the testing, methodology, or role family.
+title: "[New Vault] "
+labels: ["proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for proposing a new vault. Fill in as much as you can; maintainers will ask follow-up questions before scoping the work.
+
+        **Release note:** v0.1.0 ships the testing family only. Methodology and role vaults are planned for a later release. Proposals for those families are welcome but will not be scheduled until after v0.1.0 ships. See CONTRIBUTING.md if you are unsure which family fits.
+
+  - type: dropdown
+    id: family
+    attributes:
+      label: Vault family
+      description: Which family does this vault belong to?
+      options:
+        - "testing - a new scale tier or additional edge-case coverage for plugin developers"
+        - "methodology - a PKM methodology starter vault (later release)"
+        - "role - a role-specific starter vault (later release)"
+    validations:
+      required: true
+
+  - type: input
+    id: vault-name
+    attributes:
+      label: Proposed vault name
+      description: A short, descriptive name for this vault.
+      placeholder: "e.g. scale-200-extended, Zettelkasten starter, Engineering manager"
+    validations:
+      required: true
+
+  - type: textarea
+    id: purpose-and-audience
+    attributes:
+      label: Purpose and audience
+      description: Who is this vault for, and what problem does it solve for them?
+      placeholder: "Plugin authors who need to test against vaults with deeply nested tag hierarchies and large numbers of aliases..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: contents
+    attributes:
+      label: What it would contain
+      description: |
+        Describe the content, structure, or edge cases this vault should cover.
+        For testing vaults, describe the generator changes needed (new note shapes, tag patterns, property types, link structures, etc.).
+        For methodology and role vaults, describe the folder structure, note types, and templates you envision.
+      placeholder: "Notes with multi-level tag hierarchies (up to 5 levels deep), aliases defined as YAML arrays, wikilinks to non-existent targets, and canvas files referencing external images..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: canonical-source
+    attributes:
+      label: Canonical source (methodology and role vaults only)
+      description: |
+        For methodology or role vaults, name the canonical source (book, author, framework, or specification) this vault is faithful to.
+        Leave blank for testing vaults.
+      placeholder: "Sonke Ahrens, 'How to Take Smart Notes' (2017)"
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: >
+            For testing vaults: I understand that content under testing/ is generated output, not
+            hand-edited files. Any change to a testing vault means changing the generator
+            (scripts/generate_tester_vaults.py) and regenerating - never editing vault files directly.
+          required: false
+        - label: I understand that all vaults must pass CI (lint, link resolution, answer-key assertion, and reproducibility) before merging.
+          required: true
+        - label: I have searched existing issues to confirm this vault has not already been proposed.
+          required: true
