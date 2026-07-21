@@ -36,17 +36,21 @@ LICENSE-CONTENT     CC0 1.0 (applies to vault content under testing/ and future 
 ## Common tasks
 
 **Regenerate all testing vaults:**
+
 ```
 python scripts/generate_tester_vaults.py
 ```
+
 Writes to `testing/scale-<n>/`. Base seed is 2026; per-tier seed is `seed + size`.
 
 **Regenerate specific tiers:**
+
 ```
 python scripts/generate_tester_vaults.py --sizes 20 200
 ```
 
 **Validate locally (once CI scripts land):**
+
 ```
 python scripts/verify_manifests.py       # answer-key assertion
 ```

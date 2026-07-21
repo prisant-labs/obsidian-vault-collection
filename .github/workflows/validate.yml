@@ -1,0 +1,75 @@
+name: validate
+
+# Validation gates for obsidian-vault-collection (E-01 Phase 3, AC-7 and AC-8).
+# Two CI lanes plus lint and links:
+#   answer-key      - committed content must match each vault's manifest.json.
+#   reproducibility - the generator must reproduce testing/ byte-for-byte.
+#   links           - relative Markdown links in docs and authored vaults resolve.
+#   lint            - Markdown style for docs and authored vaults (testing/ excluded).
+# Python is pinned to 3.12 to match the interpreter the committed vaults were
+# generated with, since reproducibility depends on a stable random sequence.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  answer-key:
+    name: Answer-key assertion (content vs manifest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Assert every vault matches its manifest.json
+        run: python scripts/verify_manifests.py
+
+  reproducibility:
+    name: Reproducibility (generator vs committed content)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Regenerate testing vaults from seed
+        run: python scripts/generate_tester_vaults.py
+      - name: Assert testing/ is byte-identical to a fresh generation
+        run: |
+          if ! git diff --quiet -- testing/; then
+            echo "::error::Reproducibility gate failed: regenerated content differs from committed."
+            git diff --stat -- testing/
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain -- testing/)" ]; then
+            echo "::error::Reproducibility gate failed: regeneration added or removed files."
+            git status --porcelain -- testing/
+            exit 1
+          fi
+          echo "Reproducibility gate passed."
+
+  links:
+    name: Local link resolution (docs + authored vaults)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Resolve relative Markdown links
+        run: python scripts/check_links.py
+
+  lint:
+    name: Markdown lint (docs + authored vaults)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Lint Markdown per .markdownlint-cli2.jsonc
+        run: npx --yes markdownlint-cli2@0.23.1

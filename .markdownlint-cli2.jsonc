@@ -1,0 +1,33 @@
+{
+  // Markdown lint scope and rules for obsidian-vault-collection.
+  //
+  // Scope (PD1): docs and the authored vault families only. Generated testing
+  // vault content is deterministic output asserted by the answer-key and
+  // reproducibility gates, not style-checked here, and it deliberately contains
+  // malformed Markdown (parser bait), so linting it would fail by design.
+  //
+  // The authored family globs are listed now so lint covers them automatically
+  // once they land in W5 (methodologies) and W7 (roles); absent globs are a
+  // no-op until then.
+  "globs": [
+    "docs/**/*.md",
+    "methodologies/**/*.md",
+    "roles/**/*.md",
+    "*.md"
+  ],
+  "ignores": [
+    "testing/**",
+    "_local/**",
+    "node_modules/**",
+    ".git/**"
+  ],
+  "config": {
+    "default": true,
+    // Long-form prose and tables use lines longer than 80 columns by design.
+    "MD013": false,
+    // Tree diagrams and plain-text samples are fenced without a language.
+    "MD040": false,
+    // Compact table pipe spacing is acceptable; not worth enforcing.
+    "MD060": false
+  }
+}
