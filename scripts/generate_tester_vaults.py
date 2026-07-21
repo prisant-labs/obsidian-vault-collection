@@ -30,11 +30,15 @@ from collections import Counter
 
 # Version of this generator. Bump on any change that alters generated output or
 # the manifest schema. Recorded in each vault's manifest.json as generatorVersion.
-GENERATOR_VERSION = "1.0.0"
+GENERATOR_VERSION = "1.0.1"
 
 # SemVer of the generated vaults themselves. Recorded as vaultVersion and used
 # to name release zips (testing-<tier>-v<vaultVersion>.zip).
 VAULT_VERSION = "0.1.0"
+
+# Human-facing release date stamped into each vault's README. A fixed constant
+# (never today's date) so regeneration stays byte-identical. Update at release time.
+VAULT_RELEASE_DATE = "2026-07-21"
 
 # --------------------------------------------------------------------------
 # Tag pools: each list targets a specific edge case a tag parser must handle.
@@ -571,9 +575,9 @@ recomputed by CI, so they stay honest against the content.
 ## Version and changelog
 - vaultVersion: {manifest['vaultVersion']}
 - generatorVersion: {manifest['generatorVersion']}
-- Obsidian version tested against: not verified in-app (generated content) (DATE-TODO)
+- Obsidian version tested against: not verified in-app (generated content) ({VAULT_RELEASE_DATE})
 
-### {manifest['vaultVersion']} - DATE-TODO
+### {manifest['vaultVersion']} - {VAULT_RELEASE_DATE}
 - Initial generated release of the {name} testing vault, including its
   manifest.json answer key (noteCount, expectedTagCount, rawRegexTagCount,
   linkCount, seed, generatorVersion, configHash, vaultVersion).

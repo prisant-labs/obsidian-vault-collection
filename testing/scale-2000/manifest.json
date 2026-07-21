@@ -1,7 +1,7 @@
 {
-  "configHash": "741fa812a34b5625e4ada3824048308a22ba347591839ba8dc4ba0f06d07b58f",
+  "configHash": "9fb8d5d5187b45fe7522e8b694cffc05f486b3b616584fb9f5f4bd90a8a70d90",
   "expectedTagCount": 449,
-  "generatorVersion": "1.0.0",
+  "generatorVersion": "1.0.1",
   "linkCount": 2000,
   "noteCount": 2000,
   "rawRegexTagCount": 501,

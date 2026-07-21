@@ -9,7 +9,7 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 Nothing yet.
 
-## [0.1.0] - 2026-07-20
+## [0.1.0] - 2026-07-21
 
 The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults, CI validation, and the release pipeline.
 

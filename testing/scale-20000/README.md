@@ -84,10 +84,10 @@ recomputed by CI, so they stay honest against the content.
 
 ## Version and changelog
 - vaultVersion: 0.1.0
-- generatorVersion: 1.0.0
-- Obsidian version tested against: not verified in-app (generated content) (DATE-TODO)
+- generatorVersion: 1.0.1
+- Obsidian version tested against: not verified in-app (generated content) (2026-07-21)
 
-### 0.1.0 - DATE-TODO
+### 0.1.0 - 2026-07-21
 - Initial generated release of the scale-20000 testing vault, including its
   manifest.json answer key (noteCount, expectedTagCount, rawRegexTagCount,
   linkCount, seed, generatorVersion, configHash, vaultVersion).
