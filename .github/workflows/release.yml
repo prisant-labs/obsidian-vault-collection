@@ -1,9 +1,10 @@
 name: release
 
-# Release pipeline for obsidian-vault-collection (E-01 Phase 4, AC-9).
-# On an annotated v* tag, verify the answer keys, build one zip per testing
-# vault (named testing-<vault>-v<vaultVersion>.zip, unpacking to the vault
-# folder), and attach them to the GitHub Release. Zips are release assets only;
+# Release pipeline for obsidian-vault-collection (E-01 AC-9; extended for E-02).
+# On an annotated v* tag, verify the testing answer keys, build one zip per
+# vault across every family - testing (version from manifest.json) and
+# methodologies (version from each vault README) - and attach them to the GitHub
+# Release. Each zip unpacks to its vault folder. Zips are release assets only;
 # they are never committed (.gitignore excludes *.zip).
 
 on:
@@ -24,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify answer keys before packaging
+      - name: Verify testing answer keys before packaging
         run: python scripts/verify_manifests.py
 
       - name: Build one zip per testing vault
@@ -37,6 +38,20 @@ jobs:
             # Zip from inside testing/ so the archive unpacks to <name>/,
             # matching what a user gets from degit.
             ( cd testing && zip -r "../dist/${zipname}" "${name}" )
+            echo "built dist/${zipname}"
+          done
+
+      - name: Build one zip per methodology vault
+        run: |
+          for dir in methodologies/*/; do
+            [ -d "$dir" ] || continue
+            name=$(basename "$dir")
+            # Authored vaults have no manifest.json; take the version from the
+            # per-vault README's "vaultVersion:" line, defaulting to 0.1.0.
+            version=$(grep -i vaultVersion "${dir}README.md" | grep -oE '[0-9]+[.][0-9]+[.][0-9]+' | head -1)
+            version=${version:-0.1.0}
+            zipname="methodologies-${name}-v${version}.zip"
+            ( cd methodologies && zip -r "../dist/${zipname}" "${name}" )
             echo "built dist/${zipname}"
           done
           ls -l dist
