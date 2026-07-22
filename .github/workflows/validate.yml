@@ -73,3 +73,25 @@ jobs:
           node-version: "20"
       - name: Lint Markdown per .markdownlint-cli2.jsonc
         run: npx --yes markdownlint-cli2@0.23.1
+
+  frontmatter:
+    name: Typed-frontmatter schema (authored vaults)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate authored-vault frontmatter against per-vault schemas
+        run: python scripts/validate_frontmatter.py
+
+  privacy:
+    name: No real personal data (authored vaults)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan authored vaults for likely-real personal data
+        run: python scripts/scan_privacy.py

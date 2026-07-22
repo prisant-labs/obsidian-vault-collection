@@ -28,6 +28,11 @@
     // Tree diagrams and plain-text samples are fenced without a language.
     "MD040": false,
     // Compact table pipe spacing is acceptable; not worth enforcing.
-    "MD060": false
+    "MD060": false,
+    // Authored vaults contain fictional example emails as worked-example
+    // content; MD034 would push wrapping them as clickable mailto autolinks,
+    // which is wrong for fake data. Real link integrity is covered by
+    // check_links.py, not this rule.
+    "MD034": false
   }
 }
