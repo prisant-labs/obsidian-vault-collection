@@ -33,6 +33,9 @@
     // content; MD034 would push wrapping them as clickable mailto autolinks,
     // which is wrong for fake data. Real link integrity is covered by
     // check_links.py, not this rule.
-    "MD034": false
+    "MD034": false,
+    // Keep a Changelog repeats section headings (Added, Changed, Fixed) under
+    // every version; only flag duplicate headings that share the same parent.
+    "MD024": { "siblings_only": true }
   }
 }

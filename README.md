@@ -2,7 +2,7 @@
 
 An openly licensed, CI-validated collection of Obsidian vaults for two audiences: **plugin developers** who need deterministic, answer-keyed vaults to test against, and **PKM users** who want faithful, minimal starter vaults for a specific method or role.
 
-The testing family is the current release (v0.1). Methodology and role starter vaults follow in later releases; see [CHANGELOG.md](CHANGELOG.md).
+The testing family shipped in v0.1. The methodology starters are in progress for v0.2; role vaults follow in v0.3. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Testing vaults (v0.1)
 
@@ -31,12 +31,25 @@ New to these? Start with [docs/guides/using-a-testing-vault.md](docs/guides/usin
 - **CI-validated.** Every push runs four gates: the answer-key assertion (content matches each `manifest.json`), a reproducibility diff (regeneration is byte-identical), local link resolution, and Markdown lint. See [docs/ci/ci-plan.md](docs/ci/ci-plan.md).
 - **Documented.** Architecture and rationale live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/architecture/](docs/architecture).
 
+## Methodology vaults (v0.2)
+
+Four hand-authored PKM methodology starters, each a faithful, minimal, worked example of a named method with a START-HERE note, worked examples, templates, a cited canonical source, and an independence statement. Unlike the testing vaults, these are authored (no generator, no answer key); CI checks that they open as vaults, that typed frontmatter validates, that links resolve, and that they carry no real personal data.
+
+| Vault | Method | Good for | Pull with degit |
+|-------|--------|----------|-----------------|
+| [`methodologies/para`](methodologies/para) | PARA (Tiago Forte) | Organizing everything by how actionable it is | `npx degit prisant-labs/obsidian-vault-collection/methodologies/para` |
+| [`methodologies/zettelkasten`](methodologies/zettelkasten) | Zettelkasten (Ahrens / Luhmann) | Building a linked network of atomic ideas | `npx degit prisant-labs/obsidian-vault-collection/methodologies/zettelkasten` |
+| [`methodologies/maps-of-content`](methodologies/maps-of-content) | Maps of Content (popularized by Nick Milo) | Navigable hub notes over a growing vault | `npx degit prisant-labs/obsidian-vault-collection/methodologies/maps-of-content` |
+| [`methodologies/gtd`](methodologies/gtd) | GTD (David Allen) | Trusted task and project management | `npx degit prisant-labs/obsidian-vault-collection/methodologies/gtd` |
+
+Not sure which fits? See [docs/guides/choosing-a-methodology.md](docs/guides/choosing-a-methodology.md). Each vault also carries its own README and START-HERE note.
+
 ## Licensing
 
 This repository is dual-licensed by path:
 
 - **Code** - everything under `scripts/` and `.github/` - is licensed **MIT** ([LICENSE-CODE](LICENSE-CODE)).
-- **Content** - all vault content under `testing/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
+- **Content** - all vault content under `testing/` and `methodologies/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
 
 ## Contributing
 

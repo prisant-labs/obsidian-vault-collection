@@ -7,7 +7,13 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 ## [Unreleased]
 
-Nothing yet.
+Toward the v0.2.0 methodology-starters release.
+
+### Added
+
+- Methodology starter vaults under `methodologies/`: PARA, Zettelkasten, Maps of Content, and GTD. Each is a faithful, minimal, hand-authored vault with a START-HERE note, worked examples, templates, a cited canonical source, an independence statement, and a per-vault README with version and changelog.
+- Authored-vault CI lane, distinct from the testing family's answer-key and reproducibility gates: `scripts/validate_frontmatter.py` (typed-frontmatter schema validation, mandatory for the GTD vault), `scripts/scan_privacy.py` (fails on likely-real personal data), and wikilink resolution added to `scripts/check_links.py` (Templates excluded). Both new gates run as jobs in `validate.yml`.
+- Guide: `docs/guides/choosing-a-methodology.md`, helping a user pick among the four methodology starters.
 
 ## [0.1.0] - 2026-07-21
 
