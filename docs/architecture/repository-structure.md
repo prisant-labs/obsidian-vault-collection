@@ -47,7 +47,7 @@ obsidian-vault-collection/
 
 ### `docs/`
 
-**Holds:** published, contributor-facing documentation: `docs/ARCHITECTURE.md` (the system overview, distinct from this repo-structure reference), `docs/architecture/` (this file, `determinism-and-reproducibility.md`, and `answer-key-schema.md`), `docs/ci/` (`ci-plan.md`), `docs/guides/` (developer how-to and explanation guides), and `docs/agentic/` (`operating-model.md`, `prompt-templates.md`). Decision records under `docs/decisions/` are planned but not yet present.
+**Holds:** published, contributor-facing documentation: `docs/ARCHITECTURE.md` (the system overview, distinct from this repo-structure reference), `docs/architecture/` (this file, `determinism-and-reproducibility.md`, `answer-key-schema.md`, `vault-families.md`, and `distribution-and-releases.md`), `docs/ci/` (`ci-plan.md`), `docs/guides/` (developer how-to and explanation guides), `docs/agentic/` (`operating-model.md`, `prompt-templates.md`), and `docs/decisions/` (MADR v4 decision records, indexed by `docs/decisions/README.md`).
 
 **Governing rule:** organized by the Diataxis taxonomy (tutorial, how-to, reference, explanation), per the "Standards workers follow" section of `docs/agentic/operating-model.md`. Documentation prose is licensed CC0 1.0 (`LICENSE-CONTENT`), alongside vault content, so docs can be reused as freely as the vaults; code (`scripts/`, `.github/`) is MIT (`LICENSE-CODE`).
 
@@ -57,7 +57,7 @@ obsidian-vault-collection/
 
 **Governing rule:** licensed MIT (`LICENSE-CODE`), per the same layout table.
 
-**Note:** this directory is documented in `AGENTS.md` as part of the intended layout but is not yet present in this checkout. It is included here so contributors and agents know where CI configuration and templates belong once they land, rather than have that decision made ad hoc.
+**Present:** `workflows/validate.yml` (the two CI lanes: testing answer-key plus reproducibility, and the authored-vault schema, privacy, links, lint, and structure gates), `workflows/release.yml` (per-vault zips plus CHANGELOG-sourced release notes on a version tag), `ISSUE_TEMPLATE/` issue forms, and `PULL_REQUEST_TEMPLATE.md`.
 
 ### `_local/`
 

@@ -16,3 +16,4 @@ ADRs use [MADR v4](https://adr.github.io/madr/) format. All records here have st
 | [ADR-0006](0006-terminology-testing-vaults-not-fixtures.md) | Terminology: testing vaults, never fixtures | accepted |
 | [ADR-0007](0007-generator-is-source-of-truth.md) | The generator is the source of truth; vaults are vendored output | accepted |
 | [ADR-0008](0008-phased-dual-audience-release-sequencing.md) | Phased dual-audience release sequencing (testing-first) | accepted |
+| [ADR-0009](0009-authored-vaults-use-a-separate-ci-lane.md) | Authored vaults use a separate CI lane | accepted |

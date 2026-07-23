@@ -95,3 +95,23 @@ jobs:
           python-version: "3.12"
       - name: Scan authored vaults for likely-real personal data
         run: python scripts/scan_privacy.py
+
+  structure:
+    name: Authored vaults open as a vault (structural)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assert each authored vault has a README and worked notes
+        run: |
+          fail=0
+          for fam in methodologies roles; do
+            [ -d "$fam" ] || continue
+            for dir in "$fam"/*/; do
+              [ -d "$dir" ] || continue
+              [ -f "${dir}README.md" ] || { echo "::error::${dir} is missing README.md"; fail=1; }
+              n=$(find "$dir" -name '*.md' | wc -l)
+              [ "$n" -ge 2 ] || { echo "::error::${dir} has fewer than 2 Markdown notes"; fail=1; }
+            done
+          done
+          if [ "$fail" -eq 0 ]; then echo "authored vaults are structurally valid"; fi
+          exit "$fail"

@@ -3,9 +3,10 @@ name: release
 # Release pipeline for obsidian-vault-collection (E-01 AC-9; extended for E-02).
 # On an annotated v* tag, verify the testing answer keys, build one zip per
 # vault across every family - testing (version from manifest.json) and
-# methodologies (version from each vault README) - and attach them to the GitHub
-# Release. Each zip unpacks to its vault folder. Zips are release assets only;
-# they are never committed (.gitignore excludes *.zip).
+# methodologies (version from each vault README) - extract the release notes
+# from the matching CHANGELOG section, and attach the zips and notes to the
+# GitHub Release. Each zip unpacks to its vault folder. Zips are release assets
+# only; they are never committed (.gitignore excludes *.zip).
 
 on:
   push:
@@ -56,8 +57,19 @@ jobs:
           done
           ls -l dist
 
-      - name: Attach zips to the GitHub Release
+      - name: Extract release notes from the CHANGELOG
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            /^## \[/ { if (inSec) exit; if (index($0, "[" v "]")) inSec=1 }
+            inSec { print }
+          ' CHANGELOG.md > release-notes.md
+          echo "--- release notes for ${version} ---"
+          cat release-notes.md
+
+      - name: Attach zips and notes to the GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.zip
           fail_on_unmatched_files: true
+          body_path: release-notes.md
