@@ -18,7 +18,7 @@ The four role vaults - Student, Writer, Researcher, and Software Developer - eac
 
 **What it looks like in practice:** open a course note to find the syllabus summary and links to its assignments; create a new assignment from the template, set a due date and status, and it appears automatically in the Bases view. As work is submitted and graded, update the status field and the note drops out of the queue.
 
-**Vault:** [roles/student](../../roles/student) - start with [START-HERE.md](../../roles/student/START-HERE.md).
+**Vault:** [role-vaults/student](../../role-vaults/student) - start with [START-HERE.md](../../role-vaults/student/START-HERE.md).
 
 ## Writer
 
@@ -30,7 +30,7 @@ The four role vaults - Student, Writer, Researcher, and Software Developer - eac
 
 **What it looks like in practice:** sketch your characters and locations in their own folders, write scene notes that link to the characters who appear in them, and track your draft progress through the Bases view. Use the Canvas story map to see the arc of the whole project and spot structural gaps.
 
-**Vault:** [roles/writer](../../roles/writer) - start with [START-HERE.md](../../roles/writer/START-HERE.md).
+**Vault:** [role-vaults/writer](../../role-vaults/writer) - start with [START-HERE.md](../../role-vaults/writer/START-HERE.md).
 
 ## Researcher
 
@@ -42,7 +42,7 @@ The four role vaults - Student, Writer, Researcher, and Software Developer - eac
 
 **What it looks like in practice:** add a paper to `Literature/` from the template, set its status to `to-read`, and it appears in your reading queue. As you read and annotate, update the status and link the literature note to the relevant project note and experiment logs. Move completed work to `Archives/` to keep active folders clean without losing history.
 
-**Vault:** [roles/researcher](../../roles/researcher) - start with [START-HERE.md](../../roles/researcher/START-HERE.md).
+**Vault:** [role-vaults/researcher](../../role-vaults/researcher) - start with [START-HERE.md](../../role-vaults/researcher/START-HERE.md).
 
 ## Software Developer
 
@@ -54,7 +54,7 @@ The four role vaults - Student, Writer, Researcher, and Software Developer - eac
 
 **What it looks like in practice:** when you make a technical choice, open an ADR from the template, record what was decided and why, and set status to `accepted` - it appears in the Open ADRs view. As a debugging session runs, capture symptoms, environment, investigation trail, root cause, and fix in a Debugging Log. Snippets accumulate in `Snippets/` with enough context to be useful months later, tagged by language so they are filterable.
 
-**Vault:** [roles/software-developer](../../roles/software-developer) - start with [START-HERE.md](../../roles/software-developer/START-HERE.md).
+**Vault:** [role-vaults/software-developer](../../role-vaults/software-developer) - start with [START-HERE.md](../../role-vaults/software-developer/START-HERE.md).
 
 ## Quick decision aid
 
@@ -86,7 +86,7 @@ Start with one role vault and no methodology. Add a methodology when you notice 
 
 - [AGENTS.md](../../AGENTS.md) - repository golden rules and layout.
 - [docs/guides/choosing-a-methodology.md](choosing-a-methodology.md) - companion guide for choosing among the four methodology starter vaults.
-- [roles/student](../../roles/student) - Student starter vault.
-- [roles/writer](../../roles/writer) - Writer starter vault.
-- [roles/researcher](../../roles/researcher) - Researcher starter vault.
-- [roles/software-developer](../../roles/software-developer) - Software Developer starter vault.
+- [role-vaults/student](../../role-vaults/student) - Student starter vault.
+- [role-vaults/writer](../../role-vaults/writer) - Writer starter vault.
+- [role-vaults/researcher](../../role-vaults/researcher) - Researcher starter vault.
+- [role-vaults/software-developer](../../role-vaults/software-developer) - Software Developer starter vault.

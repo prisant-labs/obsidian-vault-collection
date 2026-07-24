@@ -63,8 +63,8 @@ sample. Roughly 30% of notes also carry a misspelled tag.
 - Open as a vault: in Obsidian choose "Open folder as vault" and select this
   folder. Larger tiers take longer to index on first open.
 - Pull just this folder with degit, without cloning the whole repository:
-  `npx degit prisant-labs/obsidian-vault-collection/testing/scale-200`
-- Or download the release zip `testing-scale-200-v0.1.0.zip`
+  `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-200`
+- Or download the release zip `testing-vaults-scale-200-v0.1.0.zip`
   from the GitHub Release and unzip it; it unpacks straight to this vault folder.
 
 ## Context primer and parser caveat
@@ -84,7 +84,7 @@ recomputed by CI, so they stay honest against the content.
 
 ## Version and changelog
 - vaultVersion: 0.1.0
-- generatorVersion: 1.0.1
+- generatorVersion: 1.0.2
 - Obsidian version tested against: not verified in-app (generated content) (2026-07-21)
 
 ### 0.1.0 - 2026-07-21

@@ -25,7 +25,7 @@ The repository mixes two kinds of assets: executable artifacts (scripts, CI work
 
 ## Decision Outcome
 
-Chosen option: **1 - dual license**. `LICENSE-CODE` (MIT) covers `scripts/` and `.github/`. `LICENSE-CONTENT` (CC0 1.0 Universal) covers everything under `testing/` and `docs/`, and any other vault or documentation prose.
+Chosen option: **1 - dual license**. `LICENSE-CODE` (MIT) covers `scripts/` and `.github/`. `LICENSE-CONTENT` (CC0 1.0 Universal) covers everything under `testing-vaults/` and `docs/`, and any other vault or documentation prose.
 
 ### Consequences
 

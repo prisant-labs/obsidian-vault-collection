@@ -12,9 +12,9 @@ Three vault families live in this repository. They are built and maintained very
 
 | Vault family | Location | Source of truth | Hand-authored? |
 |---|---|---|---|
-| Testing vaults | `testing/` | `scripts/generate_tester_vaults.py` | No. The generator writes every file. |
-| Methodology vaults | `methodologies/<slug>/` | The authored files | Yes. You write each note. |
-| Role vaults | `roles/<slug>/` | The authored files | Yes. You write each note. |
+| Testing vaults | `testing-vaults/` | `scripts/generate_tester_vaults.py` | No. The generator writes every file. |
+| Methodology vaults | `methodology-vaults/<slug>/` | The authored files | Yes. You write each note. |
+| Role vaults | `role-vaults/<slug>/` | The authored files | Yes. You write each note. |
 
 Pick the section that matches your work.
 
@@ -24,7 +24,7 @@ Pick the section that matches your work.
 
 ### What a testing vault is
 
-Testing vaults (never "fixtures") live under `testing/scale-<n>/`. Every file, every link, and every tag is written by `scripts/generate_tester_vaults.py`. You never hand-edit vault content. To change what a testing vault contains, you change the generator and regenerate.
+Testing vaults (never "fixtures") live under `testing-vaults/scale-<n>/`. Every file, every link, and every tag is written by `scripts/generate_tester_vaults.py`. You never hand-edit vault content. To change what a testing vault contains, you change the generator and regenerate.
 
 Adding to the testing family means changing the generator to produce new content - new edge cases, a new tag pool, a new scale tier, or a new note shape - and confirming the output is correct by regenerating and inspecting the diff.
 
@@ -48,12 +48,12 @@ The constant `GENERATOR_VERSION` near the top of the generator must be increment
 python scripts/generate_tester_vaults.py
 ```
 
-This writes to `testing/scale-<n>/` using the default seed (base 2026; per-tier seed is `base + size`). If you added a new tier, confirm the new folder appears under `testing/`.
+This writes to `testing-vaults/scale-<n>/` using the default seed (base 2026; per-tier seed is `base + size`). If you added a new tier, confirm the new folder appears under `testing-vaults/`.
 
 **5. Inspect the diff.**
 
 ```
-git diff testing/
+git diff testing-vaults/
 ```
 
 Confirm that every difference is one you intended. Unexpected diffs are a signal something is wrong, not a reason to proceed.
@@ -112,8 +112,8 @@ Use kebab-case for the slug in all cases.
 
 | Vault type | Root folder | Example |
 |---|---|---|
-| Methodology | `methodologies/<slug>/` | `methodologies/para/` |
-| Role | `roles/<slug>/` | `roles/research-assistant/` |
+| Methodology | `methodology-vaults/<slug>/` | `methodology-vaults/para/` |
+| Role | `role-vaults/<slug>/` | `role-vaults/research-assistant/` |
 
 ### Steps
 
@@ -123,7 +123,7 @@ The methodology family shipped in v0.2.0 and the role family shipped in v0.3.0. 
 
 **2. Create the vault folder.**
 
-Create `methodologies/<slug>/` or `roles/<slug>/` at the repository root.
+Create `methodology-vaults/<slug>/` or `role-vaults/<slug>/` at the repository root.
 
 **3. Follow the design standard.**
 
@@ -152,7 +152,7 @@ The per-vault README follows a fixed schema. Every section is required.
 | "Independence statement" | Names the method's originator and disclaims affiliation with any trademark holder. |
 | "Version and changelog" | `vaultVersion` as SemVer, Obsidian version tested against, and a Keep a Changelog entry. |
 
-See [`methodologies/para/README.md`](../../methodologies/para/README.md) and [`methodologies/gtd/README.md`](../../methodologies/gtd/README.md) for worked examples of this schema.
+See [`methodology-vaults/para/README.md`](../../methodology-vaults/para/README.md) and [`methodology-vaults/gtd/README.md`](../../methodology-vaults/gtd/README.md) for worked examples of this schema.
 
 **5. Use fictional sample content only.**
 
@@ -173,7 +173,7 @@ Authored vaults are not answer-keyed. Only testing vaults carry a `manifest.json
 Run markdown lint over the new vault folder:
 
 ```
-npx markdownlint-cli2 "methodologies/<slug>/**/*.md"
+npx markdownlint-cli2 "methodology-vaults/<slug>/**/*.md"
 ```
 
 Walk every relative markdown link in your vault and confirm it resolves to a real file. Walk every wikilink and confirm the target note exists in the vault folder.
@@ -186,7 +186,7 @@ Describe the vault, the method it implements, the fictional content theme you ch
 
 | Gate | What it checks |
 |---|---|
-| Markdown lint | All files under `methodologies/` and `roles/` pass `markdownlint-cli2` per `.markdownlint-cli2.jsonc` |
+| Markdown lint | All files under `methodology-vaults/` and `role-vaults/` pass `markdownlint-cli2` per `.markdownlint-cli2.jsonc` |
 | Link resolution (markdown) | Relative markdown links in the vault resolve to real file targets |
 | Link resolution (wikilinks) | Wikilinks in the vault resolve to notes that exist in the vault folder |
 | Typed-frontmatter schema validation | Required frontmatter fields are present and correctly typed where the schema specifies them |
@@ -202,7 +202,7 @@ All of these gates run in CI on every push and pull request. Run the equivalent 
 Both paths must follow these rules. Breaking any of them will get a PR rejected.
 
 - **"Testing vaults", never "fixtures."** The word "fixture" must not appear anywhere in tracked files.
-- **Generator is the source of truth for testing vaults.** Never hand-edit files under `testing/`. To change a testing vault, change the generator and regenerate.
+- **Generator is the source of truth for testing vaults.** Never hand-edit files under `testing-vaults/`. To change a testing vault, change the generator and regenerate.
 - **No zip archives committed.** Distribution zips are built by CI and attached to GitHub Releases only. `*.zip` is gitignored; keep it that way.
 - **No em dashes or en dashes.** Use " - ", a comma, or a restructured sentence. The rule is enforced by a PreToolUse hook in the development environment.
 - **LF line endings only.** `.gitattributes` pins LF across platforms. Do not introduce CRLF.
@@ -218,5 +218,5 @@ Both paths must follow these rules. Breaking any of them will get a PR rejected.
 - [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) - the generator, source of truth for all testing vault content.
 - [`docs/guides/using-a-testing-vault.md`](using-a-testing-vault.md) - how plugin developers use the testing vaults once they exist.
 - [`docs/guides/choosing-a-methodology.md`](choosing-a-methodology.md) - overview of the four methodology vaults and when to use each.
-- [`methodologies/para/README.md`](../../methodologies/para/README.md) - worked example of the per-vault README schema (PARA).
-- [`methodologies/gtd/README.md`](../../methodologies/gtd/README.md) - worked example of the per-vault README schema (GTD).
+- [`methodology-vaults/para/README.md`](../../methodology-vaults/para/README.md) - worked example of the per-vault README schema (PARA).
+- [`methodology-vaults/gtd/README.md`](../../methodology-vaults/gtd/README.md) - worked example of the per-vault README schema (GTD).

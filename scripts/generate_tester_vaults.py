@@ -7,13 +7,13 @@ tag-curation (and general) plugins. Produces tiered vaults sized by note
 count, each packed with deliberate tag edge cases plus a per-vault README.
 
 Usage:
-    python3 generate_tester_vaults.py                 # builds all four tiers into testing/
+    python3 generate_tester_vaults.py                 # builds all four tiers into testing-vaults/
     python3 generate_tester_vaults.py --sizes 20 200  # builds only those tiers
     python3 generate_tester_vaults.py --out ./out     # custom output root
     python3 generate_tester_vaults.py --seed 123      # custom RNG seed
     python3 generate_tester_vaults.py --zip           # also zip each vault
 
-Each tier is written to <out>/scale-<size>/ (default <out> is testing/).
+Each tier is written to <out>/scale-<size>/ (default <out> is testing-vaults/).
 """
 
 import os
@@ -30,7 +30,7 @@ from collections import Counter
 
 # Version of this generator. Bump on any change that alters generated output or
 # the manifest schema. Recorded in each vault's manifest.json as generatorVersion.
-GENERATOR_VERSION = "1.0.1"
+GENERATOR_VERSION = "1.0.2"
 
 # SemVer of the generated vaults themselves. Recorded as vaultVersion and used
 # to name release zips (testing-<tier>-v<vaultVersion>.zip).
@@ -553,8 +553,8 @@ sample. Roughly 30% of notes also carry a misspelled tag.
 - Open as a vault: in Obsidian choose "Open folder as vault" and select this
   folder. Larger tiers take longer to index on first open.
 - Pull just this folder with degit, without cloning the whole repository:
-  `npx degit prisant-labs/obsidian-vault-collection/testing/{name}`
-- Or download the release zip `testing-{name}-v{manifest['vaultVersion']}.zip`
+  `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/{name}`
+- Or download the release zip `testing-vaults-{name}-v{manifest['vaultVersion']}.zip`
   from the GitHub Release and unzip it; it unpacks straight to this vault folder.
 
 ## Context primer and parser caveat
@@ -606,7 +606,7 @@ def main():
     ap = argparse.ArgumentParser(description="Generate tiered synthetic Obsidian test vaults.")
     ap.add_argument("--sizes", nargs="*", type=int, default=[20, 200, 2000, 20000],
                     help="Note-count tiers to generate (default: 20 200 2000 20000)")
-    ap.add_argument("--out", default="testing", help="Output root directory (default: testing/)")
+    ap.add_argument("--out", default="testing-vaults", help="Output root directory (default: testing-vaults/)")
     ap.add_argument("--seed", type=int, default=2026, help="Base RNG seed (default: 2026)")
     ap.add_argument("--zip", action="store_true", help="Also zip each generated vault")
     args = ap.parse_args()

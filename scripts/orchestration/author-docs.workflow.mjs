@@ -61,7 +61,7 @@ const DEFAULT_BATCH = [
     path: 'docs/architecture/repository-structure.md', model: 'sonnet', review: true,
     role: 'Fast IC', audience: 'contributors + agents (reference)',
     purpose: 'Reference map of the repository.',
-    spec: 'Diataxis reference. Annotated tree of top-level dirs (testing/, scripts/, docs/, .github/, _local/ [gitignored], LICENSE-CODE, LICENSE-CONTENT, AGENTS.md, CLAUDE.md). For each: what it holds and the rule that governs it. Note the per-vault internal shape (README.md, manifest.json, numbered folders, 09-EdgeCases). State that _local/ is gitignored planning material.',
+    spec: 'Diataxis reference. Annotated tree of top-level dirs (testing-vaults/, scripts/, docs/, .github/, _local/ [gitignored], LICENSE-CODE, LICENSE-CONTENT, AGENTS.md, CLAUDE.md). For each: what it holds and the rule that governs it. Note the per-vault internal shape (README.md, manifest.json, numbered folders, 09-EdgeCases). State that _local/ is gitignored planning material.',
   },
   {
     path: 'docs/architecture/determinism-and-reproducibility.md', model: 'opus', review: true,
@@ -73,7 +73,7 @@ const DEFAULT_BATCH = [
     path: 'docs/ci/ci-plan.md', model: 'opus', review: true,
     role: 'Senior IC', audience: 'maintainers + agents (reference/explanation)',
     purpose: 'The CI design: gates, tools, triggers, and rationale.',
-    spec: 'Reference the gates from the E-01 implementation plan: markdown lint (docs only, because vault notes deliberately violate rules), local link resolution (docs only), answer-key assertion (scripts/verify_manifests.py recomputes counts and asserts against manifest.json), reproducibility (regenerate and diff), and the release workflow (on tag, build one zip per vault named testing-<vault>-v<semver>.zip and attach to the Release). State triggers (push/PR for validate; tag for release), that third-party actions are pinned to commit SHAs, and that lint/link run on docs only by design. Note zips are never committed.',
+    spec: 'Reference the gates from the E-01 implementation plan: markdown lint (docs only, because vault notes deliberately violate rules), local link resolution (docs only), answer-key assertion (scripts/verify_manifests.py recomputes counts and asserts against manifest.json), reproducibility (regenerate and diff), and the release workflow (on tag, build one zip per vault named testing-vaults-<vault>-v<semver>.zip and attach to the Release). State triggers (push/PR for validate; tag for release), that third-party actions are pinned to commit SHAs, and that lint/link run on docs only by design. Note zips are never committed.',
   },
 ]
 
@@ -120,7 +120,7 @@ function authorPrompt(a) {
     `Role: ${a.role}. Author one documentation file for the Obsidian Vault Collection repository.`,
     ``,
     `Repository facts you may rely on:`,
-    `- Public repo hosting Obsidian "testing vaults" (deterministic, answer-keyed) for plugin developers. Current release v0.1.0 ships four scale-tier vaults under testing/scale-{20,200,2000,20000}.`,
+    `- Public repo hosting Obsidian "testing vaults" (deterministic, answer-keyed) for plugin developers. Current release v0.1.0 ships four scale-tier vaults under testing-vaults/scale-{20,200,2000,20000}.`,
     `- Generator: scripts/generate_tester_vaults.py (deterministic, base seed 2026). manifest.json answer keys are added in the current code phase.`,
     `- Licenses: MIT (LICENSE-CODE) for code; CC0 1.0 (LICENSE-CONTENT) for vault content.`,
     `- Sibling docs already exist: AGENTS.md, CLAUDE.md, docs/agentic/operating-model.md.`,

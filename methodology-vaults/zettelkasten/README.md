@@ -25,7 +25,7 @@ The content is illustrative sample content - it exists to show how the method wo
 **Pull just this folder** with degit, without cloning the whole repository:
 
 ```
-npx degit prisant-labs/obsidian-vault-collection/methodologies/zettelkasten
+npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/zettelkasten
 ```
 
 Once the vault is open, start with `START-HERE.md`. Then open `Index - Habit Formation.md` to see what a structure note looks like, and follow the `wikilinks` between the example permanent notes to see how ideas connect across notes.

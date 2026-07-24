@@ -20,11 +20,11 @@ notes that declare the key type, not folder membership.
 The parser is stdlib-only and handles the flat "key: value" frontmatter these
 vaults use, so CI needs no third-party YAML dependency.
 
-testing/ is excluded (generated content, covered by its own answer-key gate).
+testing-vaults/ is excluded (generated content, covered by its own answer-key gate).
 
 Usage:
     python3 validate_frontmatter.py
-    python3 validate_frontmatter.py roles/student
+    python3 validate_frontmatter.py role-vaults/student
 
 Exit 0 if all frontmatter validates; 1 otherwise.
 """
@@ -33,8 +33,8 @@ import os
 import re
 import sys
 
-DEFAULT_ROOTS = ["methodologies", "roles"]
-EXCLUDE_DIRS = {"testing", "_local", ".git", "node_modules", ".github"}
+DEFAULT_ROOTS = ["methodology-vaults", "role-vaults"]
+EXCLUDE_DIRS = {"testing-vaults", "_local", ".git", "node_modules", ".github"}
 
 _FM_RE = re.compile(r"^---\n(.*?)\n---", re.S)
 _KV_RE = re.compile(r"^([A-Za-z0-9_-]+):\s*(.*)$")
@@ -47,7 +47,7 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 #   dates:     fields that must match YYYY-MM-DD when present.
 #   required:  fields a gated key note must carry (enforced on the key type only).
 SCHEMAS = {
-    "methodologies/gtd/": {
+    "methodology-vaults/gtd/": {
         "gate_type": None,
         "enums": {
             "type": {"action", "project", "reference"},
@@ -55,25 +55,25 @@ SCHEMAS = {
         },
         "dates": ["due"],
     },
-    "roles/student/": {
+    "role-vaults/student/": {
         "gate_type": "assignment",
         "enums": {"status": {"todo", "in-progress", "submitted", "graded"}},
         "dates": ["due"],
         "required": ["status"],
     },
-    "roles/writer/": {
+    "role-vaults/writer/": {
         "gate_type": "scene",
         "enums": {"status": {"outline", "draft", "revised", "final"}},
         "dates": [],
         "required": ["status"],
     },
-    "roles/researcher/": {
+    "role-vaults/researcher/": {
         "gate_type": "literature",
         "enums": {"status": {"to-read", "reading", "read"}},
         "dates": [],
         "required": ["status"],
     },
-    "roles/software-developer/": {
+    "role-vaults/software-developer/": {
         "gate_type": "adr",
         "enums": {"status": {"proposed", "accepted", "superseded", "rejected"}},
         "dates": ["date"],

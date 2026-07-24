@@ -39,39 +39,39 @@ jobs:
       - name: Build one zip per testing vault
         run: |
           mkdir -p dist
-          for dir in testing/scale-*; do
+          for dir in testing-vaults/scale-*; do
             name=$(basename "$dir")
             version=$(python -c "import json; print(json.load(open('${dir}/manifest.json'))['vaultVersion'])")
-            zipname="testing-${name}-v${version}.zip"
-            # Zip from inside testing/ so the archive unpacks to <name>/,
+            zipname="testing-vaults-${name}-v${version}.zip"
+            # Zip from inside testing-vaults/ so the archive unpacks to <name>/,
             # matching what a user gets from degit.
-            ( cd testing && zip -r "../dist/${zipname}" "${name}" )
+            ( cd testing-vaults && zip -r "../dist/${zipname}" "${name}" )
             echo "built dist/${zipname}"
           done
 
       - name: Build one zip per methodology vault
         run: |
-          for dir in methodologies/*/; do
+          for dir in methodology-vaults/*/; do
             [ -d "$dir" ] || continue
             name=$(basename "$dir")
             # Authored vaults have no manifest.json; take the version from the
             # per-vault README's "vaultVersion:" line, defaulting to 0.1.0.
             version=$(grep -i vaultVersion "${dir}README.md" | grep -oE '[0-9]+[.][0-9]+[.][0-9]+' | head -1)
             version=${version:-0.1.0}
-            zipname="methodologies-${name}-v${version}.zip"
-            ( cd methodologies && zip -r "../dist/${zipname}" "${name}" )
+            zipname="methodology-vaults-${name}-v${version}.zip"
+            ( cd methodology-vaults && zip -r "../dist/${zipname}" "${name}" )
             echo "built dist/${zipname}"
           done
 
       - name: Build one zip per role vault
         run: |
-          for dir in roles/*/; do
+          for dir in role-vaults/*/; do
             [ -d "$dir" ] || continue
             name=$(basename "$dir")
             version=$(grep -i vaultVersion "${dir}README.md" | grep -oE '[0-9]+[.][0-9]+[.][0-9]+' | head -1)
             version=${version:-0.1.0}
-            zipname="roles-${name}-v${version}.zip"
-            ( cd roles && zip -r "../dist/${zipname}" "${name}" )
+            zipname="role-vaults-${name}-v${version}.zip"
+            ( cd role-vaults && zip -r "../dist/${zipname}" "${name}" )
             echo "built dist/${zipname}"
           done
           ls -l dist

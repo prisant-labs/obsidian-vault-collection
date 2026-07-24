@@ -1,6 +1,6 @@
 # writer
 
-A role starter vault for fiction writers and novelists. Open `roles/writer/` in Obsidian
+A role starter vault for fiction writers and novelists. Open `role-vaults/writer/` in Obsidian
 via "Open folder as vault" and start drafting your novel with a realistic, ready-to-use
 structure. No plugins required beyond core Obsidian.
 

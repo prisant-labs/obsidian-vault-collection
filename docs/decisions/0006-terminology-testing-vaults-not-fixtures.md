@@ -24,7 +24,7 @@ The developer-facing vault family needs a consistent name across documentation, 
 
 ## Decision Outcome
 
-Chosen option: **1 - testing vaults**. Every tracked file uses "testing vaults" to refer to the developer-facing vault family. The word "fixtures" appears only inside statements of this rule (such as this ADR and the governing rule in `AGENTS.md` and `CLAUDE.md`). The directory is named `testing/`, not `fixtures/`.
+Chosen option: **1 - testing vaults**. Every tracked file uses "testing vaults" to refer to the developer-facing vault family. The word "fixtures" appears only inside statements of this rule (such as this ADR and the governing rule in `AGENTS.md` and `CLAUDE.md`). The directory is named `testing-vaults/`, not `fixtures/`.
 
 ### Consequences
 

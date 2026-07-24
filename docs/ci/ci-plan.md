@@ -37,7 +37,7 @@ Three decisions shape the whole CI surface.
 
 - **What:** style and structure linting of repository documentation.
 - **Tool:** `markdownlint-cli`.
-- **Scope:** `README.md`, `CONTRIBUTING.md`, and `testing/*/README.md`. Vault note bodies are excluded.
+- **Scope:** `README.md`, `CONTRIBUTING.md`, and `testing-vaults/*/README.md`. Vault note bodies are excluded.
 - **Why:** prose quality matters where humans read for guidance. It does not matter, and would actively misfire, over notes engineered to break parsers. See design principle 1 above.
 
 ### 2. Local link resolution (docs only)
@@ -51,7 +51,7 @@ Three decisions shape the whole CI surface.
 
 - **What:** confirm that every vault's shipped answer key still matches the vault content.
 - **Tool:** `python scripts/verify_manifests.py`.
-- **How:** the script walks each `testing/scale-*/` folder and recomputes the four counted fields, `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, using the same parsing rules as the generator (it imports the shared logic from [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) rather than reimplementing it). It compares each recomputed value against the value stored in that vault's `manifest.json`, prints any mismatching field per vault, and exits non-zero on any mismatch.
+- **How:** the script walks each `testing-vaults/scale-*/` folder and recomputes the four counted fields, `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, using the same parsing rules as the generator (it imports the shared logic from [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) rather than reimplementing it). It compares each recomputed value against the value stored in that vault's `manifest.json`, prints any mismatching field per vault, and exits non-zero on any mismatch.
 - **Why:** the answer keys are the differentiator of this collection - a developer trusts the count in `manifest.json` as ground truth. This gate keeps the key honest: if content and key ever disagree, CI turns red and names the field. `expectedTagCount` follows Obsidian's tag rule that a tag must contain at least one non-numerical character (for example, `#1984` is not a valid tag but `#y1984` is), while `rawRegexTagCount` is a naive `#\S+` census kept alongside it to document the difference (Obsidian Help, cited in the E-01 strategy brief verified-facts table under `_local/`; confidence high).
 
 ### 4. Reproducibility
@@ -59,13 +59,13 @@ Three decisions shape the whole CI surface.
 - **What:** prove that the committed vaults are exactly what the generator produces today.
 - **Tool:** the generator plus a git diff. Run `python scripts/generate_tester_vaults.py --out <tmp>/regen`, then `git diff --no-index testing <tmp>/regen/testing`.
 - **Pass condition:** zero differences. Any diff fails the job.
-- **Why:** determinism is a shipped guarantee, not a hope. This gate is what makes "the generator is the source of truth" enforceable: a hand-edit to any `testing/` note, or a generator change that was not followed by a regenerate, shows up here as a diff. LF-only line endings pinned in `.gitattributes` protect this gate from a false diff between a Windows developer checkout and the Linux CI runner.
+- **Why:** determinism is a shipped guarantee, not a hope. This gate is what makes "the generator is the source of truth" enforceable: a hand-edit to any `testing-vaults/` note, or a generator change that was not followed by a regenerate, shows up here as a diff. LF-only line endings pinned in `.gitattributes` protect this gate from a false diff between a Windows developer checkout and the Linux CI runner.
 
 ## The release workflow
 
 `release.yml` triggers on a pushed tag matching `v*`. Tagging is a deliberate human action; the workflow reacts to it.
 
-For each `testing/scale-*/` vault folder, the workflow reads `vaultVersion` from that vault's `manifest.json` and builds one archive named `testing-<vault>-v<semver>.zip`, where `<vault>` is the folder name and `<semver>` is the vault version. For the v0.1.0 release this yields four archives: `testing-scale-20-v0.1.0.zip`, `testing-scale-200-v0.1.0.zip`, `testing-scale-2000-v0.1.0.zip`, and `testing-scale-20000-v0.1.0.zip`. Each zip is rooted so that unzipping yields the vault folder directly, ready for Obsidian's "Open folder as vault". All archives are attached to the GitHub Release for the tag via a SHA-pinned release action.
+For each `testing-vaults/scale-*/` vault folder, the workflow reads `vaultVersion` from that vault's `manifest.json` and builds one archive named `testing-vaults-<vault>-v<semver>.zip`, where `<vault>` is the folder name and `<semver>` is the vault version. For the v0.1.0 release this yields four archives: `testing-vaults-scale-20-v0.1.0.zip`, `testing-vaults-scale-200-v0.1.0.zip`, `testing-vaults-scale-2000-v0.1.0.zip`, and `testing-vaults-scale-20000-v0.1.0.zip`. Each zip is rooted so that unzipping yields the vault folder directly, ready for Obsidian's "Open folder as vault". All archives are attached to the GitHub Release for the tag via a SHA-pinned release action.
 
 The zips exist only as Release assets and as transient files on the Actions runner. None is committed to the repository, consistent with design principle 3.
 
@@ -81,11 +81,11 @@ The zips exist only as Release assets and as transient files on the Actions runn
 
 | Gate | Tool | Scope |
 |------|------|-------|
-| Markdown lint | `markdownlint-cli` | docs only (`README.md`, `CONTRIBUTING.md`, `testing/*/README.md`) |
+| Markdown lint | `markdownlint-cli` | docs only (`README.md`, `CONTRIBUTING.md`, `testing-vaults/*/README.md`) |
 | Link resolution | `lychee --offline` or `remark-validate-links` | docs only, same set |
-| Answer-key assertion | `python scripts/verify_manifests.py` | all `testing/scale-*/` |
-| Reproducibility | generator plus `git diff --no-index` | all `testing/` |
-| Release zips | zip build plus SHA-pinned release action | all `testing/scale-*/`, at tag only |
+| Answer-key assertion | `python scripts/verify_manifests.py` | all `testing-vaults/scale-*/` |
+| Reproducibility | generator plus `git diff --no-index` | all `testing-vaults/` |
+| Release zips | zip build plus SHA-pinned release action | all `testing-vaults/scale-*/`, at tag only |
 
 ## What CI does not do
 

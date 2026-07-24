@@ -2,9 +2,9 @@
 
 **Document type:** Explanation (Diataxis). **Goal:** understand why this repository's testing vaults exist, what they cover today, and how the answer-key idea is meant to work.
 
-**Audience:** plugin developers who want the reasoning behind the `testing/` family, not the operating steps.
+**Audience:** plugin developers who want the reasoning behind the `testing-vaults/` family, not the operating steps.
 
-If you build an Obsidian plugin that touches tags, links, frontmatter properties, Bases, or Canvas, you eventually have to answer a question your unit tests cannot answer for you: does my plugin agree with what Obsidian itself does on the edge cases? This guide explains why the `testing/` family in this repository exists, what it covers today, and how the answer-key idea is meant to work once you are testing against it.
+If you build an Obsidian plugin that touches tags, links, frontmatter properties, Bases, or Canvas, you eventually have to answer a question your unit tests cannot answer for you: does my plugin agree with what Obsidian itself does on the edge cases? This guide explains why the `testing-vaults/` family in this repository exists, what it covers today, and how the answer-key idea is meant to work once you are testing against it.
 
 This is an explanation document, not a step-by-step how-to. For the mechanics of picking a tier, getting a vault, and asserting against its answer key, see [`docs/guides/using-a-testing-vault.md`](using-a-testing-vault.md). For the full per-vault folder map, see [`docs/architecture/repository-structure.md`](../architecture/repository-structure.md).
 
@@ -21,7 +21,7 @@ Vault content in this repository is licensed CC0 1.0 (see [`LICENSE-CONTENT`](..
 
 ## What the testing family covers today
 
-The current release, v0.1.0, ships four scale-tier testing vaults under `testing/` (`scale-20`, `scale-200`, `scale-2000`, `scale-20000`), each generated deterministically by [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) from a fixed base seed (2026; the per-tier seed is the base seed plus the tier's note-count target). Because the generator is the source of truth, every tier can be reproduced byte-for-byte by re-running it, and any hand-edit to vault content is, by project rule, a bug to be fixed by changing the generator instead. The full mechanics of that guarantee, seeding, LF pinning, and the ordering hazards that could break it, are covered in [`docs/architecture/determinism-and-reproducibility.md`](../architecture/determinism-and-reproducibility.md).
+The current release, v0.1.0, ships four scale-tier testing vaults under `testing-vaults/` (`scale-20`, `scale-200`, `scale-2000`, `scale-20000`), each generated deterministically by [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) from a fixed base seed (2026; the per-tier seed is the base seed plus the tier's note-count target). Because the generator is the source of truth, every tier can be reproduced byte-for-byte by re-running it, and any hand-edit to vault content is, by project rule, a bug to be fixed by changing the generator instead. The full mechanics of that guarantee, seeding, LF pinning, and the ordering hazards that could break it, are covered in [`docs/architecture/determinism-and-reproducibility.md`](../architecture/determinism-and-reproducibility.md).
 
 The four tiers share the same folder structure and edge-case design (mapped in full in [`docs/architecture/repository-structure.md`](../architecture/repository-structure.md)), so you can validate correctness at a small size and then check performance and stability at larger sizes without changing what you are testing for. Every note combines YAML frontmatter tags with a body built from a heading, a few paragraphs, an inline-tag line, a links section, and a hex-color sample, and each tier reserves a `09-EdgeCases` folder for the tag-parsing edge cases below.
 
@@ -52,7 +52,7 @@ A testing vault is only as useful as your ability to check your plugin's output 
 
 With that file in hand, a plugin's test suite (or this repository's own CI) can walk a vault, recompute the same counts, and assert equality instead of a human eyeballing whether the numbers look right. A mismatch means one of two things: either the vault drifted from the generator (a reproducibility bug in this repository), or your plugin's parsing logic disagrees with Obsidian's on a specific token, which is precisely the signal you are testing for.
 
-As of this writing, `manifest.json` answer keys are being added to each testing vault as part of the current code phase. Until a given vault's manifest lands, its edge-case counts are still documented in that vault's own `README.md` (see the "At a glance" section in, for example, `testing/scale-20/README.md`), and the vault itself is still fully deterministic: you can regenerate it yourself with the pinned seed and diff the result to confirm nothing has drifted. Check each vault's README version and changelog section for its current status.
+As of this writing, `manifest.json` answer keys are being added to each testing vault as part of the current code phase. Until a given vault's manifest lands, its edge-case counts are still documented in that vault's own `README.md` (see the "At a glance" section in, for example, `testing-vaults/scale-20/README.md`), and the vault itself is still fully deterministic: you can regenerate it yourself with the pinned seed and diff the result to confirm nothing has drifted. Check each vault's README version and changelog section for its current status.
 
 ## What is coming
 

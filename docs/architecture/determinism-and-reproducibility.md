@@ -4,17 +4,17 @@ This is an explanation document (in Diataxis terms): it exists to help contribut
 
 ## The guarantee
 
-The developer testing vaults under `testing/scale-{20,200,2000,20000}` are a shipped, byte-identical reproducibility guarantee. Anyone who checks out the repository and runs the generator on any supported platform gets output that is **byte-for-byte identical** to what is committed. Not "equivalent," not "same tags in a different order" - identical bytes, so that `git diff` reports nothing.
+The developer testing vaults under `testing-vaults/scale-{20,200,2000,20000}` are a shipped, byte-identical reproducibility guarantee. Anyone who checks out the repository and runs the generator on any supported platform gets output that is **byte-for-byte identical** to what is committed. Not "equivalent," not "same tags in a different order" - identical bytes, so that `git diff` reports nothing.
 
 This matters because the vaults exist to be an answer key. A plugin developer runs their tag parser against a vault and compares the result to the vault's `manifest.json` answer key. If the vault a developer downloaded could differ from the vault the manifest was computed against, the answer key would be untrustworthy. Determinism is what makes the answer key honest, and reproducibility is what lets CI prove the committed vaults still match the generator.
 
 ## Source of truth: generator, not vaults
 
-The generator at [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) is the single source of truth. The vault trees under `testing/` are **vendored output**: they are committed to git for convenience (so consumers can browse, clone, or `degit` without running Python), but they are not authored artifacts. They are a snapshot of what the generator produces.
+The generator at [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) is the single source of truth. The vault trees under `testing-vaults/` are **vendored output**: they are committed to git for convenience (so consumers can browse, clone, or `degit` without running Python), but they are not authored artifacts. They are a snapshot of what the generator produces.
 
 The practical consequences:
 
-- **Never hand-edit vault content.** A manual edit to a file under `testing/` is by definition a divergence from the generator, and the reproducibility gate will reject it. To change what a vault contains, change the generator and regenerate.
+- **Never hand-edit vault content.** A manual edit to a file under `testing-vaults/` is by definition a divergence from the generator, and the reproducibility gate will reject it. To change what a vault contains, change the generator and regenerate.
 - **The generator owns the READMEs too.** Each vault's `README.md` is emitted by `write_readme(...)` from computed statistics, so it is part of the reproducible output, not a separately maintained file.
 - **Diffs are the review surface.** When you change the generator, the regenerated diff *is* the change under review. A clean, intended diff is the evidence that your change did what you meant and nothing more.
 
@@ -75,10 +75,10 @@ The reproducibility gate is the automated backstop that proves the committed vau
 
 1. Regenerate into a throwaway location, for example:
    `python scripts/generate_tester_vaults.py --out /tmp/regen`
-   (each tier is written to `/tmp/regen/scale-<n>`, mirroring `testing/scale-<n>`).
+   (each tier is written to `/tmp/regen/scale-<n>`, mirroring `testing-vaults/scale-<n>`).
 2. Diff the regenerated tree against the committed tree:
    `git diff --no-index testing /tmp/regen`
-   (both roots hold `scale-*`, so this compares out-root to out-root; there is no nested `testing/` under the out-root).
+   (both roots hold `scale-*`, so this compares out-root to out-root; there is no nested `testing-vaults/` under the out-root).
 3. **Fail the job on any difference.** A non-empty diff means the committed vaults and the generator disagree, which invalidates the answer keys until resolved.
 
 This runs in CI on every pull request as one of the vault-content gates, alongside the answer-key assertion (`verify_manifests.py`, which recomputes each `manifest.json` field and fails on mismatch). Both the CI workflow and `verify_manifests.py` land in the CI phase of the current release; the commands above are the enforced contract they implement. The negative test for the gate is deliberate: hand-edit a single note or manifest field on a throwaway branch and confirm the corresponding job turns red with the specific difference named, then discard the branch. Note that CI regenerates on a single platform, so this gate proves same-platform reproducibility; cross-platform byte-identity additionally rests on the LF pin and the generator's explicit `newline="\n"` writes plus the determinism discipline above, not on CI re-running per platform.
@@ -89,7 +89,7 @@ Because vault note bodies intentionally contain malformed markdown and deliberat
 
 This is the single operating rule that keeps the guarantee true:
 
-> **Any change to the generator is followed by a regenerate plus diff before the commit that includes it.** Run `python scripts/generate_tester_vaults.py`, then inspect `git diff` over `testing/` and confirm the only differences are the ones you intended. Commit the generator change and the regenerated vault output together, so the tree is never in a state where the generator and its committed output disagree.
+> **Any change to the generator is followed by a regenerate plus diff before the commit that includes it.** Run `python scripts/generate_tester_vaults.py`, then inspect `git diff` over `testing-vaults/` and confirm the only differences are the ones you intended. Commit the generator change and the regenerated vault output together, so the tree is never in a state where the generator and its committed output disagree.
 
 Corollaries:
 

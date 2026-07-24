@@ -7,9 +7,9 @@ name: gates
 #
 # Two CI lanes plus lint and links:
 #   answer-key      - committed content must match each vault's manifest.json.
-#   reproducibility - the generator must reproduce testing/ byte-for-byte.
+#   reproducibility - the generator must reproduce testing-vaults/ byte-for-byte.
 #   links           - relative Markdown links in docs and authored vaults resolve.
-#   lint            - Markdown style for docs and authored vaults (testing/ excluded).
+#   lint            - Markdown style for docs and authored vaults (testing-vaults/ excluded).
 #   frontmatter     - authored-vault typed frontmatter matches its per-vault schema.
 #   privacy         - authored vaults carry no likely-real personal data.
 #   structure       - each authored vault opens as a vault (README + worked notes).
@@ -44,16 +44,16 @@ jobs:
           python-version: "3.12"
       - name: Regenerate testing vaults from seed
         run: python scripts/generate_tester_vaults.py
-      - name: Assert testing/ is byte-identical to a fresh generation
+      - name: Assert testing-vaults/ is byte-identical to a fresh generation
         run: |
-          if ! git diff --quiet -- testing/; then
+          if ! git diff --quiet -- testing-vaults/; then
             echo "::error::Reproducibility gate failed: regenerated content differs from committed."
-            git diff --stat -- testing/
+            git diff --stat -- testing-vaults/
             exit 1
           fi
-          if [ -n "$(git status --porcelain -- testing/)" ]; then
+          if [ -n "$(git status --porcelain -- testing-vaults/)" ]; then
             echo "::error::Reproducibility gate failed: regeneration added or removed files."
-            git status --porcelain -- testing/
+            git status --porcelain -- testing-vaults/
             exit 1
           fi
           echo "Reproducibility gate passed."
@@ -110,7 +110,7 @@ jobs:
       - name: Assert each authored vault has a README and worked notes
         run: |
           fail=0
-          for fam in methodologies roles; do
+          for fam in methodology-vaults role-vaults; do
             [ -d "$fam" ] || continue
             for dir in "$fam"/*/; do
               [ -d "$dir" ] || continue

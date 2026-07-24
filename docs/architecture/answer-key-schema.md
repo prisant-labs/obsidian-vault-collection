@@ -1,12 +1,12 @@
 # Answer-Key Schema (`manifest.json`)
 
-**Document type:** Reference (Diataxis). Every testing vault under `testing/scale-<n>/` ships a `manifest.json` in its root: the machine-readable answer key a plugin developer asserts against, and the contract CI re-derives and enforces. This page defines each field precisely enough that an independent implementation could reproduce it.
+**Document type:** Reference (Diataxis). Every testing vault under `testing-vaults/scale-<n>/` ships a `manifest.json` in its root: the machine-readable answer key a plugin developer asserts against, and the contract CI re-derives and enforces. This page defines each field precisely enough that an independent implementation could reproduce it.
 
 The definitions below are not aspirational: they describe exactly what [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) computes, and CI's `verify_manifests.py` recomputes the same values by importing the generator's own census functions (not a reimplementation), so the generator and the checker cannot drift.
 
 ## Example
 
-`testing/scale-20/manifest.json` (keys are emitted sorted):
+`testing-vaults/scale-20/manifest.json` (keys are emitted sorted):
 
 ```json
 {
@@ -73,11 +73,11 @@ SHA-256 hex of a stable serialization (`json.dumps(..., sort_keys=True, separato
 
 ### `vaultVersion`
 
-The vault's own SemVer (`VAULT_VERSION`, currently `"0.1.0"`). It also names the release zip: `testing-<tier>-v<vaultVersion>.zip`.
+The vault's own SemVer (`VAULT_VERSION`, currently `"0.1.0"`). It also names the release zip: `testing-vaults-<tier>-v<vaultVersion>.zip`.
 
 ## How CI enforces this
 
-`verify_manifests.py` (lands in the CI phase of v0.1.0) walks each `testing/scale-*/`, imports and calls the generator's census functions to recompute `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, and asserts each equals the committed `manifest.json`. A mismatch fails the build with the differing field named. Because the checker reuses the generator's functions rather than a parallel regex, the answer key cannot silently drift from the code that produced it. See [`docs/ci/ci-plan.md`](../ci/ci-plan.md).
+`verify_manifests.py` (lands in the CI phase of v0.1.0) walks each `testing-vaults/scale-*/`, imports and calls the generator's census functions to recompute `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, and asserts each equals the committed `manifest.json`. A mismatch fails the build with the differing field named. Because the checker reuses the generator's functions rather than a parallel regex, the answer key cannot silently drift from the code that produced it. See [`docs/ci/ci-plan.md`](../ci/ci-plan.md).
 
 ## Related documents
 

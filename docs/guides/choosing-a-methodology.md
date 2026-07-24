@@ -18,7 +18,7 @@ PARA, Zettelkasten, Maps of Content, and GTD each solve a different problem. The
 
 **Canonical source:** David Allen, *Getting Things Done: The Art of Stress-Free Productivity* (2001; revised edition 2015, Penguin Books; ISBN 978-0-14-312737-4). "Getting Things Done" and "GTD" are registered trademarks of the David Allen Company.
 
-**Vault:** [methodologies/gtd](../../methodologies/gtd) - start with [START-HERE.md](../../methodologies/gtd/START-HERE.md).
+**Vault:** [methodology-vaults/gtd](../../methodology-vaults/gtd) - start with [START-HERE.md](../../methodology-vaults/gtd/START-HERE.md).
 
 ## PARA - Projects, Areas, Resources, Archive
 
@@ -30,7 +30,7 @@ PARA, Zettelkasten, Maps of Content, and GTD each solve a different problem. The
 
 **Canonical source:** Tiago Forte, *The PARA Method: Simplify, Organise and Master Your Digital Life* (Profile Books, 2023). Forte's original web introduction is at [fortelabs.com/blog/para](https://fortelabs.com/blog/para/).
 
-**Vault:** [methodologies/para](../../methodologies/para) - start with [START-HERE.md](../../methodologies/para/START-HERE.md).
+**Vault:** [methodology-vaults/para](../../methodology-vaults/para) - start with [START-HERE.md](../../methodology-vaults/para/START-HERE.md).
 
 ## Zettelkasten - The Slip-Box
 
@@ -42,7 +42,7 @@ PARA, Zettelkasten, Maps of Content, and GTD each solve a different problem. The
 
 **Canonical source:** Sonke Ahrens, *How to Take Smart Notes* (2017; ISBN 978-1542866507), which translates Niklas Luhmann's original card-index practice into a contemporary workflow. The community site [zettelkasten.de](https://zettelkasten.de) is an active practitioner reference.
 
-**Vault:** [methodologies/zettelkasten](../../methodologies/zettelkasten) - start with [START-HERE.md](../../methodologies/zettelkasten/START-HERE.md).
+**Vault:** [methodology-vaults/zettelkasten](../../methodology-vaults/zettelkasten) - start with [START-HERE.md](../../methodology-vaults/zettelkasten/START-HERE.md).
 
 ## Maps of Content
 
@@ -54,7 +54,7 @@ PARA, Zettelkasten, Maps of Content, and GTD each solve a different problem. The
 
 **Popularized by:** Nick Milo through his Linking Your Thinking (LYT) framework at [linkingyourthinking.com](https://linkingyourthinking.com). The generic MOC and HOME note pattern is not affiliated with, endorsed by, or produced by Nick Milo, Linking Your Thinking, or Ideaverse.
 
-**Vault:** [methodologies/maps-of-content](../../methodologies/maps-of-content) - start with [START-HERE.md](../../methodologies/maps-of-content/START-HERE.md).
+**Vault:** [methodology-vaults/maps-of-content](../../methodology-vaults/maps-of-content) - start with [START-HERE.md](../../methodology-vaults/maps-of-content/START-HERE.md).
 
 ## Quick decision aid
 
@@ -80,7 +80,7 @@ Start with one. Add a second when you know why you need it.
 ## See also
 
 - [AGENTS.md](../../AGENTS.md) - repository golden rules and layout.
-- [methodologies/para](../../methodologies/para) - PARA starter vault.
-- [methodologies/zettelkasten](../../methodologies/zettelkasten) - Zettelkasten starter vault.
-- [methodologies/maps-of-content](../../methodologies/maps-of-content) - Maps of Content starter vault.
-- [methodologies/gtd](../../methodologies/gtd) - GTD starter vault.
+- [methodology-vaults/para](../../methodology-vaults/para) - PARA starter vault.
+- [methodology-vaults/zettelkasten](../../methodology-vaults/zettelkasten) - Zettelkasten starter vault.
+- [methodology-vaults/maps-of-content](../../methodology-vaults/maps-of-content) - Maps of Content starter vault.
+- [methodology-vaults/gtd](../../methodology-vaults/gtd) - GTD starter vault.

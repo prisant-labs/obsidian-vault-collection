@@ -15,7 +15,7 @@ The project hosts multiple vault families (testing vaults now; methodologies and
 - Contributors and plugin developers should be able to browse or degit any vault without navigating multiple repositories.
 - Cross-family generator changes should be atomic: one commit, one CI run, one review.
 - CI configuration and scripts should have a single home.
-- The degit workflow (`degit user/repo/testing/scale-200`) must work without submodule resolution.
+- The degit workflow (`degit user/repo/testing-vaults/scale-200`) must work without submodule resolution.
 
 ## Considered Options
 

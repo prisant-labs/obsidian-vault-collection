@@ -14,7 +14,7 @@ body:
       label: Affected component
       description: Which part of the repo is affected?
       options:
-        - "Testing vault content (a file inside testing/scale-*)"
+        - "Testing vault content (a file inside testing-vaults/scale-*)"
         - "manifest.json answer key (wrong counts, wrong metadata, or missing entries)"
         - "Generator (scripts/generate_tester_vaults.py)"
         - "Validator (scripts/verify_manifests.py or another script)"
@@ -28,7 +28,7 @@ body:
     attributes:
       label: Vault or tier
       description: Which vault or tier is affected? Leave blank if the bug is in the generator or CI only.
-      placeholder: "e.g. testing/scale-200, all tiers"
+      placeholder: "e.g. testing-vaults/scale-200, all tiers"
 
   - type: textarea
     id: expected

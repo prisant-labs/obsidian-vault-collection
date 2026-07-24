@@ -67,7 +67,7 @@ body:
       label: Acknowledgements
       options:
         - label: >
-            For testing vaults: I understand that content under testing/ is generated output, not
+            For testing vaults: I understand that content under testing-vaults/ is generated output, not
             hand-edited files. Any change to a testing vault means changing the generator
             (scripts/generate_tester_vaults.py) and regenerating - never editing vault files directly.
           required: false

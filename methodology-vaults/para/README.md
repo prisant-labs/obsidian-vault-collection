@@ -29,7 +29,7 @@ The numbered prefix keeps the folders in actionability order in any file browser
 You can pull just this folder without cloning the full repository:
 
 ```
-npx degit prisant-labs/obsidian-vault-collection/methodologies/para
+npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/para
 ```
 
 ## Context primer

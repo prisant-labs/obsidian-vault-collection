@@ -25,7 +25,7 @@ The role-vaults release: four hand-authored role and domain starter vaults, each
 
 ### Added
 
-- Role starter vaults under `roles/`: Student, Writer/Novelist, Researcher/Academic, and Software Developer. Each is a hand-authored, realistic, minimal vault with a role-specific folder taxonomy, typed frontmatter for its key note type, a Bases saved view (Obsidian 1.9.10 or later) for a query that role runs, worked fictional examples, templates, and a per-vault README. Unlike methodology vaults, role vaults carry no canonical-source citation or independence statement, since a role is a person type, not a named method.
+- Role starter vaults under `role-vaults/`: Student, Writer/Novelist, Researcher/Academic, and Software Developer. Each is a hand-authored, realistic, minimal vault with a role-specific folder taxonomy, typed frontmatter for its key note type, a Bases saved view (Obsidian 1.9.10 or later) for a query that role runs, worked fictional examples, templates, and a per-vault README. Unlike methodology vaults, role vaults carry no canonical-source citation or independence statement, since a role is a person type, not a named method.
 - The authored-vault CI lane now covers role vaults: `scripts/validate_frontmatter.py` gained a per-vault schema registry (each role's key note type gated on `type`), and `scripts/scan_privacy.py` accepts reserved `example.<tld>` domains and their subdomains while still rejecting look-alike real hosts.
 - Guide: `docs/guides/choosing-a-role-vault.md`, helping a user pick among the four role starters.
 
@@ -35,7 +35,7 @@ The methodology-starters release: four faithful, minimal PKM method starter vaul
 
 ### Added
 
-- Methodology starter vaults under `methodologies/`: PARA, Zettelkasten, Maps of Content, and GTD. Each is a faithful, minimal, hand-authored vault with a START-HERE note, worked examples, templates, a cited canonical source, an independence statement, and a per-vault README with version and changelog.
+- Methodology starter vaults under `methodology-vaults/`: PARA, Zettelkasten, Maps of Content, and GTD. Each is a faithful, minimal, hand-authored vault with a START-HERE note, worked examples, templates, a cited canonical source, an independence statement, and a per-vault README with version and changelog.
 - Authored-vault CI lane, distinct from the testing family's answer-key and reproducibility gates: `scripts/validate_frontmatter.py` (typed-frontmatter schema validation, mandatory for the GTD vault), `scripts/scan_privacy.py` (fails on likely-real personal data), and wikilink resolution added to `scripts/check_links.py` (Templates excluded). Both new gates run as jobs in `validate.yml`.
 - Guide: `docs/guides/choosing-a-methodology.md`, helping a user pick among the four methodology starters.
 
@@ -45,10 +45,10 @@ The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults
 
 ### Added
 
-- Testing vaults `testing/scale-{20,200,2000,20000}`, each with a `manifest.json` answer key: `noteCount`, `expectedTagCount` (Obsidian metadataCache semantics), `rawRegexTagCount` (naive scan, for contrast), `linkCount`, `seed`, `generatorVersion`, `configHash`, `vaultVersion`.
+- Testing vaults `testing-vaults/scale-{20,200,2000,20000}`, each with a `manifest.json` answer key: `noteCount`, `expectedTagCount` (Obsidian metadataCache semantics), `rawRegexTagCount` (naive scan, for contrast), `linkCount`, `seed`, `generatorVersion`, `configHash`, `vaultVersion`.
 - Deterministic generator `scripts/generate_tester_vaults.py` as the source of truth for testing vaults: base seed 2026, LF-safe writes (`newline="\n"`), and a deterministic census (sorted traversal, explicit tie-breaks).
-- Continuous validation via `.github/workflows/validate.yml` on every push and pull request, in four lanes: answer-key assertion (`scripts/verify_manifests.py`, which recomputes each vault's counts by importing the generator's census so the rules cannot drift), generator reproducibility (regenerate and require a byte-identical `testing/`), local Markdown link resolution (`scripts/check_links.py`), and Markdown lint (`markdownlint-cli2` over docs and authored vaults per `.markdownlint-cli2.jsonc`; generated `testing/` content is excluded).
-- Release pipeline `.github/workflows/release.yml`: on a `v*` tag it verifies the answer keys, builds one zip per testing vault (`testing-<vault>-v<version>.zip`, unpacking to the vault folder), and attaches them to the GitHub Release. Zips are release assets only, never committed.
+- Continuous validation via `.github/workflows/validate.yml` on every push and pull request, in four lanes: answer-key assertion (`scripts/verify_manifests.py`, which recomputes each vault's counts by importing the generator's census so the rules cannot drift), generator reproducibility (regenerate and require a byte-identical `testing-vaults/`), local Markdown link resolution (`scripts/check_links.py`), and Markdown lint (`markdownlint-cli2` over docs and authored vaults per `.markdownlint-cli2.jsonc`; generated `testing-vaults/` content is excluded).
+- Release pipeline `.github/workflows/release.yml`: on a `v*` tag it verifies the answer keys, builds one zip per testing vault (`testing-vaults-<vault>-v<version>.zip`, unpacking to the vault folder), and attaches them to the GitHub Release. Zips are release assets only, never committed.
 - Catalog `README.md`: a per-vault table (counts and degit commands), usage instructions, the license-by-path split, and links into the documentation.
 - Contribution hygiene under `.github/`: issue forms (`new-vault`, `bug-report`) and a pull request template.
 - Architecture decision records under `docs/decisions/` (MADR v4): the eight foundational decisions (single monorepo, dual license, CI-built zips, LF pinning, machine-readable answer key, terminology, generator as source of truth, phased release sequencing).

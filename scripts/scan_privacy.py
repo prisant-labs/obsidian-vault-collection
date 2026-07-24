@@ -17,7 +17,7 @@ Every text file the vault ships is scanned - note bodies, saved views (.base),
 and canvases (.canvas) - and code spans are scanned too, since a real address
 hidden in a snippet, a saved view, or a canvas still travels in the release zip.
 
-testing/ is excluded (generated content, no personal data by construction).
+testing-vaults/ is excluded (generated content, no personal data by construction).
 
 Usage:
     python3 scan_privacy.py                  # scan the default roots
@@ -30,8 +30,8 @@ import os
 import re
 import sys
 
-DEFAULT_ROOTS = ["methodologies", "roles"]
-EXCLUDE_DIRS = {"testing", "_local", ".git", "node_modules", ".github"}
+DEFAULT_ROOTS = ["methodology-vaults", "role-vaults"]
+EXCLUDE_DIRS = {"testing-vaults", "_local", ".git", "node_modules", ".github"}
 
 def _email_allowed(domain):
     """True for a reserved documentation domain. The registrable part must be

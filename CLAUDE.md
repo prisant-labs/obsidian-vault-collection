@@ -23,7 +23,7 @@ The re-runnable harness that encodes this is `scripts/orchestration/author-docs.
 
 - **"Testing vaults", never "fixtures."** Sweep your output before committing.
 - **No em dashes or en dashes** anywhere. This mirrors JP's global rule and is enforced by a PreToolUse hook in JP's environment; keep outputs clean regardless.
-- **Determinism is a guarantee.** Any generator change is followed by regenerate + reproducibility diff. Never hand-edit `testing/` content.
+- **Determinism is a guarantee.** Any generator change is followed by regenerate + reproducibility diff. Never hand-edit `testing-vaults/` content.
 - **Zips are never committed.** CI builds them.
 
 ## Skills and tooling

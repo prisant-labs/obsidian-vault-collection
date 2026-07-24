@@ -1,6 +1,6 @@
-# scale-20000
+# scale-20
 
-Synthetic Obsidian vault sized at ~20000 notes, built to test tag-curation
+Synthetic Obsidian vault sized at ~20 notes, built to test tag-curation
 (and general) plugins. Part of the tiered scale testing vaults (20 / 200 / 2000 / 20000).
 
 ## What this vault is
@@ -11,18 +11,18 @@ output of scripts/generate_tester_vaults.py; nothing is hand-authored, and the
 vault is regenerated rather than edited.
 
 ## At a glance
-- Target note count: ~20000
-- Notes (excludes template and this README): 20000
+- Target note count: ~20
+- Notes (excludes template and this README): 20
 - Folders: 58 (including deep nesting)
-- Expected tag count (Obsidian metadataCache semantics): 2609
-- Raw regex tag count (naive scan, incl. false positives): 2661
-- Wikilinks (total): 20000
-- Unique display tokens (frontmatter + inline, no glued fragments): 2653
-- Hierarchical tag tokens present: 32
-- Valid hex-color tags present: 120
-- Pure-numeric tokens present: 44
-- Single-character tokens present: 16
-- Most frequent tags: #daily (22400), #reference (8320), #idea (6257)
+- Expected tag count (Obsidian metadataCache semantics): 65
+- Raw regex tag count (naive scan, incl. false positives): 96
+- Wikilinks (total): 20
+- Unique display tokens (frontmatter + inline, no glued fragments): 75
+- Hierarchical tag tokens present: 26
+- Valid hex-color tags present: 15
+- Pure-numeric tokens present: 10
+- Single-character tokens present: 9
+- Most frequent tags: #daily (22), #todo (9), #topic/dnd/campaign/session (8)
 
 ## Scaffolding and folder overview
 The same folder shape is used at every scale tier, so a given relative path means
@@ -41,13 +41,13 @@ paragraphs of filler, an inline-tag line, a links section, and a hex color
 sample. Roughly 30% of notes also carry a misspelled tag.
 
 ## Allocation (approximate, this tier)
-- Standard notes: 10000
-- Daily notes (carry high-frequency #daily): 2400
-- Hex-color notes (09-EdgeCases/hex): 2000
-- Pure-numeric notes (09-EdgeCases/numeric): 1000
-- Single-char notes (09-EdgeCases/single-char): 1000
-- URL-fragment notes (09-EdgeCases/urls): 1200
-- Orphan-tag notes (09-EdgeCases/orphans): 2400
+- Standard notes: 11
+- Daily notes (carry high-frequency #daily): 2
+- Hex-color notes (09-EdgeCases/hex): 2
+- Pure-numeric notes (09-EdgeCases/numeric): 1
+- Single-char notes (09-EdgeCases/single-char): 1
+- URL-fragment notes (09-EdgeCases/urls): 1
+- Orphan-tag notes (09-EdgeCases/orphans): 2
 
 ## Tag edge cases included
 - Hierarchical tags up to 4 levels: project/active/2025, area/health/fitness/strength, topic/ai/llm/local, status/inprogress/blocked
@@ -63,8 +63,8 @@ sample. Roughly 30% of notes also carry a misspelled tag.
 - Open as a vault: in Obsidian choose "Open folder as vault" and select this
   folder. Larger tiers take longer to index on first open.
 - Pull just this folder with degit, without cloning the whole repository:
-  `npx degit prisant-labs/obsidian-vault-collection/testing/scale-20000`
-- Or download the release zip `testing-scale-20000-v0.1.0.zip`
+  `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20`
+- Or download the release zip `testing-vaults-scale-20-v0.1.0.zip`
   from the GitHub Release and unzip it; it unpacks straight to this vault folder.
 
 ## Context primer and parser caveat
@@ -84,11 +84,11 @@ recomputed by CI, so they stay honest against the content.
 
 ## Version and changelog
 - vaultVersion: 0.1.0
-- generatorVersion: 1.0.1
+- generatorVersion: 1.0.2
 - Obsidian version tested against: not verified in-app (generated content) (2026-07-21)
 
 ### 0.1.0 - 2026-07-21
-- Initial generated release of the scale-20000 testing vault, including its
+- Initial generated release of the scale-20 testing vault, including its
   manifest.json answer key (noteCount, expectedTagCount, rawRegexTagCount,
   linkCount, seed, generatorVersion, configHash, vaultVersion).
 

@@ -30,7 +30,7 @@ This vault demonstrates a practical undergrad-coursework workflow: tracking cour
 To pull just this folder without cloning the full repository:
 
 ```
-npx degit prisant-labs/obsidian-vault-collection/roles/student
+npx degit prisant-labs/obsidian-vault-collection/role-vaults/student
 ```
 
 ## Context primer

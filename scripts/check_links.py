@@ -7,7 +7,7 @@ that links resolve to files that exist, in two forms:
 
 - Relative Markdown links "[text](path)" in the docs and the authored vault
   families - the target file must exist.
-- Obsidian "[[wikilinks]]" inside an authored vault (methodologies/, roles/) -
+- Obsidian "[[wikilinks]]" inside an authored vault (methodology-vaults/, role-vaults/) -
   the target must resolve to a note within that same vault, by basename (how
   Obsidian resolves them) or by a vault-relative path.
 
@@ -19,7 +19,7 @@ inside a code sample is never mistaken for a real link.
 
 Usage:
     python3 check_links.py                        # check the default roots
-    python3 check_links.py methodologies/gtd       # check only these paths
+    python3 check_links.py methodology-vaults/gtd  # check only these paths
 
 Exit 0 if every link resolves; 1 otherwise.
 """
@@ -28,16 +28,16 @@ import os
 import re
 import sys
 
-# Default roots to scan. testing/ and _local/ are excluded on purpose.
+# Default roots to scan. testing-vaults/ and _local/ are excluded on purpose.
 DEFAULT_ROOTS = [
-    "docs", "methodologies", "roles",
+    "docs", "methodology-vaults", "role-vaults",
     "README.md", "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md",
     "CHANGELOG.md", "AGENTS.md", "CLAUDE.md",
 ]
 
-EXCLUDE_DIRS = {"testing", "_local", ".git", "node_modules", ".github"}
+EXCLUDE_DIRS = {"testing-vaults", "_local", ".git", "node_modules", ".github"}
 # Wikilinks are resolved only inside these authored vault families.
-AUTHORED_FAMILIES = ("methodologies", "roles")
+AUTHORED_FAMILIES = ("methodology-vaults", "role-vaults")
 
 _FENCE_RE = re.compile(r"```.*?```", re.S)
 _INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
@@ -69,7 +69,7 @@ def iter_markdown_files(roots):
 
 
 def vault_root_for(path):
-    """If path is inside methodologies/<slug>/ or roles/<slug>/, return that
+    """If path is inside methodology-vaults/<slug>/ or role-vaults/<slug>/, return that
     vault root (the <slug> directory); else None. Wikilinks are resolved only
     within a vault, matching how Obsidian scopes them."""
     norm = path.replace("\\", "/")

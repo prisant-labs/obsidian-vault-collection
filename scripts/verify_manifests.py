@@ -18,9 +18,9 @@ vaults from seed and diffs the bytes. This script checks content-against-key;
 that one checks generator-against-content. Both run in CI.
 
 Usage:
-    python3 verify_manifests.py                       # verify all scale-* under testing/
-    python3 verify_manifests.py --root testing        # explicit root
-    python3 verify_manifests.py testing/scale-20 ...   # verify only these vault dirs
+    python3 verify_manifests.py                       # verify all scale-* under testing-vaults/
+    python3 verify_manifests.py --root testing-vaults # explicit root
+    python3 verify_manifests.py testing-vaults/scale-20 ...  # verify only these vault dirs
     python3 verify_manifests.py --seed 2026           # base seed the vaults were built with
 
 Exit code 0 if every checked vault matches its manifest; 1 otherwise.
@@ -130,7 +130,7 @@ def main():
         description="Assert scale testing vaults against their manifest.json answer keys.")
     ap.add_argument("vaults", nargs="*",
                     help="Specific vault dirs to check (default: all scale-* under --root)")
-    ap.add_argument("--root", default="testing", help="Testing root to scan (default: testing/)")
+    ap.add_argument("--root", default="testing-vaults", help="Testing root to scan (default: testing-vaults/)")
     ap.add_argument("--seed", type=int, default=2026,
                     help="Base seed the vaults were generated with (default: 2026)")
     args = ap.parse_args()

@@ -6,7 +6,7 @@ Thanks for considering a contribution. This repo ships deterministic, answer-key
 
 - **Report a bug**: a testing vault does not match its `manifest.json` answer key, a link is broken, the generator errors out, or the docs are wrong or unclear.
 - **Propose a new edge case**: a tag shape, front matter oddity, or link pattern that a plugin author would want covered, added to the generator for an existing scale tier.
-- **Fix or extend the generator**: `scripts/generate_tester_vaults.py` is the source of truth for everything under `testing/`.
+- **Fix or extend the generator**: `scripts/generate_tester_vaults.py` is the source of truth for everything under `testing-vaults/`.
 - **Add or improve validators**: scripts that check manifest honesty, link resolution, or reproducibility.
 - **Improve documentation**: this file, `AGENTS.md`, `docs/agentic/operating-model.md`, or per-vault READMEs (these are generator output, so change the generator, not the README directly).
 
@@ -17,7 +17,7 @@ Starter vaults (methodology and role families) are planned for a later release a
 See `AGENTS.md` for the canonical layout and golden rules. In short:
 
 ```
-testing/    deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
+testing-vaults/    deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
 scripts/    the generator and validation/orchestration scripts
 docs/       published documentation
 _local/     planning material (gitignored, not part of the product)
@@ -31,10 +31,10 @@ Requirements: Python 3.8 or later. The generator uses only the standard library,
 git clone <your fork or this repo>
 cd obsidian-vault-collection
 python3 --version   # confirm 3.8+
-python3 scripts/generate_tester_vaults.py   # builds all four tiers into testing/
+python3 scripts/generate_tester_vaults.py   # builds all four tiers into testing-vaults/
 ```
 
-Obsidian itself is optional for contributing to the generator or docs. If you want to manually sanity-check a vault, open it in Obsidian via "Open folder as vault" and select a `testing/scale-*` folder.
+Obsidian itself is optional for contributing to the generator or docs. If you want to manually sanity-check a vault, open it in Obsidian via "Open folder as vault" and select a `testing-vaults/scale-*` folder.
 
 ## The contribution flow
 
@@ -42,7 +42,7 @@ Obsidian itself is optional for contributing to the generator or docs. If you wa
 2. **Branch** with a descriptive name off the current working branch, not `main`. Per `AGENTS.md`, work lands on a working branch until a release is ready to tag.
 3. **Make your change.**
    - If you touched the generator, regenerate all four tiers and diff the output to confirm the only differences are the ones you intended. Reproducibility is a shipped guarantee, so unexpected diffs are a signal something is wrong.
-   - Never hand-edit files under `testing/`. If a vault needs to change, change the generator and regenerate.
+   - Never hand-edit files under `testing-vaults/`. If a vault needs to change, change the generator and regenerate.
 4. **Regenerate manifests** if vault content changed, so each `manifest.json` answer key stays honest.
 5. **Run local validators** before opening a PR. As the answer-key and validator work lands, this includes an answer-key assertion script (for example `python scripts/verify_manifests.py`, once published) alongside any lint or link checks available at the time.
 6. **Commit** with an imperative subject line and a body that explains why, not just what. One logical change per commit where practical.
@@ -75,7 +75,7 @@ These come straight from `AGENTS.md` and are the fastest way to get a PR rejecte
 
 ## Licensing
 
-Code (`scripts/`, `.github/`) is MIT, per `LICENSE-CODE`. Vault content (`testing/` and future vault families) is CC0 1.0, per `LICENSE-CONTENT`. By submitting a PR you agree your contribution is licensed under the same terms as the part of the repo it touches.
+Code (`scripts/`, `.github/`) is MIT, per `LICENSE-CODE`. Vault content (`testing-vaults/` and future vault families) is CC0 1.0, per `LICENSE-CONTENT`. By submitting a PR you agree your contribution is licensed under the same terms as the part of the repo it touches.
 
 A Developer Certificate of Origin (DCO) style sign-off is optional: you may add a `Signed-off-by: Your Name <you@example.com>` line to your commits to certify you have the right to submit the change under these licenses. It is not currently enforced by CI, but it is welcome.
 

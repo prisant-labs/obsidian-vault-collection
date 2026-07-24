@@ -10,10 +10,10 @@ Three channels exist for getting a vault from this collection.
 
 ### Browse the repository in place
 
-Every vault is a tracked folder in the repository. Testing vaults live under `testing/` and methodology starters live under `methodologies/`. You can browse any vault's notes directly on GitHub without cloning, which is useful for a quick preview before pulling.
+Every vault is a tracked folder in the repository. Testing vaults live under `testing-vaults/` and methodology starters live under `methodology-vaults/`. You can browse any vault's notes directly on GitHub without cloning, which is useful for a quick preview before pulling.
 
-- Testing vaults: `testing/scale-20`, `testing/scale-200`, `testing/scale-2000`, `testing/scale-20000`
-- Methodology starters: `methodologies/para`, `methodologies/zettelkasten`, `methodologies/maps-of-content`, `methodologies/gtd`
+- Testing vaults: `testing-vaults/scale-20`, `testing-vaults/scale-200`, `testing-vaults/scale-2000`, `testing-vaults/scale-20000`
+- Methodology starters: `methodology-vaults/para`, `methodology-vaults/zettelkasten`, `methodology-vaults/maps-of-content`, `methodology-vaults/gtd`
 
 ### Pull a single vault with degit
 
@@ -26,8 +26,8 @@ npx degit prisant-labs/obsidian-vault-collection/<family>/<vault>
 Examples:
 
 ```
-npx degit prisant-labs/obsidian-vault-collection/testing/scale-20
-npx degit prisant-labs/obsidian-vault-collection/methodologies/para
+npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20
+npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/para
 ```
 
 The result is the vault folder's contents in your current directory, with no `.git` directory. This is the fastest path to a single vault without cloning the full repository. A vault's `README.md` and all notes arrive exactly as they appear in the repository.
@@ -36,8 +36,8 @@ The result is the vault folder's contents in your current directory, with no `.g
 
 Each GitHub Release attaches one zip per vault, built by the CI release pipeline. Zip names follow a consistent pattern:
 
-- `testing-<vault>-v<version>.zip` for testing vaults (example: `testing-scale-20-v0.1.0.zip`)
-- `methodologies-<slug>-v<version>.zip` for methodology starters (example: `methodologies-para-v0.1.0.zip`)
+- `testing-vaults-<vault>-v<version>.zip` for testing vaults (example: `testing-vaults-scale-20-v0.1.0.zip`)
+- `methodology-vaults-<slug>-v<version>.zip` for methodology starters (example: `methodology-vaults-para-v0.1.0.zip`)
 
 Each zip unpacks to its vault folder, matching what degit delivers. Release zips are versioned, stable references suitable for pinning in your own test suite. Find them on the [Releases page](https://github.com/prisant-labs/obsidian-vault-collection/releases) on GitHub.
 
@@ -53,9 +53,9 @@ Before any packaging, the workflow runs [`scripts/verify_manifests.py`](../../sc
 
 After verification, the workflow builds a zip for every vault in every family.
 
-**Testing vaults:** for each directory under `testing/scale-*/`, the workflow reads the `vaultVersion` field from `manifest.json` and builds `testing-<vault>-v<version>.zip`. The archive is built from inside the `testing/` directory so it unpacks to `<vault>/`, the same structure degit delivers.
+**Testing vaults:** for each directory under `testing-vaults/scale-*/`, the workflow reads the `vaultVersion` field from `manifest.json` and builds `testing-vaults-<vault>-v<version>.zip`. The archive is built from inside the `testing-vaults/` directory so it unpacks to `<vault>/`, the same structure degit delivers.
 
-**Methodology starters:** for each directory under `methodologies/*/`, the workflow reads a `vaultVersion:` line from that vault's `README.md` (falling back to `0.1.0` if none is found) and builds `methodologies-<slug>-v<version>.zip`. The archive unpacks to `<slug>/` for the same reason.
+**Methodology starters:** for each directory under `methodology-vaults/*/`, the workflow reads a `vaultVersion:` line from that vault's `README.md` (falling back to `0.1.0` if none is found) and builds `methodology-vaults-<slug>-v<version>.zip`. The archive unpacks to `<slug>/` for the same reason.
 
 All zips land in a temporary `dist/` directory that exists only for the duration of the workflow run. They are never committed to the repository.
 
@@ -88,7 +88,7 @@ Each vault carries its own version, independent of the repository tag.
 - Testing vaults record `vaultVersion` in `manifest.json` (example: `"vaultVersion": "0.1.0"`).
 - Methodology starters record a `vaultVersion:` line in their per-vault `README.md`.
 
-The per-vault version is what appears in the zip filename (`testing-scale-20-v0.1.0.zip`). It does not have to match the repository tag, though in practice initial releases of each family set vault versions to match the repository version. This lets individual vaults evolve independently across repository releases.
+The per-vault version is what appears in the zip filename (`testing-vaults-scale-20-v0.1.0.zip`). It does not have to match the repository tag, though in practice initial releases of each family set vault versions to match the repository version. This lets individual vaults evolve independently across repository releases.
 
 ### Tag-to-CHANGELOG mapping
 

@@ -10,13 +10,13 @@ The repository ships three vault families.
 
 | Family | Directory | Status | Content source |
 |--------|-----------|--------|---------------|
-| Testing vaults | `testing/` | Shipped (v0.1.0) | Generator (`scripts/generate_tester_vaults.py`) |
-| Methodology vaults | `methodologies/` | Shipped (v0.2.0) | Hand-authored |
-| Role vaults | `roles/` | Shipped (v0.3.0) | Hand-authored |
+| Testing vaults | `testing-vaults/` | Shipped (v0.1.0) | Generator (`scripts/generate_tester_vaults.py`) |
+| Methodology vaults | `methodology-vaults/` | Shipped (v0.2.0) | Hand-authored |
+| Role vaults | `role-vaults/` | Shipped (v0.3.0) | Hand-authored |
 
 All vault content, across all families, is licensed CC0 1.0 Universal (`LICENSE-CONTENT`). That applies to notes, folders, and templates in every family, now and in future releases.
 
-## Testing vaults (`testing/`)
+## Testing vaults (`testing-vaults/`)
 
 Testing vaults are **machine-generated, deterministic, and answer-keyed**. They exist for a single purpose: to give Obsidian plugin developers a realistic corpus with a verifiable ground truth to assert against.
 
@@ -36,7 +36,7 @@ The full schema with operational definitions for every field is in [`docs/archit
 ### Internal shape
 
 ```
-testing/scale-<n>/
+testing-vaults/scale-<n>/
   README.md         per-vault stats, edge-case inventory, usage instructions
   manifest.json     answer key (noteCount, expectedTagCount, rawRegexTagCount, linkCount, seed, ...)
   00-Inbox/
@@ -58,16 +58,16 @@ testing/scale-<n>/
 
 Always call this family "testing vaults." Never call them "fixtures." This is a hard project-wide terminology rule, not a style preference. "Fixtures" implies static, passive test data. "Testing vaults" is accurate: they are complete, deterministic, scale-tiered corpora built to exercise plugin parsers at real scale with known ground truth.
 
-## Methodology vaults (`methodologies/`)
+## Methodology vaults (`methodology-vaults/`)
 
 Methodology vaults are **hand-authored, faithful, minimal worked starters** for established PKM methods. They exist for a different audience: someone who wants to adopt a method in Obsidian and needs a realistic but minimal starting point, not a parser corpus.
 
 The v0.2.0 release ships four methodology starters:
 
-- **PARA** (`methodologies/para/`) - Tiago Forte's Projects/Areas/Resources/Archive system, organized around actionability as the single sorting principle. [README](../../methodologies/para/README.md).
-- **Zettelkasten** (`methodologies/zettelkasten/`) - Luhmann's slip-box method: atomic permanent notes with timestamp IDs, densely linked through a structure note. [README](../../methodologies/zettelkasten/README.md).
-- **Maps of Content** (`methodologies/maps-of-content/`) - Nick Milo's MOC and HOME note pattern, where hub notes give a growing vault navigable structure without deep folder hierarchies. [README](../../methodologies/maps-of-content/README.md).
-- **GTD** (`methodologies/gtd/`) - David Allen's Getting Things Done workflow: Capture, Clarify, Organize, Reflect, Engage, with core list notes and a weekly review ritual. [README](../../methodologies/gtd/README.md).
+- **PARA** (`methodology-vaults/para/`) - Tiago Forte's Projects/Areas/Resources/Archive system, organized around actionability as the single sorting principle. [README](../../methodology-vaults/para/README.md).
+- **Zettelkasten** (`methodology-vaults/zettelkasten/`) - Luhmann's slip-box method: atomic permanent notes with timestamp IDs, densely linked through a structure note. [README](../../methodology-vaults/zettelkasten/README.md).
+- **Maps of Content** (`methodology-vaults/maps-of-content/`) - Nick Milo's MOC and HOME note pattern, where hub notes give a growing vault navigable structure without deep folder hierarchies. [README](../../methodology-vaults/maps-of-content/README.md).
+- **GTD** (`methodology-vaults/gtd/`) - David Allen's Getting Things Done workflow: Capture, Clarify, Organize, Reflect, Engage, with core list notes and a weekly review ritual. [README](../../methodology-vaults/gtd/README.md).
 
 ### What "faithful and minimal" means
 
@@ -84,7 +84,7 @@ A methodology vault's content is a deliberate editorial act: the worked examples
 Each methodology vault ships with a consistent set of orientation material, but the precise folder structure follows the method rather than a fixed generator template.
 
 ```
-methodologies/<method>/
+methodology-vaults/<method>/
   README.md         canonical source citation, independence statement, version
   START-HERE.md     orientation to the method and to this vault
   <method folders>  structure varies by method (PARA uses 1-Projects/, 2-Areas/, ...)
@@ -94,11 +94,11 @@ methodologies/<method>/
 
 No `manifest.json`. No numbered edge-case subfolders. No procedurally generated note bodies.
 
-## Role vaults (`roles/`)
+## Role vaults (`role-vaults/`)
 
 Role vaults are **hand-authored, domain-specific starters** organized around a person's role or life context rather than a PKM method. Where a methodology vault teaches how to organize notes, a role vault gives a realistic starting structure for a specific use case.
 
-The v0.3.0 release ships four starters: Student (`roles/student`), Writer/Novelist (`roles/writer`), Researcher/Academic (`roles/researcher`), and Software Developer (`roles/software-developer`). Each includes a realistic folder taxonomy for that role, typed frontmatter schemas where the role implies them (CI-validated), worked sample content using fictional data, and a Bases saved view (a core Obsidian feature, Obsidian 1.9.10 or later) a person in that role would run regularly.
+The v0.3.0 release ships four starters: Student (`role-vaults/student`), Writer/Novelist (`role-vaults/writer`), Researcher/Academic (`role-vaults/researcher`), and Software Developer (`role-vaults/software-developer`). Each includes a realistic folder taxonomy for that role, typed frontmatter schemas where the role implies them (CI-validated), worked sample content using fictional data, and a Bases saved view (a core Obsidian feature, Obsidian 1.9.10 or later) a person in that role would run regularly.
 
 Role vaults are hand-authored for the same reason methodology vaults are: content chosen to demonstrate realistic practice in a domain cannot be produced from a seed.
 
@@ -113,7 +113,7 @@ For a testing vault, correctness is a claim about counts and byte identity. The 
 1. The note count, tag counts, and link count in `manifest.json` match the values recomputed from the vault's actual content on every push (the answer-key assertion gate).
 2. The vault is byte-identical to what `scripts/generate_tester_vaults.py` produces today with the same seed (the reproducibility gate).
 
-These two gates together make the answer key trustworthy. A developer who pulls `testing/scale-200/` and reads `manifest.json` can rely on those numbers because CI would have turned red if content and key had ever diverged.
+These two gates together make the answer key trustworthy. A developer who pulls `testing-vaults/scale-200/` and reads `manifest.json` can rely on those numbers because CI would have turned red if content and key had ever diverged.
 
 ### What authored vault correctness requires
 
@@ -131,7 +131,7 @@ There are two directions of incompatibility, and each breaks in the opposite dir
 
 **The testing vault lane cannot absorb authored vaults.** The reproducibility gate requires byte-identical output from the generator. An authored vault has no generator. The answer-key assertion requires a `manifest.json` with an `expectedTagCount`. An authored vault carries no `manifest.json`. Applying either gate to an authored vault fails immediately.
 
-**The authored vault lane cannot absorb testing vaults.** The markdown lint gate is deliberately scoped away from `testing/` (see `.markdownlint-cli2.jsonc`). Testing vaults contain markdown that violates lint rules by design: the edge-case notes in `09-EdgeCases/` exist precisely because they are parser bait. Linting vault note bodies would produce permanent false failures, not real quality signal. Similarly, the link-resolution gate verifies that internal links resolve. Testing vault notes contain deliberate dangling wikilinks; orphan-tag notes and cross-note links are written to exercise parser behavior, not to be navigable. Requiring link resolution in testing vault content fails by design.
+**The authored vault lane cannot absorb testing vaults.** The markdown lint gate is deliberately scoped away from `testing-vaults/` (see `.markdownlint-cli2.jsonc`). Testing vaults contain markdown that violates lint rules by design: the edge-case notes in `09-EdgeCases/` exist precisely because they are parser bait. Linting vault note bodies would produce permanent false failures, not real quality signal. Similarly, the link-resolution gate verifies that internal links resolve. Testing vault notes contain deliberate dangling wikilinks; orphan-tag notes and cross-note links are written to exercise parser behavior, not to be navigable. Requiring link resolution in testing vault content fails by design.
 
 Stated plainly: a testing vault is correct when it is a valid and challenging parser target. An authored vault is correct when it is a valid and usable human starting point. Those definitions are incompatible, and they require different gates.
 
@@ -150,7 +150,7 @@ Stated plainly: a testing vault is correct when it is a valid and challenging pa
 
 ## Licensing
 
-All vault content is CC0 1.0 Universal across every family. The CC0 waiver covers every note, folder, and template in `testing/`, `methodologies/`, and `roles/`. The full license text is in [`LICENSE-CONTENT`](../../LICENSE-CONTENT) at the repository root.
+All vault content is CC0 1.0 Universal across every family. The CC0 waiver covers every note, folder, and template in `testing-vaults/`, `methodology-vaults/`, and `role-vaults/`. The full license text is in [`LICENSE-CONTENT`](../../LICENSE-CONTENT) at the repository root.
 
 Scripts and CI configuration are MIT (`LICENSE-CODE`). Documentation prose, including this file, is also CC0.
 

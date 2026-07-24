@@ -10,18 +10,18 @@ Four scale tiers of the same synthetic vault, each a deterministic Obsidian vaul
 
 | Vault | Notes | Expected tags | Raw regex tags | Links | Pull with degit |
 |-------|-------|---------------|----------------|-------|-----------------|
-| [`testing/scale-20`](testing/scale-20) | 20 | 65 | 96 | 20 | `npx degit prisant-labs/obsidian-vault-collection/testing/scale-20` |
-| [`testing/scale-200`](testing/scale-200) | 200 | 181 | 254 | 200 | `npx degit prisant-labs/obsidian-vault-collection/testing/scale-200` |
-| [`testing/scale-2000`](testing/scale-2000) | 2000 | 449 | 501 | 2000 | `npx degit prisant-labs/obsidian-vault-collection/testing/scale-2000` |
-| [`testing/scale-20000`](testing/scale-20000) | 20000 | 2609 | 2661 | 20000 | `npx degit prisant-labs/obsidian-vault-collection/testing/scale-20000` |
+| [`testing-vaults/scale-20`](testing-vaults/scale-20) | 20 | 65 | 96 | 20 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20` |
+| [`testing-vaults/scale-200`](testing-vaults/scale-200) | 200 | 181 | 254 | 200 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-200` |
+| [`testing-vaults/scale-2000`](testing-vaults/scale-2000) | 2000 | 449 | 501 | 2000 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-2000` |
+| [`testing-vaults/scale-20000`](testing-vaults/scale-20000) | 20000 | 2609 | 2661 | 20000 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20000` |
 
 Each vault also carries its own `README.md` with the full per-tier breakdown. The `manifest.json` fields and their exact definitions are documented in [docs/architecture/answer-key-schema.md](docs/architecture/answer-key-schema.md).
 
 ### How to use one
 
-- **Open in Obsidian:** choose "Open folder as vault" and select a `testing/scale-*` folder. Larger tiers take longer to index on first open.
-- **Pull just one vault:** `npx degit prisant-labs/obsidian-vault-collection/testing/<vault>`, with no full clone.
-- **Download a release zip:** from the v0.1.0 Release, each vault is attached as `testing-<vault>-v<version>.zip` (for example `testing-scale-20-v0.1.0.zip`), built by CI and never committed to the repo.
+- **Open in Obsidian:** choose "Open folder as vault" and select a `testing-vaults/scale-*` folder. Larger tiers take longer to index on first open.
+- **Pull just one vault:** `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/<vault>`, with no full clone.
+- **Download a release zip:** from the v0.1.0 Release, each vault is attached as `testing-vaults-<vault>-v<version>.zip` (for example `testing-vaults-scale-20-v0.1.0.zip`), built by CI and never committed to the repo.
 
 New to these? Start with [docs/guides/using-a-testing-vault.md](docs/guides/using-a-testing-vault.md), or [docs/guides/for-plugin-developers.md](docs/guides/for-plugin-developers.md) if you are writing assertions against the answer keys.
 
@@ -37,10 +37,10 @@ Four hand-authored PKM methodology starters, each a faithful, minimal, worked ex
 
 | Vault | Method | Good for | Pull with degit |
 |-------|--------|----------|-----------------|
-| [`methodologies/para`](methodologies/para) | PARA (Tiago Forte) | Organizing everything by how actionable it is | `npx degit prisant-labs/obsidian-vault-collection/methodologies/para` |
-| [`methodologies/zettelkasten`](methodologies/zettelkasten) | Zettelkasten (Ahrens / Luhmann) | Building a linked network of atomic ideas | `npx degit prisant-labs/obsidian-vault-collection/methodologies/zettelkasten` |
-| [`methodologies/maps-of-content`](methodologies/maps-of-content) | Maps of Content (popularized by Nick Milo) | Navigable hub notes over a growing vault | `npx degit prisant-labs/obsidian-vault-collection/methodologies/maps-of-content` |
-| [`methodologies/gtd`](methodologies/gtd) | GTD (David Allen) | Trusted task and project management | `npx degit prisant-labs/obsidian-vault-collection/methodologies/gtd` |
+| [`methodology-vaults/para`](methodology-vaults/para) | PARA (Tiago Forte) | Organizing everything by how actionable it is | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/para` |
+| [`methodology-vaults/zettelkasten`](methodology-vaults/zettelkasten) | Zettelkasten (Ahrens / Luhmann) | Building a linked network of atomic ideas | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/zettelkasten` |
+| [`methodology-vaults/maps-of-content`](methodology-vaults/maps-of-content) | Maps of Content (popularized by Nick Milo) | Navigable hub notes over a growing vault | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/maps-of-content` |
+| [`methodology-vaults/gtd`](methodology-vaults/gtd) | GTD (David Allen) | Trusted task and project management | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/gtd` |
 
 Not sure which fits? See [docs/guides/choosing-a-methodology.md](docs/guides/choosing-a-methodology.md). Each vault also carries its own README and START-HERE note.
 
@@ -50,10 +50,10 @@ Four hand-authored starter vaults for a specific role or domain, each with a rea
 
 | Vault | Role | Good for | Pull with degit |
 |-------|------|----------|-----------------|
-| [`roles/student`](roles/student) | Student | Undergrad coursework: courses, assignments, reading | `npx degit prisant-labs/obsidian-vault-collection/roles/student` |
-| [`roles/writer`](roles/writer) | Writer / Novelist | Fiction: scenes, characters, locations, a story-map Canvas | `npx degit prisant-labs/obsidian-vault-collection/roles/writer` |
-| [`roles/researcher`](roles/researcher) | Researcher / Academic | A literature corpus, experiments, and writing | `npx degit prisant-labs/obsidian-vault-collection/roles/researcher` |
-| [`roles/software-developer`](roles/software-developer) | Software Developer | ADRs, debugging logs, snippets, projects | `npx degit prisant-labs/obsidian-vault-collection/roles/software-developer` |
+| [`role-vaults/student`](role-vaults/student) | Student | Undergrad coursework: courses, assignments, reading | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/student` |
+| [`role-vaults/writer`](role-vaults/writer) | Writer / Novelist | Fiction: scenes, characters, locations, a story-map Canvas | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/writer` |
+| [`role-vaults/researcher`](role-vaults/researcher) | Researcher / Academic | A literature corpus, experiments, and writing | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/researcher` |
+| [`role-vaults/software-developer`](role-vaults/software-developer) | Software Developer | ADRs, debugging logs, snippets, projects | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/software-developer` |
 
 Not sure which fits? See [docs/guides/choosing-a-role-vault.md](docs/guides/choosing-a-role-vault.md). Each vault also carries its own README and START-HERE note.
 
@@ -62,7 +62,7 @@ Not sure which fits? See [docs/guides/choosing-a-role-vault.md](docs/guides/choo
 This repository is dual-licensed by path:
 
 - **Code** - everything under `scripts/` and `.github/` - is licensed **MIT** ([LICENSE-CODE](LICENSE-CODE)).
-- **Content** - all vault content under `testing/`, `methodologies/`, and `roles/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
+- **Content** - all vault content under `testing-vaults/`, `methodology-vaults/`, and `role-vaults/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
 
 ## Contributing
 

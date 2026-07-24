@@ -11,12 +11,12 @@
   // no-op until then.
   "globs": [
     "docs/**/*.md",
-    "methodologies/**/*.md",
-    "roles/**/*.md",
+    "methodology-vaults/**/*.md",
+    "role-vaults/**/*.md",
     "*.md"
   ],
   "ignores": [
-    "testing/**",
+    "testing-vaults/**",
     "_local/**",
     "node_modules/**",
     ".git/**"

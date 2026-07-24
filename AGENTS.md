@@ -6,15 +6,15 @@ Operating instructions for any AI agent (or human) working in this repository. O
 
 A single, openly licensed collection of Obsidian vaults serving two audiences:
 
-- **Developer testing vaults** (`testing/`): deterministic, answer-keyed vaults for testing Obsidian plugins against real parsing edge cases. The differentiator.
-- **End-user starter vaults** (`methodologies/`, `roles/`; later releases): hand-crafted PKM methodology and role starters.
+- **Developer testing vaults** (`testing-vaults/`): deterministic, answer-keyed vaults for testing Obsidian plugins against real parsing edge cases. The differentiator.
+- **End-user starter vaults** (`methodology-vaults/`, `role-vaults/`; later releases): hand-crafted PKM methodology and role starters.
 
 The current release (v0.1.0) ships the testing family only. See `docs/ARCHITECTURE.md` for the system view and `docs/agentic/operating-model.md` for how agents collaborate on this repo.
 
 ## Golden rules (do not violate)
 
 1. **Terminology: "testing vaults", never "fixtures."** This is a hard project rule. Do not introduce the word "fixture" anywhere in tracked files.
-2. **The generator is the source of truth.** `testing/` vaults are deterministic output of `scripts/generate_tester_vaults.py` (base seed 2026). Never hand-edit generated vault content. To change a vault, change the generator and regenerate.
+2. **The generator is the source of truth.** `testing-vaults/` vaults are deterministic output of `scripts/generate_tester_vaults.py` (base seed 2026). Never hand-edit generated vault content. To change a vault, change the generator and regenerate.
 3. **After any generator change, regenerate and diff.** Run the generator and confirm the only differences are the ones you intended. Reproducibility is a shipped guarantee.
 4. **Never commit zip archives.** Distribution zips are built in CI and attached to GitHub Releases. `*.zip` is gitignored; keep it that way.
 5. **LF line endings only.** `.gitattributes` pins LF so vault content is byte-identical across platforms. Do not introduce CRLF; do not disable the attribute.
@@ -24,13 +24,13 @@ The current release (v0.1.0) ships the testing family only. See `docs/ARCHITECTU
 ## Layout
 
 ```
-testing/            deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
+testing-vaults/            deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
 scripts/            the generator and validation/orchestration scripts
 docs/               published documentation (architecture, guides, ci, agentic, decisions)
 .github/            CI workflows, issue/PR templates
 _local/             planning + working material (gitignored; not part of the product)
 LICENSE-CODE        MIT (applies to scripts/ and .github/)
-LICENSE-CONTENT     CC0 1.0 (applies to vault content under testing/ and future families)
+LICENSE-CONTENT     CC0 1.0 (applies to vault content under testing-vaults/ and future families)
 ```
 
 ## Common tasks
@@ -41,7 +41,7 @@ LICENSE-CONTENT     CC0 1.0 (applies to vault content under testing/ and future 
 python scripts/generate_tester_vaults.py
 ```
 
-Writes to `testing/scale-<n>/`. Base seed is 2026; per-tier seed is `seed + size`.
+Writes to `testing-vaults/scale-<n>/`. Base seed is 2026; per-tier seed is `seed + size`.
 
 **Regenerate specific tiers:**
 
@@ -55,7 +55,7 @@ python scripts/generate_tester_vaults.py --sizes 20 200
 python scripts/verify_manifests.py       # answer-key assertion
 ```
 
-**Open a vault:** in Obsidian, "Open folder as vault" and select a `testing/scale-*` folder.
+**Open a vault:** in Obsidian, "Open folder as vault" and select a `testing-vaults/scale-*` folder.
 
 ## Adding or changing a vault
 

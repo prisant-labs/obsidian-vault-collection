@@ -33,7 +33,7 @@ This is a research skeleton, not a production lab system. The scope is grad-stud
 To pull just this folder without cloning the full repository:
 
 ```
-npx degit prisant-labs/obsidian-vault-collection/roles/researcher
+npx degit prisant-labs/obsidian-vault-collection/role-vaults/researcher
 ```
 
 ## Context primer

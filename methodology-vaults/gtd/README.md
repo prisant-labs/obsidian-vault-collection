@@ -33,7 +33,7 @@ This is a method skeleton, not a production GTD system. Read `About-this-starter
 To pull just this folder without cloning the full repository:
 
 ```
-npx degit prisant-labs/obsidian-vault-collection/methodologies/gtd
+npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/gtd
 ```
 
 ## Context primer

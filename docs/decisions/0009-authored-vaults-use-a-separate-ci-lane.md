@@ -24,7 +24,7 @@ The collection hosts two distinct vault families: generated testing vaults and h
 
 ## Decision Outcome
 
-Chosen option: **1 - two lanes scoped by family**. `validate.yml` runs the answer-key and reproducibility jobs against `testing/` only, and the frontmatter-schema, privacy, link, and lint jobs against the authored families. `scripts/validate_frontmatter.py` and `scripts/scan_privacy.py` implement the authored lane.
+Chosen option: **1 - two lanes scoped by family**. `validate.yml` runs the answer-key and reproducibility jobs against `testing-vaults/` only, and the frontmatter-schema, privacy, link, and lint jobs against the authored families. `scripts/validate_frontmatter.py` and `scripts/scan_privacy.py` implement the authored lane.
 
 ### Consequences
 

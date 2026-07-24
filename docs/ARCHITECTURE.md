@@ -16,14 +16,14 @@ There is no backend. Distribution is GitHub (browse, `degit`, and per-vault rele
 
 | Container | Path | What it is |
 |-----------|------|------------|
-| Testing vaults | `testing/` | Deterministic, answer-keyed vaults (`scale-20/200/2000/20000` today). Vendored output of the generator. |
+| Testing vaults | `testing-vaults/` | Deterministic, answer-keyed vaults (`scale-20/200/2000/20000` today). Vendored output of the generator. |
 | Generator | `scripts/generate_tester_vaults.py` | The source of truth for generated content. Deterministic (base seed 2026). |
 | Validation + orchestration scripts | `scripts/` | `verify_manifests.py` (answer-key assertion) and `orchestration/` (the multi-agent doc harness). |
 | CI | `.github/workflows/` | Validation on push/PR; release zip building on tag. |
 | Documentation | `docs/`, root `*.md` | Human, architectural, and agentic docs. |
 | Planning | `_local/` (gitignored) | Program-management material; not part of the product. |
 
-Starter families (`methodologies/`, `roles/`) are hand-crafted rather than generated. The methodology family shipped in v0.2.0; the role family shipped in v0.3.0.
+Starter families (`methodology-vaults/`, `role-vaults/`) are hand-crafted rather than generated. The methodology family shipped in v0.2.0; the role family shipped in v0.3.0.
 
 ## Components and key flows
 

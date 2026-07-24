@@ -8,9 +8,9 @@
 
 ```
 obsidian-vault-collection/
-├── testing/            Testing vaults: scale-20, scale-200, scale-2000, scale-20000
-├── methodologies/      Methodology vaults: PARA, Zettelkasten, Maps of Content, GTD (shipped v0.2.0)
-├── roles/              Role vaults: student, writer, researcher, software-developer (shipped v0.3.0)
+├── testing-vaults/            Testing vaults: scale-20, scale-200, scale-2000, scale-20000
+├── methodology-vaults/      Methodology vaults: PARA, Zettelkasten, Maps of Content, GTD (shipped v0.2.0)
+├── role-vaults/              Role vaults: student, writer, researcher, software-developer (shipped v0.3.0)
 ├── scripts/            Generator + orchestration scripts
 │   └── orchestration/    Re-runnable multi-agent documentation workflow
 ├── docs/               Published, contributor-facing documentation
@@ -35,27 +35,27 @@ obsidian-vault-collection/
 
 ## Top-level directories and files
 
-### `testing/`
+### `testing-vaults/`
 
 **Holds:** the four scale-tier testing vaults shipped in the current release (v0.1.0): `scale-20`, `scale-200`, `scale-2000`, `scale-20000`. Each is a self-contained, deterministic, answer-keyed Obsidian vault built for plugin developers to test against real parsing edge cases.
 
 **Governing rule:** call this family "testing vaults," never "fixtures" - a hard, project-wide terminology rule. Content here is licensed CC0 1.0 (`LICENSE-CONTENT`). Vault content is never hand-edited: it is deterministic output of `scripts/generate_tester_vaults.py`, so a content change means changing the generator and regenerating, then diffing to confirm only the intended output changed. Line endings are pinned to LF by `.gitattributes` so the vaults are byte-identical across platforms. Distribution zips of these vaults are never committed; they are built in CI and attached to GitHub Releases.
 
-### `methodologies/`
+### `methodology-vaults/`
 
 **Holds:** four hand-authored PKM methodology starters shipped in v0.2.0: `para/`, `zettelkasten/`, `maps-of-content/`, and `gtd/`. Each vault demonstrates a specific organizational method through realistic, fictional worked examples, and includes a `README.md`, a `START-HERE.md`, a `Templates/` folder, and a canonical source citation. No `manifest.json` is present: authored vaults are not answer-keyed.
 
 **Governing rule:** content is licensed CC0 1.0 (`LICENSE-CONTENT`). Vault content is hand-authored, not generated - never run the generator against these folders. Each vault must pass the authored-vault CI lane (opened-as-vault, typed-frontmatter validation, link resolution, markdown lint, privacy scan).
 
-### `roles/`
+### `role-vaults/`
 
 **Holds:** four hand-authored role/domain starters shipped in v0.3.0: `student/`, `writer/`, `researcher/`, and `software-developer/`. Each vault includes a realistic folder taxonomy for that role, typed frontmatter schemas (CI-validated), worked sample content using fictional data, and a Bases saved view (a core Obsidian feature, Obsidian 1.9.10 or later).
 
-**Governing rule:** same as `methodologies/` - CC0 content, hand-authored, no `manifest.json`, passes the authored-vault CI lane.
+**Governing rule:** same as `methodology-vaults/` - CC0 content, hand-authored, no `manifest.json`, passes the authored-vault CI lane.
 
 ### `scripts/`
 
-**Holds:** `generate_tester_vaults.py`, the deterministic generator that produces everything under `testing/` (base seed 2026; each tier's seed is the base seed plus that tier's size, so tiers are independent but reproducible). `scripts/orchestration/` holds `author-docs.workflow.mjs` and its own `README.md`: a re-runnable, multi-agent documentation-authoring workflow that fans work out across model tiers per the routing policy in `docs/agentic/operating-model.md`.
+**Holds:** `generate_tester_vaults.py`, the deterministic generator that produces everything under `testing-vaults/` (base seed 2026; each tier's seed is the base seed plus that tier's size, so tiers are independent but reproducible). `scripts/orchestration/` holds `author-docs.workflow.mjs` and its own `README.md`: a re-runnable, multi-agent documentation-authoring workflow that fans work out across model tiers per the routing policy in `docs/agentic/operating-model.md`.
 
 **Governing rule:** licensed MIT (`LICENSE-CODE`). Any generator change is followed by a regenerate-and-diff pass before it is committed, since reproducibility of the testing vaults is a shipped guarantee, not an implementation detail.
 
@@ -77,7 +77,7 @@ obsidian-vault-collection/
 
 **Holds:** planning and working material: strategy briefs and research inputs at the top level, per-effort docs under `_local/efforts/`, the program index and execution-orchestration plan under `_local/planning/`, version-scoped release plans under `_local/release-plans/`, and pre-restructure source snapshots under `_local/source/`.
 
-**Governing rule:** gitignored (`_local/` is listed in `.gitignore`) and explicitly not part of the shipped product. Nothing under `testing/` or `scripts/` depends on it at runtime. A maintainer's working checkout has this program-management context; a public clone will not. `CLAUDE.md` points to `_local/planning/00_program-index.md` as the program manifest for exactly this reason, flagging that the file is "present only in a working checkout that has planning material."
+**Governing rule:** gitignored (`_local/` is listed in `.gitignore`) and explicitly not part of the shipped product. Nothing under `testing-vaults/` or `scripts/` depends on it at runtime. A maintainer's working checkout has this program-management context; a public clone will not. `CLAUDE.md` points to `_local/planning/00_program-index.md` as the program manifest for exactly this reason, flagging that the file is "present only in a working checkout that has planning material."
 
 ### `LICENSE-CODE`
 
@@ -89,7 +89,7 @@ obsidian-vault-collection/
 
 **Holds:** the CC0 1.0 Universal license text.
 
-**Governing rule:** applies to vault content under `testing/`, `methodologies/`, and `roles/`, and to any vault families added in future releases. This choice favors frictionless reuse and adoption over attribution requirements; the reasoning behind it is recorded in gitignored planning material, not in a tracked doc.
+**Governing rule:** applies to vault content under `testing-vaults/`, `methodology-vaults/`, and `role-vaults/`, and to any vault families added in future releases. This choice favors frictionless reuse and adoption over attribution requirements; the reasoning behind it is recorded in gitignored planning material, not in a tracked doc.
 
 ### `AGENTS.md`
 
@@ -114,10 +114,10 @@ obsidian-vault-collection/
 
 ## Per-vault internal shape
 
-Every vault under `testing/scale-<n>/` follows the same internal shape:
+Every vault under `testing-vaults/scale-<n>/` follows the same internal shape:
 
 ```
-testing/scale-<n>/
+testing-vaults/scale-<n>/
 ├── README.md              Per-vault README, ships inside the vault itself
 ├── manifest.json          Answer-key file (see note below)
 ├── 00-Inbox/
