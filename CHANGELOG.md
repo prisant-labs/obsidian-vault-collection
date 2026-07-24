@@ -7,7 +7,11 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 ## [Unreleased]
 
-Toward the v0.3.0 role-vaults release.
+Nothing yet.
+
+## [0.3.0] - 2026-07-23
+
+The role-vaults release: four hand-authored role and domain starter vaults, each with a Bases saved view and typed frontmatter for its key note type.
 
 ### Added
 
@@ -49,6 +53,7 @@ The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults
 - Distribution zips are built in CI and attached to GitHub Releases; they are never committed.
 - The developer vault family is called "testing vaults", never "fixtures".
 
-[Unreleased]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.1.0
