@@ -81,7 +81,7 @@ Describe the change you made to the generator and why. Include the diff output f
 
 ### CI gates for a testing vault change
 
-Every PR runs four validate gates. All four must pass.
+Four of the CI gates bear on a testing vault change. All four must pass.
 
 | Gate | What it checks |
 |---|---|

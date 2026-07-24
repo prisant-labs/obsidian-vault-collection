@@ -2,7 +2,7 @@
 
 An openly licensed, CI-validated collection of Obsidian vaults for two audiences: **plugin developers** who need deterministic, answer-keyed vaults to test against, and **PKM users** who want faithful, minimal starter vaults for a specific method or role.
 
-The testing family shipped in v0.1 and the methodology starters in v0.2; the role vaults are in progress for v0.3. See [CHANGELOG.md](CHANGELOG.md).
+The testing family shipped in v0.1, the methodology starters in v0.2, and the role vaults in v0.3. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Testing vaults (v0.1)
 
@@ -28,7 +28,7 @@ New to these? Start with [docs/guides/using-a-testing-vault.md](docs/guides/usin
 ## Why the vaults are trustworthy
 
 - **Deterministic.** Every testing vault is byte-for-byte reproducible from a pinned seed by [scripts/generate_tester_vaults.py](scripts/generate_tester_vaults.py). The generator is the source of truth; the vaults are vendored output, never hand-edited.
-- **CI-validated.** Every push runs four gates: the answer-key assertion (content matches each `manifest.json`), a reproducibility diff (regeneration is byte-identical), local link resolution, and Markdown lint. See [docs/ci/ci-plan.md](docs/ci/ci-plan.md).
+- **CI-validated.** Every push runs seven gates through one shared, reusable workflow: for the testing vaults, an answer-key assertion (content matches each `manifest.json`) and a reproducibility diff (regeneration is byte-identical); for the authored vaults, typed-frontmatter validation, a privacy scan, and a structural check; and across docs and authored vaults, link resolution and Markdown lint. The release path runs the same gates, so nothing publishes that has not passed. See [docs/ci/ci-plan.md](docs/ci/ci-plan.md).
 - **Documented.** Architecture and rationale live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/architecture/](docs/architecture).
 
 ## Methodology vaults (v0.2)

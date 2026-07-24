@@ -4,110 +4,107 @@ Reference and rationale for continuous integration in this repository: the gates
 
 ## Where this comes from
 
-The gate set is defined by the E-01 (v0.1 testing vault foundation) implementation plan. That plan is internal working material and lives in the gitignored `_local/` tree, so it is not linked here; this document is the published, tracked description of the same design. CI is the automated backstop at the bottom of the verification ladder in [`operating-model.md`](../agentic/operating-model.md): self-check, then adversarial review, then integration review, then CI. Nothing reaches CI expecting CI to be the first reader.
+The gate set began with the E-01 (v0.1 testing vault foundation) implementation plan and grew a second lane when the authored vault families landed (E-02 methodology starters, E-03 role starters). That planning material is internal and lives in the gitignored `_local/` tree; this document is the published, tracked description of the same design. CI is the automated backstop at the bottom of the verification ladder in [`operating-model.md`](../agentic/operating-model.md): self-check, then adversarial review, then integration review, then CI. Nothing reaches CI expecting CI to be the first reader.
 
-The gates map to acceptance criteria in E-01: the validate gates satisfy AC-7 (answer-key assertion) and AC-8 (lint, link, reproducibility); the release pipeline satisfies AC-9 (per-vault release zips). The validate workflow and `verify_manifests.py` are delivered in E-01 Phase 3 (CI validation gates); the release workflow is delivered in E-01 Phase 4 (release pipeline).
+## One gate set, two entry points
 
-## Two workflows, two triggers
+CI is defined in three workflow files under `.github/workflows/`, but there is only one set of gates.
 
-CI is split into two GitHub Actions workflows under `.github/workflows/`, separated by what they are for.
+| File | Trigger | Role |
+|------|---------|------|
+| `gates.yml` | `workflow_call` (reusable) | The single source of truth: defines all seven gate jobs. Runs nothing on its own. |
+| `validate.yml` | `push`, `pull_request` | Calls `gates.yml`. The branch-and-pull-request path. |
+| `release.yml` | `push` of a `v*` tag | Calls `gates.yml` first (as a `needs:` dependency), then builds and publishes the release. |
 
-| Workflow | File | Trigger | Purpose |
-|----------|------|---------|---------|
-| Validate | `.github/workflows/validate.yml` | `push` and `pull_request` | Run the four correctness gates on every change |
-| Release | `.github/workflows/release.yml` | `push` of a tag matching `v*` | Build one zip per vault and attach the zips to the GitHub Release |
-
-Validate runs continuously so that no branch or pull request advances without passing the gates. Release runs only at a tag, because building and publishing distribution archives is a release-time act, not a per-commit one.
+Extracting the gates into a reusable workflow means the branch path and the release path run identical checks and cannot drift. The release job that has permission to publish assets does not start until every gate is green on the exact tagged commit, so a tag on a broken, unreproducible, or privacy-violating commit never produces a published Release. Python is pinned to 3.12 everywhere the gates run, to match the interpreter the committed testing vaults were generated with, since reproducibility depends on a stable random sequence.
 
 ## Design principles
 
-Three decisions shape the whole CI surface.
+Four decisions shape the whole CI surface.
 
-1. **Lint and link checks run on documentation only, by design.** Testing vaults deliberately contain markdown that violates lint rules and links that do not resolve. That deliberate breakage is the product: it is what a plugin developer parses against. Linting vault notes would produce permanent false failures or a growing wall of suppressions that drowns the real signal. Correctness of vault content is instead guaranteed by the answer-key and reproducibility gates, whose authority is each vault's `manifest.json`. This is the resolution recorded as E-01 plan decision D1 (docs-only lint scope), Option A. It also sets the precedent that the v0.2 edge-case vaults will need.
+1. **Lint and link checks cover documentation and the authored vault families, never the generated testing vaults.** Testing vaults deliberately contain malformed Markdown and links that do not resolve. That breakage is the product: it is the parser bait a plugin developer tests against. Linting it would produce permanent false failures or a growing wall of suppressions that drowns the real signal. Correctness of testing vault content is guaranteed instead by the answer-key and reproducibility gates, whose authority is each vault's `manifest.json`. This is the resolution recorded as E-01 plan decision D1 (docs-plus-authored lint scope).
 
-2. **Third-party actions are pinned to commit SHAs.** Every non-first-party action reference in both workflows is pinned to a full commit SHA, not a floating tag like `@v4`. A mutable tag can be repointed at new code after review; a SHA cannot. Pinning removes that supply-chain surface from a workflow that has permission to publish releases.
+2. **Third-party actions are pinned to commit SHAs.** Every non-first-party action reference is pinned to a full commit SHA, not a floating tag like `@v2`. A mutable tag can be repointed at new code after review; a SHA cannot. This matters most for the release action, which runs with `contents: write`.
 
-3. **Zips are never committed.** Distribution archives are built in CI and attached to GitHub Releases only. `*.zip` is gitignored and `.gitattributes` marks `*.zip` as binary. Committing zips would bloat history irreversibly with binary blobs and create a second, drift-prone source of truth beside the generated vault folders. The release workflow is the only place a zip is produced, and it produces them into the Actions runner, not the repository.
+3. **Zips are never committed.** Distribution archives are built in CI and attached to GitHub Releases only. `*.zip` is gitignored and `.gitattributes` marks it binary. Committing zips would bloat history irreversibly with binary blobs and create a second, drift-prone source of truth beside the vault folders. This is recorded in [ADR-0003](../decisions/0003-zips-are-ci-built-release-artifacts.md).
 
-## The validate gates
+4. **The release path enforces the same gates as the branch path.** Publishing is gated on the full gate set passing on the tagged commit, through the shared `gates.yml`. There is no lighter "release-only" check that could let an unvalidated commit ship.
 
-`validate.yml` runs four jobs on every `push` and `pull_request`. Each is independent, so a failure names the specific gate that failed.
+## The seven gates
 
-### 1. Markdown lint (docs only)
+`gates.yml` runs seven independent jobs, so a failure names the exact gate. Two guard the generated testing lane, three the authored lane, and two span documentation and authored vaults.
 
-- **What:** style and structure linting of repository documentation.
-- **Tool:** `markdownlint-cli`.
-- **Scope:** `README.md`, `CONTRIBUTING.md`, and `testing-vaults/*/README.md`. Vault note bodies are excluded.
-- **Why:** prose quality matters where humans read for guidance. It does not matter, and would actively misfire, over notes engineered to break parsers. See design principle 1 above.
+1. **Answer-key assertion** (testing lane) - `python scripts/verify_manifests.py`. Walks each `testing-vaults/scale-*/` folder and recomputes the four counted fields (`noteCount`, `expectedTagCount`, `rawRegexTagCount`, `linkCount`) by importing the generator's own census rather than reimplementing it, then compares each against that vault's `manifest.json` and exits non-zero on any mismatch. `expectedTagCount` follows Obsidian's rule that a tag must contain at least one non-numeric character (`#1984` is not a valid tag, `#y1984` is), while `rawRegexTagCount` is a naive `#\S+` census kept alongside it to document the difference.
 
-### 2. Local link resolution (docs only)
+2. **Reproducibility** (testing lane) - the generator plus a git diff. Regenerates `testing-vaults/` from the pinned seed and requires it byte-identical to the committed content; any diff, or an added or removed file, fails the job. A hand-edit to a generated note, or a generator change not followed by a regenerate, shows up here. The LF pin in `.gitattributes` keeps a Windows developer checkout and the Linux runner byte-identical.
 
-- **What:** verify that internal links in documentation resolve to real targets.
-- **Tool:** `lychee` in offline mode, or `remark-validate-links`.
-- **Scope:** the same docs-only set as the lint job. Vault note content is excluded.
-- **Why:** broken links in published docs are a real defect; broken links inside edge-case vault folders are intentional content whose source of truth is `manifest.json`. Resolution is local only (no network fetches), so the gate is deterministic and does not fail on transient external outages.
+3. **Typed-frontmatter schema** (authored lane) - `python scripts/validate_frontmatter.py`. Validates each authored vault's key note type against a per-vault schema registry keyed by vault path: allowed enum values, `YYYY-MM-DD` date fields, and the fields a governed key note must carry (a typed-but-empty note fails rather than silently dropping out of the vault's saved views).
 
-### 3. Answer-key assertion
+4. **Privacy** (authored lane) - `python scripts/scan_privacy.py`. Fails on likely-real personal data: emails outside the reserved documentation domains (`example.com` and the like) and phone numbers outside the reserved 555-01xx range. It scans every text file the vault ships, including `.base` saved views and `.canvas` files, and does not strip code spans, so contact data hidden in a snippet or a saved view is caught rather than published.
 
-- **What:** confirm that every vault's shipped answer key still matches the vault content.
-- **Tool:** `python scripts/verify_manifests.py`.
-- **How:** the script walks each `testing-vaults/scale-*/` folder and recomputes the four counted fields, `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, using the same parsing rules as the generator (it imports the shared logic from [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) rather than reimplementing it). It compares each recomputed value against the value stored in that vault's `manifest.json`, prints any mismatching field per vault, and exits non-zero on any mismatch.
-- **Why:** the answer keys are the differentiator of this collection - a developer trusts the count in `manifest.json` as ground truth. This gate keeps the key honest: if content and key ever disagree, CI turns red and names the field. `expectedTagCount` follows Obsidian's tag rule that a tag must contain at least one non-numerical character (for example, `#1984` is not a valid tag but `#y1984` is), while `rawRegexTagCount` is a naive `#\S+` census kept alongside it to document the difference (Obsidian Help, cited in the E-01 strategy brief verified-facts table under `_local/`; confidence high).
+5. **Structure** (authored lane) - each authored vault opens as a vault: it has a `README.md` and at least two Markdown notes.
 
-### 4. Reproducibility
+6. **Markdown lint** (docs and authored vaults) - `npx markdownlint-cli2@0.23.1` over documentation and the authored vault families per `.markdownlint-cli2.jsonc`. Generated `testing-vaults/` content is excluded (see principle 1).
 
-- **What:** prove that the committed vaults are exactly what the generator produces today.
-- **Tool:** the generator plus a git diff. Run `python scripts/generate_tester_vaults.py --out <tmp>/regen`, then `git diff --no-index testing <tmp>/regen/testing`.
-- **Pass condition:** zero differences. Any diff fails the job.
-- **Why:** determinism is a shipped guarantee, not a hope. This gate is what makes "the generator is the source of truth" enforceable: a hand-edit to any `testing-vaults/` note, or a generator change that was not followed by a regenerate, shows up here as a diff. LF-only line endings pinned in `.gitattributes` protect this gate from a false diff between a Windows developer checkout and the Linux CI runner.
+7. **Link resolution** (docs and authored vaults) - `python scripts/check_links.py`. Resolves relative Markdown links (docs and authored vaults) and `[[wikilinks]]` (authored vaults) to real targets. Resolution is local only, no network fetches, so the gate is deterministic. `testing-vaults/` content is excluded.
 
 ## The release workflow
 
 `release.yml` triggers on a pushed tag matching `v*`. Tagging is a deliberate human action; the workflow reacts to it.
 
-For each `testing-vaults/scale-*/` vault folder, the workflow reads `vaultVersion` from that vault's `manifest.json` and builds one archive named `testing-vaults-<vault>-v<semver>.zip`, where `<vault>` is the folder name and `<semver>` is the vault version. For the v0.1.0 release this yields four archives: `testing-vaults-scale-20-v0.1.0.zip`, `testing-vaults-scale-200-v0.1.0.zip`, `testing-vaults-scale-2000-v0.1.0.zip`, and `testing-vaults-scale-20000-v0.1.0.zip`. Each zip is rooted so that unzipping yields the vault folder directly, ready for Obsidian's "Open folder as vault". All archives are attached to the GitHub Release for the tag via a SHA-pinned release action.
+It first runs the full gate set (`gates.yml`). Only if every gate passes does the build-and-release job run. For each vault across all three families it builds one zip, rooted so unzipping yields the vault folder directly:
 
-The zips exist only as Release assets and as transient files on the Actions runner. None is committed to the repository, consistent with design principle 3.
+- `testing-vaults-<vault>-v<version>.zip`, version from `manifest.json`.
+- `methodology-vaults-<slug>-v<version>.zip` and `role-vaults-<slug>-v<version>.zip`, version from a `vaultVersion:` line in each vault's `README.md`.
+
+It extracts the release notes from the matching `CHANGELOG.md` section and attaches the zips and notes to the GitHub Release via a SHA-pinned release action, configured with `fail_on_unmatched_files: true` so a build that produced no zips fails rather than silently creating an empty release. The zips exist only as Release assets and transient runner files; none is committed.
 
 ## Trigger summary
 
-| Event | Workflow that runs | Gates or actions |
-|-------|-------------------|------------------|
-| `push` to any branch | Validate | markdown lint, link resolution, answer-key assertion, reproducibility |
-| `pull_request` | Validate | same four gates |
-| `push` of a `v*` tag | Release | build one zip per vault, attach all to the GitHub Release |
+| Event | Workflow | What runs |
+|-------|----------|-----------|
+| `push` to any branch | validate | all seven gates (via `gates.yml`) |
+| `pull_request` | validate | the same seven gates |
+| `push` of a `v*` tag | release | the seven gates, then build and publish per-vault zips |
 
 ## Tooling summary
 
 | Gate | Tool | Scope |
 |------|------|-------|
-| Markdown lint | `markdownlint-cli` | docs only (`README.md`, `CONTRIBUTING.md`, `testing-vaults/*/README.md`) |
-| Link resolution | `lychee --offline` or `remark-validate-links` | docs only, same set |
-| Answer-key assertion | `python scripts/verify_manifests.py` | all `testing-vaults/scale-*/` |
-| Reproducibility | generator plus `git diff --no-index` | all `testing-vaults/` |
-| Release zips | zip build plus SHA-pinned release action | all `testing-vaults/scale-*/`, at tag only |
+| Answer-key | `python scripts/verify_manifests.py` | `testing-vaults/scale-*` |
+| Reproducibility | generator plus `git diff` | `testing-vaults/` |
+| Frontmatter | `python scripts/validate_frontmatter.py` | `methodology-vaults/`, `role-vaults/` |
+| Privacy | `python scripts/scan_privacy.py` | authored vaults (`.md`, `.base`, `.canvas`) |
+| Structure | shell (`README.md` plus at least two notes) | each authored vault |
+| Markdown lint | `markdownlint-cli2@0.23.1` | docs plus authored vaults |
+| Link resolution | `python scripts/check_links.py` | docs plus authored vaults |
+| Release zips | `zip` plus SHA-pinned `softprops/action-gh-release` | all families, at tag only |
 
 ## What CI does not do
 
-CI does not judge vault design fidelity or README prose quality beyond lint; that is the job of the adversarial and integration reviews earlier in the ladder. CI does not lint or link-check vault note bodies, on purpose. CI does not tag or version; a maintainer creates the annotated tag, and the release workflow only reacts to it. CI does not commit anything, including zips.
+CI does not judge vault design fidelity or README prose quality beyond lint; that is the job of the adversarial and integration reviews earlier in the ladder. It does not lint or link-check generated testing vault content, on purpose. It does not tag or version; a maintainer creates the annotated tag, and the release workflow only reacts to it. It does not commit anything, including zips.
 
 ## Running the gates locally
 
-Contributors can and should run the correctness gates before opening a pull request, so CI confirms rather than discovers:
+Run the gates before opening a pull request, so CI confirms rather than discovers:
 
 ```
-python scripts/verify_manifests.py                       # answer-key assertion
+python scripts/verify_manifests.py                              # answer-key
 python scripts/generate_tester_vaults.py --out /tmp/regen
-git diff --no-index testing /tmp/regen/testing           # reproducibility
+git diff --no-index testing-vaults /tmp/regen                   # reproducibility
+python scripts/check_links.py                                   # links
+python scripts/validate_frontmatter.py                          # frontmatter
+python scripts/scan_privacy.py                                  # privacy
+npx --yes markdownlint-cli2                                     # lint
 ```
 
-The lint and link jobs mirror standard `markdownlint-cli` and `lychee`/`remark` invocations over the docs-only set. See [`AGENTS.md`](../../AGENTS.md) for the local validation quickstart and [`CLAUDE.md`](../../CLAUDE.md) for agent-specific notes.
+See [`scripts/README.md`](../../scripts/README.md) for what each script does.
 
 ## Related documents
 
 - [`AGENTS.md`](../../AGENTS.md) - golden rules the gates enforce, including terminology, LF pinning, and the zip policy.
 - [`CLAUDE.md`](../../CLAUDE.md) - Claude Code overlay and the rules that bite most often.
 - [`operating-model.md`](../agentic/operating-model.md) - the verification ladder that CI sits at the bottom of.
-- [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) - the generator, source of truth for vault content and the shared parsing logic.
-- `scripts/verify_manifests.py` - the answer-key recomputation the answer-key gate runs (delivered in E-01 Phase 3).
+- [`scripts/README.md`](../../scripts/README.md) - the tooling index.
+- [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) - the generator, source of truth for testing vault content and the shared census logic.
 - Licensing: [`LICENSE-CODE`](../../LICENSE-CODE) (MIT, applies to `scripts/` and `.github/`) and [`LICENSE-CONTENT`](../../LICENSE-CONTENT) (CC0 1.0, applies to vault content).
