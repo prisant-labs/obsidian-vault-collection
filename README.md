@@ -2,7 +2,7 @@
 
 An openly licensed, CI-validated collection of Obsidian vaults for two audiences: **plugin developers** who need deterministic, answer-keyed vaults to test against, and **PKM users** who want faithful, minimal starter vaults for a specific method or role.
 
-The testing family shipped in v0.1. The methodology starters are in progress for v0.2; role vaults follow in v0.3. See [CHANGELOG.md](CHANGELOG.md).
+The testing family shipped in v0.1 and the methodology starters in v0.2; the role vaults are in progress for v0.3. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Testing vaults (v0.1)
 
@@ -44,12 +44,25 @@ Four hand-authored PKM methodology starters, each a faithful, minimal, worked ex
 
 Not sure which fits? See [docs/guides/choosing-a-methodology.md](docs/guides/choosing-a-methodology.md). Each vault also carries its own README and START-HERE note.
 
+## Role vaults (v0.3)
+
+Four hand-authored starter vaults for a specific role or domain, each with a realistic folder taxonomy, typed frontmatter for its key note type, a Bases saved view for a query that role runs (Bases is a core Obsidian feature, Obsidian 1.9.10 or later), and worked fictional examples. Like the methodology vaults these are authored and pass the same CI lane; a role is a person type, not a named method, so they carry no canonical source or independence statement.
+
+| Vault | Role | Good for | Pull with degit |
+|-------|------|----------|-----------------|
+| [`roles/student`](roles/student) | Student | Undergrad coursework: courses, assignments, reading | `npx degit prisant-labs/obsidian-vault-collection/roles/student` |
+| [`roles/writer`](roles/writer) | Writer / Novelist | Fiction: scenes, characters, locations, a story-map Canvas | `npx degit prisant-labs/obsidian-vault-collection/roles/writer` |
+| [`roles/researcher`](roles/researcher) | Researcher / Academic | A literature corpus, experiments, and writing | `npx degit prisant-labs/obsidian-vault-collection/roles/researcher` |
+| [`roles/software-developer`](roles/software-developer) | Software Developer | ADRs, debugging logs, snippets, projects | `npx degit prisant-labs/obsidian-vault-collection/roles/software-developer` |
+
+Not sure which fits? See [docs/guides/choosing-a-role-vault.md](docs/guides/choosing-a-role-vault.md). Each vault also carries its own README and START-HERE note.
+
 ## Licensing
 
 This repository is dual-licensed by path:
 
 - **Code** - everything under `scripts/` and `.github/` - is licensed **MIT** ([LICENSE-CODE](LICENSE-CODE)).
-- **Content** - all vault content under `testing/` and `methodologies/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
+- **Content** - all vault content under `testing/`, `methodologies/`, and `roles/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
 
 ## Contributing
 

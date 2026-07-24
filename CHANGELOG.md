@@ -7,7 +7,13 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 ## [Unreleased]
 
-Nothing yet.
+Toward the v0.3.0 role-vaults release.
+
+### Added
+
+- Role starter vaults under `roles/`: Student, Writer/Novelist, Researcher/Academic, and Software Developer. Each is a hand-authored, realistic, minimal vault with a role-specific folder taxonomy, typed frontmatter for its key note type, a Bases saved view (Obsidian 1.9.10 or later) for a query that role runs, worked fictional examples, templates, and a per-vault README. Unlike methodology vaults, role vaults carry no canonical-source citation or independence statement, since a role is a person type, not a named method.
+- The authored-vault CI lane now covers role vaults: `scripts/validate_frontmatter.py` gained a per-vault schema registry (each role's key note type gated on `type`), and `scripts/scan_privacy.py` accepts reserved `example.<tld>` domains and their subdomains while still rejecting look-alike real hosts.
+- Guide: `docs/guides/choosing-a-role-vault.md`, helping a user pick among the four role starters.
 
 ## [0.2.0] - 2026-07-22
 
