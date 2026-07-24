@@ -34,6 +34,12 @@
     // which is wrong for fake data. Real link integrity is covered by
     // check_links.py, not this rule.
     "MD034": false,
+    // The catalog README uses inline HTML for badges, a collapsible table of
+    // contents, and centered / right-aligned layout, in the GitHub README idiom.
+    "MD033": false,
+    // The README opens with an <a id="readme-top"> anchor before the H1, so the
+    // first line is intentionally not a heading.
+    "MD041": false,
     // Keep a Changelog repeats section headings (Added, Changed, Fixed) under
     // every version; only flag duplicate headings that share the same parent.
     "MD024": { "siblings_only": true }

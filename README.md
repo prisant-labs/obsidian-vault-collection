@@ -1,12 +1,126 @@
-# obsidian-vault-collection
+<a id="readme-top"></a>
 
-An openly licensed, CI-validated collection of Obsidian vaults for two audiences: **plugin developers** who need deterministic, answer-keyed vaults to test against, and **PKM users** who want faithful, minimal starter vaults for a specific method or role.
+# Obsidian Vault Collection
 
-The testing family shipped in v0.1, the methodology starters in v0.2, and the role vaults in v0.3. See [CHANGELOG.md](CHANGELOG.md).
+**Openly licensed Obsidian vaults for two audiences: deterministic, answer-keyed vaults to test plugins against, and faithful, minimal starter vaults to actually think in.**
 
-## Testing vaults (v0.1)
+Every testing vault ships a machine-readable answer key and is byte-for-byte reproducible from a seed. Every methodology and role vault is a hand-authored, worked example of one way to organize a vault, not a pile of empty folders.
 
-Four scale tiers of the same synthetic vault, each a deterministic Obsidian vault built to exercise tag-parsing and general plugin behavior. Every vault ships a machine-readable answer key (`manifest.json`) so you can assert your plugin against known-correct counts. The gap between `expectedTagCount` (what Obsidian's metadata cache registers) and `rawRegexTagCount` (what a naive `#token` scan matches) is deliberate: it is exactly the set of false positives the vault plants.
+[**What it is**](#-what-this-is) &nbsp;·&nbsp; [**Quick start**](#-quick-start) &nbsp;·&nbsp; [**Testing vaults**](#-testing-vaults) &nbsp;·&nbsp; [**Methodology vaults**](#-methodology-vaults) &nbsp;·&nbsp; [**Role vaults**](#-role-vaults) &nbsp;·&nbsp; [**How it stays honest**](#-how-it-stays-honest) &nbsp;·&nbsp; [**Docs**](#-documentation)
+
+<p>
+  <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
+  <a href="#-license"><img src="https://img.shields.io/badge/license-MIT%20%2B%20CC0-blue?style=flat-square" alt="License: MIT for code, CC0 for content"></a>
+  <a href="https://github.com/prisant-labs/obsidian-vault-collection/releases"><img src="https://img.shields.io/badge/release-v0.3.0-blue?style=flat-square" alt="Latest release v0.3.0"></a>
+  <a href="#-testing-vaults"><img src="https://img.shields.io/badge/vault%20families-3-brightgreen?style=flat-square" alt="Three vault families"></a>
+  <img src="https://img.shields.io/badge/vaults-12-brightgreen?style=flat-square" alt="Twelve vaults">
+  <img src="https://img.shields.io/badge/Obsidian-1.9.10%2B-7c3aed?style=flat-square" alt="Obsidian 1.9.10 or later">
+  <a href="https://github.com/prisant-labs/obsidian-vault-collection/actions/workflows/validate.yml"><img src="https://github.com/prisant-labs/obsidian-vault-collection/actions/workflows/validate.yml/badge.svg" alt="CI validate status"></a>
+  <img src="https://img.shields.io/badge/reproducibility-byte--identical-purple?style=flat-square" alt="Byte-identical reproducibility">
+</p>
+
+---
+
+<details>
+<summary><strong>Table of Contents</strong></summary>
+
+- [What this is](#-what-this-is)
+- [Quick start](#-quick-start)
+- [What makes it different](#-what-makes-it-different)
+- [Testing vaults](#-testing-vaults)
+- [Methodology vaults](#-methodology-vaults)
+- [Role vaults](#-role-vaults)
+- [How it stays honest](#-how-it-stays-honest)
+- [Find your way in](#-find-your-way-in)
+- [Documentation](#-documentation)
+- [Project status](#-project-status)
+  - [At a glance](#at-a-glance) · [Repo structure](#repo-structure) · [Changelog](#changelog)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [About the maintainer](#-about-the-maintainer)
+
+</details>
+
+---
+
+## 📦 What this is
+
+Good Obsidian tooling needs realistic vaults, and there are two very different reasons to want one. A plugin developer needs a vault whose contents are *known* - so a test can assert "your tag parser should find exactly 181 tags here" and mean it. A person adopting a method needs a vault that *shows the method worked through*, not a blank template that leaves every real decision unmade. This repo serves both, and keeps them cleanly separated.
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef2ff','primaryBorderColor':'#c7d2fe','lineColor':'#6366f1','fontFamily':'system-ui, sans-serif'}}}%%
+flowchart TB
+    classDef gen fill:#e0e7ff,stroke:#6366f1,color:#1e1b4b,font-weight:bold
+    classDef auth fill:#dcfce7,stroke:#16a34a,color:#14532d,font-weight:bold
+    classDef aud fill:#fef9c3,stroke:#ca8a04,color:#713f12,font-weight:bold
+
+    T["Testing vaults<br/>generated, answer-keyed<br/>4 scale tiers"]:::gen
+    M["Methodology vaults<br/>PARA · Zettelkasten · MoC · GTD"]:::auth
+    R["Role vaults<br/>Student · Writer · Researcher · Developer"]:::auth
+
+    DEV["Plugin developers<br/>assert against manifest.json"]:::aud
+    PKM["PKM users<br/>open as a starter and adapt"]:::aud
+
+    T --> DEV
+    M --> PKM
+    R --> PKM
+```
+
+Three things keep the collection trustworthy rather than just large:
+
+| It is | It is not |
+|---|---|
+| **Answer-keyed** - every testing vault ships a `manifest.json` with known-correct counts | A bag of random notes you have to count yourself |
+| **Deterministic** - regenerated byte-for-byte from a pinned seed, enforced in CI | Hand-edited content that drifts from its own description |
+| **Faithful** - each authored vault is a worked example of the actual method | Empty folders named after a methodology |
+| **Honestly scoped** - testing vaults plant deliberate parser bait; the answer key names it | A claim that everything is clean and simple |
+| **Reusable with no strings** - all vault content is CC0 | A license that follows your notes into your private vault |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## ⚡ Quick start
+
+**Pull a single vault** with [degit](https://github.com/Rich-Harris/degit), no full clone:
+
+```bash
+# a testing vault (pick a scale tier)
+npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-200
+
+# a methodology starter
+npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/para
+
+# a role starter
+npx degit prisant-labs/obsidian-vault-collection/role-vaults/student
+```
+
+**Open it in Obsidian:** choose *Open folder as vault* and select the folder you pulled. That is the whole setup.
+
+**Or download a release zip:** each vault is attached to the [GitHub Release](https://github.com/prisant-labs/obsidian-vault-collection/releases) for its version (for example `testing-vaults-scale-200-v0.1.0.zip`), built by CI and rooted so it unpacks straight to the vault folder.
+
+**Your first testing assertion.** Open `testing-vaults/scale-200/manifest.json`, read `expectedTagCount` (181), and assert your tag parser produces that number over the vault. The gap to `rawRegexTagCount` (254) is the set of false positives the vault deliberately plants - that gap is the test.
+
+> New here? Plugin developers start with [`docs/guides/for-plugin-developers.md`](docs/guides/for-plugin-developers.md); vault adopters with [choosing a methodology](docs/guides/choosing-a-methodology.md) or [choosing a role vault](docs/guides/choosing-a-role-vault.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 🔎 What makes it different
+
+- **The answer key is the product.** Anyone can generate 20,000 notes. The value is knowing, exactly, how many valid tags, links, and notes are in them - and having CI keep that number honest. See [`docs/architecture/answer-key-schema.md`](docs/architecture/answer-key-schema.md).
+- **Deliberate parser bait, documented.** Testing vaults plant tokens that *look* like tags but are not (`#1984` is not a valid Obsidian tag; `#y1984` is). `expectedTagCount` follows Obsidian's real metadata-cache rule; `rawRegexTagCount` is the naive `#\S+` count. The difference is exactly what a good parser must get right.
+- **Authored vaults are faithful, not generic.** Each methodology vault cites the canonical source of the method and carries a worked example; each role vault ships typed frontmatter and a native Obsidian [Bases](https://help.obsidian.md/bases) saved view for a query that role actually runs.
+- **Two CI lanes, one gate set.** Generated and authored content are validated differently (see [how it stays honest](#-how-it-stays-honest)), and the release path runs the exact same gates as the branch, so nothing ships that has not passed.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 🧪 Testing vaults
+
+Four scale tiers of the same synthetic vault, each a deterministic Obsidian vault built to exercise tag-parsing and general plugin behavior. Every vault ships a machine-readable answer key (`manifest.json`) so you can assert your plugin against known-correct counts.
 
 | Vault | Notes | Expected tags | Raw regex tags | Links | Pull with degit |
 |-------|-------|---------------|----------------|-------|-----------------|
@@ -15,25 +129,15 @@ Four scale tiers of the same synthetic vault, each a deterministic Obsidian vaul
 | [`testing-vaults/scale-2000`](testing-vaults/scale-2000) | 2000 | 449 | 501 | 2000 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-2000` |
 | [`testing-vaults/scale-20000`](testing-vaults/scale-20000) | 20000 | 2609 | 2661 | 20000 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20000` |
 
-Each vault also carries its own `README.md` with the full per-tier breakdown. The `manifest.json` fields and their exact definitions are documented in [docs/architecture/answer-key-schema.md](docs/architecture/answer-key-schema.md).
+The four tiers let you test correctness on the small ones and performance on the large ones with the same edge cases throughout. Each vault carries its own `README.md` with the full per-tier breakdown; the field definitions live in [`docs/architecture/answer-key-schema.md`](docs/architecture/answer-key-schema.md). Full usage: [`docs/guides/using-a-testing-vault.md`](docs/guides/using-a-testing-vault.md).
 
-### How to use one
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-- **Open in Obsidian:** choose "Open folder as vault" and select a `testing-vaults/scale-*` folder. Larger tiers take longer to index on first open.
-- **Pull just one vault:** `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/<vault>`, with no full clone.
-- **Download a release zip:** from the v0.1.0 Release, each vault is attached as `testing-vaults-<vault>-v<version>.zip` (for example `testing-vaults-scale-20-v0.1.0.zip`), built by CI and never committed to the repo.
+---
 
-New to these? Start with [docs/guides/using-a-testing-vault.md](docs/guides/using-a-testing-vault.md), or [docs/guides/for-plugin-developers.md](docs/guides/for-plugin-developers.md) if you are writing assertions against the answer keys.
+## 📚 Methodology vaults
 
-## Why the vaults are trustworthy
-
-- **Deterministic.** Every testing vault is byte-for-byte reproducible from a pinned seed by [scripts/generate_tester_vaults.py](scripts/generate_tester_vaults.py). The generator is the source of truth; the vaults are vendored output, never hand-edited.
-- **CI-validated.** Every push runs seven gates through one shared, reusable workflow: for the testing vaults, an answer-key assertion (content matches each `manifest.json`) and a reproducibility diff (regeneration is byte-identical); for the authored vaults, typed-frontmatter validation, a privacy scan, and a structural check; and across docs and authored vaults, link resolution and Markdown lint. The release path runs the same gates, so nothing publishes that has not passed. See [docs/ci/ci-plan.md](docs/ci/ci-plan.md).
-- **Documented.** Architecture and rationale live in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/architecture/](docs/architecture).
-
-## Methodology vaults (v0.2)
-
-Four hand-authored PKM methodology starters, each a faithful, minimal, worked example of a named method with a START-HERE note, worked examples, templates, a cited canonical source, and an independence statement. Unlike the testing vaults, these are authored (no generator, no answer key); CI checks that they open as vaults, that typed frontmatter validates, that links resolve, and that they carry no real personal data.
+Four hand-authored PKM methodology starters, each a faithful, minimal, worked example of a named method: a START-HERE note, worked examples, templates, a cited canonical source, and an independence statement.
 
 | Vault | Method | Good for | Pull with degit |
 |-------|--------|----------|-----------------|
@@ -42,11 +146,15 @@ Four hand-authored PKM methodology starters, each a faithful, minimal, worked ex
 | [`methodology-vaults/maps-of-content`](methodology-vaults/maps-of-content) | Maps of Content (popularized by Nick Milo) | Navigable hub notes over a growing vault | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/maps-of-content` |
 | [`methodology-vaults/gtd`](methodology-vaults/gtd) | GTD (David Allen) | Trusted task and project management | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/gtd` |
 
-Not sure which fits? See [docs/guides/choosing-a-methodology.md](docs/guides/choosing-a-methodology.md). Each vault also carries its own README and START-HERE note.
+Not sure which fits? See [`docs/guides/choosing-a-methodology.md`](docs/guides/choosing-a-methodology.md).
 
-## Role vaults (v0.3)
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Four hand-authored starter vaults for a specific role or domain, each with a realistic folder taxonomy, typed frontmatter for its key note type, a Bases saved view for a query that role runs (Bases is a core Obsidian feature, Obsidian 1.9.10 or later), and worked fictional examples. Like the methodology vaults these are authored and pass the same CI lane; a role is a person type, not a named method, so they carry no canonical source or independence statement.
+---
+
+## 🎭 Role vaults
+
+Four hand-authored starter vaults for a specific role or domain, each with a realistic folder taxonomy, typed frontmatter for its key note type, and a native Obsidian **Bases** saved view for a query that role runs (Bases is a core feature, Obsidian 1.9.10 or later). A role is a person type, not a named method, so these carry no canonical source or independence statement.
 
 | Vault | Role | Good for | Pull with degit |
 |-------|------|----------|-----------------|
@@ -55,21 +163,170 @@ Four hand-authored starter vaults for a specific role or domain, each with a rea
 | [`role-vaults/researcher`](role-vaults/researcher) | Researcher / Academic | A literature corpus, experiments, and writing | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/researcher` |
 | [`role-vaults/software-developer`](role-vaults/software-developer) | Software Developer | ADRs, debugging logs, snippets, projects | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/software-developer` |
 
-Not sure which fits? See [docs/guides/choosing-a-role-vault.md](docs/guides/choosing-a-role-vault.md). Each vault also carries its own README and START-HERE note.
+Not sure which fits? See [`docs/guides/choosing-a-role-vault.md`](docs/guides/choosing-a-role-vault.md).
 
-## Licensing
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-This repository is dual-licensed by path:
+---
 
-- **Code** - everything under `scripts/` and `.github/` - is licensed **MIT** ([LICENSE-CODE](LICENSE-CODE)).
-- **Content** - all vault content under `testing-vaults/`, `methodology-vaults/`, and `role-vaults/` (and future vault families) plus the documentation prose under `docs/` - is licensed **CC0 1.0 Universal** ([LICENSE-CONTENT](LICENSE-CONTENT)), so you can reuse it inside a private vault with no attribution burden.
+## 🔬 How it stays honest
 
-## Contributing
+The whole collection is worthless if the answer keys are wrong or the vaults have quietly drifted from how they are described. Two mechanisms prevent that, both enforced on every push and, identically, on every release.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a vault or a fix and which CI checks your change must pass. Testing vault content is generated: change the generator and regenerate, never hand-edit a note. This project calls the developer family "testing vaults", never "fixtures".
+**For testing vaults, the generator is the single source of truth.** The vaults are vendored output of [`scripts/generate_tester_vaults.py`](scripts/generate_tester_vaults.py); you never hand-edit a generated note. CI regenerates from the pinned seed and requires the result byte-identical, and recomputes every counted field to assert it matches the committed `manifest.json`.
 
-## Project docs
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#eef2ff','primaryBorderColor':'#c7d2fe','lineColor':'#6366f1','fontFamily':'system-ui, sans-serif'}}}%%
+flowchart LR
+    classDef src fill:#4f46e5,stroke:#3730a3,color:#fff,font-weight:bold
+    classDef out fill:#e0e7ff,stroke:#6366f1,color:#1e1b4b,font-weight:bold
+    classDef gate fill:#166534,stroke:#14532d,color:#fff,font-weight:bold
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) - system overview.
-- [docs/architecture/repository-structure.md](docs/architecture/repository-structure.md) - where everything lives.
-- [CHANGELOG.md](CHANGELOG.md) - release history.
+    G["generate_tester_vaults.py<br/>pinned seed"]:::src
+    V["testing vault<br/>+ manifest.json answer key"]:::out
+    A["Answer-key gate<br/>recomputed counts == manifest"]:::gate
+    R["Reproducibility gate<br/>regeneration == committed, byte for byte"]:::gate
+
+    G -- deterministic --> V
+    V --> A
+    G -. regenerate .-> R
+    V --> R
+```
+
+**For authored vaults, a separate lane checks what actually matters:** that each opens as a vault, that its typed frontmatter validates against a per-vault schema, that every link and `[[wikilink]]` resolves, and that no real personal data slipped in (only reserved `example.com`-style addresses and 555-01xx numbers are allowed). Seven gates in total, defined once in a reusable workflow and run by both the branch and the release path. The full design is in [`docs/ci/ci-plan.md`](docs/ci/ci-plan.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 🧭 Find your way in
+
+| If you want to... | Start here |
+|---|---|
+| Write plugin tests against known-correct counts | [`docs/guides/for-plugin-developers.md`](docs/guides/for-plugin-developers.md) |
+| Understand a testing vault's answer key | [`docs/architecture/answer-key-schema.md`](docs/architecture/answer-key-schema.md) |
+| Pick a PKM method to adopt | [`docs/guides/choosing-a-methodology.md`](docs/guides/choosing-a-methodology.md) |
+| Pick a role-based starter | [`docs/guides/choosing-a-role-vault.md`](docs/guides/choosing-a-role-vault.md) |
+| See how the whole thing fits together | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| Understand the CI gates | [`docs/ci/ci-plan.md`](docs/ci/ci-plan.md) |
+| Add a vault or fix one | [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/guides/authoring-a-new-vault.md`](docs/guides/authoring-a-new-vault.md) |
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 📖 Documentation
+
+- **[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)** - the system overview and how the pieces relate.
+- **[`docs/architecture/`](docs/architecture)** - the references: [answer-key schema](docs/architecture/answer-key-schema.md), [determinism and reproducibility](docs/architecture/determinism-and-reproducibility.md), [distribution and releases](docs/architecture/distribution-and-releases.md), [repository structure](docs/architecture/repository-structure.md), and [vault families](docs/architecture/vault-families.md).
+- **[`docs/decisions/`](docs/decisions)** - the architecture decision records (why a monorepo, why dual licensing, why CI-built zips, why a generator as source of truth, and more).
+- **[`docs/ci/ci-plan.md`](docs/ci/ci-plan.md)** - the gates, the tools, and the two lanes.
+- **[`docs/guides/`](docs/guides)** - the how-tos for each audience.
+- **[`scripts/README.md`](scripts/README.md)** - the tooling index (the generator and the gate scripts).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 📊 Project status
+
+**Public and growing.** All three vault families have shipped. The collection grows additively; new vaults and new scale tiers are added without breaking existing ones. Full history is in [`CHANGELOG.md`](CHANGELOG.md).
+
+### At a glance
+
+|  |  |
+|---|---|
+| **Latest release** | [v0.3.0](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.3.0) |
+| **Vault families** | 3 - testing (generated), methodology (authored), role (authored) |
+| **Vaults** | 12 - 4 testing tiers, 4 methodology starters, 4 role starters |
+| **Testing vaults** | `scale-20` / `200` / `2000` / `20000`, each answer-keyed and reproducible |
+| **CI** | 7 gates in two lanes, shared by the branch and release paths |
+| **Obsidian** | 1.9.10 or later (role vaults use core Bases) |
+| **License** | [MIT](LICENSE-CODE) for code, [CC0 1.0](LICENSE-CONTENT) for vault content and docs |
+| **Distribution** | `degit` a folder, or download a per-vault zip from a Release |
+
+### Repo structure
+
+```
+obsidian-vault-collection/
+├── testing-vaults/          # generated, answer-keyed (scale-20 … scale-20000)
+│   └── scale-<n>/           #   manifest.json (answer key) + notes + README
+├── methodology-vaults/      # hand-authored PKM method starters
+│   └── <method>/            #   START-HERE, worked examples, Templates/, README
+├── role-vaults/             # hand-authored role and domain starters
+│   └── <role>/              #   typed frontmatter, a Bases saved view, README
+├── scripts/                 # the generator + the CI gate scripts (see scripts/README.md)
+├── docs/                    # architecture, ADRs, guides, and the CI plan
+├── .github/workflows/       # gates.yml (reusable) + validate.yml + release.yml
+├── CHANGELOG.md
+├── LICENSE-CODE             # MIT  - applies to scripts/ and .github/
+└── LICENSE-CONTENT          # CC0  - applies to vault content and docs prose
+```
+
+| Path | What's in it |
+|---|---|
+| [`testing-vaults/`](testing-vaults) | The 4 generated, answer-keyed scale tiers |
+| [`methodology-vaults/`](methodology-vaults) | The 4 authored method starters |
+| [`role-vaults/`](role-vaults) | The 4 authored role starters |
+| [`scripts/`](scripts) | The generator and the five gate scripts, indexed in [`scripts/README.md`](scripts/README.md) |
+| [`docs/`](docs) | [Architecture](docs/ARCHITECTURE.md), [ADRs](docs/decisions), [guides](docs/guides), and the [CI plan](docs/ci/ci-plan.md) |
+| [`.github/workflows/`](.github/workflows) | The reusable gate set plus the validate and release workflows |
+
+### Changelog
+
+Full detail in [`CHANGELOG.md`](CHANGELOG.md).
+
+<details>
+<summary><strong>Release history</strong></summary>
+
+| Version | Highlights |
+|---|---|
+| [**0.3.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.3.0) | The role-vaults release: four hand-authored role and domain starters (Student, Writer/Novelist, Researcher/Academic, Software Developer), each with typed frontmatter and a Bases saved view. The authored-vault CI lane extended to cover role schemas. |
+| [**0.2.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.2.0) | The methodology-starters release: four faithful, minimal PKM method starters (PARA, Zettelkasten, Maps of Content, GTD), plus a second CI lane for authored content (typed-frontmatter validation, a privacy scan, and wikilink resolution). |
+| [**0.1.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.1.0) | The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults, the generator that is their source of truth, CI validation (answer-key + reproducibility + lint + links), and the tag-based release pipeline. |
+
+</details>
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome, and the two families are extended very differently:
+
+- **Testing vaults are generated.** Never hand-edit a note under `testing-vaults/`. Change [`scripts/generate_tester_vaults.py`](scripts/generate_tester_vaults.py), bump `GENERATOR_VERSION`, regenerate, and confirm the reproducibility diff is empty.
+- **Authored vaults are hand-written.** Follow the design standard (START-HERE, worked examples, templates, and for methodologies a cited source and independence statement) and use only reserved fictional data (`example.com` addresses, 555-01xx numbers).
+
+Run the gates locally before opening a PR so CI confirms rather than discovers; the commands are in [`scripts/README.md`](scripts/README.md). Two golden rules bite most often: the developer family is called **"testing vaults," never "fixtures,"** and **no zip archives are committed** (CI builds and attaches them). Full process: [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`docs/guides/authoring-a-new-vault.md`](docs/guides/authoring-a-new-vault.md).
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 📄 License
+
+Dual-licensed **by path**, so you can reuse the vaults with no attribution burden while the tooling stays properly credited:
+
+- **Code** - everything under `scripts/` and `.github/` - is **MIT** ([`LICENSE-CODE`](LICENSE-CODE)).
+- **Content** - all vault content under `testing-vaults/`, `methodology-vaults/`, and `role-vaults/`, plus the documentation prose under `docs/` - is **CC0 1.0 Universal** ([`LICENSE-CONTENT`](LICENSE-CONTENT)). Copy a starter vault into your private notes and owe nobody anything.
+
+Method names that are trademarks or carry specific licenses remain the property of their owners; the methodology vaults implement the underlying approach and cite lineage rather than claiming the brands.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+## 👋 About the maintainer
+
+<a href="https://github.com/jprisant"><img src="https://img.shields.io/badge/Maintained_by-Jonathan_Prisant-blue?style=for-the-badge&logo=github" alt="Maintained by Jonathan Prisant"></a>
+
+Built and maintained by **Jonathan Prisant** ([@jprisant](https://github.com/jprisant)) under the [`prisant-labs`](https://github.com/prisant-labs) organization, for people who build Obsidian plugins and people who want a running start in Obsidian.
+
+*If a testing vault saved you from shipping a broken parser, or a starter vault got you organized, consider starring the repo and sharing it.*
+
+<p align="center">
+  <sub>Deterministic, answer-keyed, and openly licensed - Obsidian vaults you can trust and reuse.</sub>
+</p>
+
+<div align="right"><a href="#readme-top">Back to top ↑</a></div>
