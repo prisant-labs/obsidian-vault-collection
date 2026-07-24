@@ -82,22 +82,16 @@ Three things keep the collection trustworthy rather than just large:
 
 ## ⚡ Quick start
 
-**Pull a single vault** with [degit](https://github.com/Rich-Harris/degit), no full clone:
+**Download a starter vault** - no tools required:
+
+1. Grab a vault's zip from the [**latest release**](https://github.com/prisant-labs/obsidian-vault-collection/releases/latest), or use a one-click **Download** link in the catalog tables below (for example [`role-vaults-student-v0.1.0.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/role-vaults-student-v0.1.0.zip)). Each zip is built by CI and rooted so it unpacks straight to the vault folder.
+2. In Obsidian, choose *Open folder as vault* and select the unzipped folder. That is the whole setup.
+
+**Prefer the command line?** Developers can pull a single folder without cloning, using [degit](https://github.com/Rich-Harris/degit) (swap the path for any vault):
 
 ```bash
-# a testing vault (pick a scale tier)
 npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-200
-
-# a methodology starter
-npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/para
-
-# a role starter
-npx degit prisant-labs/obsidian-vault-collection/role-vaults/student
 ```
-
-**Open it in Obsidian:** choose *Open folder as vault* and select the folder you pulled. That is the whole setup.
-
-**Or download a release zip:** each vault is attached to the [GitHub Release](https://github.com/prisant-labs/obsidian-vault-collection/releases) for its version (for example `testing-vaults-scale-200-v0.1.0.zip`), built by CI and rooted so it unpacks straight to the vault folder.
 
 **Your first testing assertion.** Open `testing-vaults/scale-200/manifest.json`, read `expectedTagCount` (181), and assert your tag parser produces that number over the vault. The gap to `rawRegexTagCount` (254) is the set of false positives the vault deliberately plants - that gap is the test.
 
@@ -122,12 +116,14 @@ npx degit prisant-labs/obsidian-vault-collection/role-vaults/student
 
 Four scale tiers of the same synthetic vault, each a deterministic Obsidian vault built to exercise tag-parsing and general plugin behavior. Every vault ships a machine-readable answer key (`manifest.json`) so you can assert your plugin against known-correct counts.
 
-| Vault | Notes | Expected tags | Raw regex tags | Links | Pull with degit |
-|-------|-------|---------------|----------------|-------|-----------------|
-| [`testing-vaults/scale-20`](testing-vaults/scale-20) | 20 | 65 | 96 | 20 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20` |
-| [`testing-vaults/scale-200`](testing-vaults/scale-200) | 200 | 181 | 254 | 200 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-200` |
-| [`testing-vaults/scale-2000`](testing-vaults/scale-2000) | 2000 | 449 | 501 | 2000 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-2000` |
-| [`testing-vaults/scale-20000`](testing-vaults/scale-20000) | 20000 | 2609 | 2661 | 20000 | `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/scale-20000` |
+| Vault | Notes | Expected tags | Raw regex tags | Links | Download |
+|-------|-------|---------------|----------------|-------|----------|
+| [`testing-vaults/scale-20`](testing-vaults/scale-20) | 20 | 65 | 96 | 20 | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/testing-vaults-scale-20-v0.1.0.zip) |
+| [`testing-vaults/scale-200`](testing-vaults/scale-200) | 200 | 181 | 254 | 200 | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/testing-vaults-scale-200-v0.1.0.zip) |
+| [`testing-vaults/scale-2000`](testing-vaults/scale-2000) | 2000 | 449 | 501 | 2000 | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/testing-vaults-scale-2000-v0.1.0.zip) |
+| [`testing-vaults/scale-20000`](testing-vaults/scale-20000) | 20000 | 2609 | 2661 | 20000 | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/testing-vaults-scale-20000-v0.1.0.zip) |
+
+Prefer the command line? Any vault also pulls as a folder with `npx degit prisant-labs/obsidian-vault-collection/testing-vaults/<vault>`.
 
 The four tiers let you test correctness on the small ones and performance on the large ones with the same edge cases throughout. Each vault carries its own `README.md` with the full per-tier breakdown; the field definitions live in [`docs/architecture/answer-key-schema.md`](docs/architecture/answer-key-schema.md). Full usage: [`docs/guides/using-a-testing-vault.md`](docs/guides/using-a-testing-vault.md).
 
@@ -139,12 +135,12 @@ The four tiers let you test correctness on the small ones and performance on the
 
 Four hand-authored PKM methodology starters, each a faithful, minimal, worked example of a named method: a START-HERE note, worked examples, templates, a cited canonical source, and an independence statement.
 
-| Vault | Method | Good for | Pull with degit |
-|-------|--------|----------|-----------------|
-| [`methodology-vaults/para`](methodology-vaults/para) | PARA (Tiago Forte) | Organizing everything by how actionable it is | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/para` |
-| [`methodology-vaults/zettelkasten`](methodology-vaults/zettelkasten) | Zettelkasten (Ahrens / Luhmann) | Building a linked network of atomic ideas | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/zettelkasten` |
-| [`methodology-vaults/maps-of-content`](methodology-vaults/maps-of-content) | Maps of Content (popularized by Nick Milo) | Navigable hub notes over a growing vault | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/maps-of-content` |
-| [`methodology-vaults/gtd`](methodology-vaults/gtd) | GTD (David Allen) | Trusted task and project management | `npx degit prisant-labs/obsidian-vault-collection/methodology-vaults/gtd` |
+| Vault | Method | Good for | Download |
+|-------|--------|----------|----------|
+| [`methodology-vaults/para`](methodology-vaults/para) | PARA (Tiago Forte) | Organizing everything by how actionable it is | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/methodology-vaults-para-v0.1.0.zip) |
+| [`methodology-vaults/zettelkasten`](methodology-vaults/zettelkasten) | Zettelkasten (Ahrens / Luhmann) | Building a linked network of atomic ideas | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/methodology-vaults-zettelkasten-v0.1.0.zip) |
+| [`methodology-vaults/maps-of-content`](methodology-vaults/maps-of-content) | Maps of Content (popularized by Nick Milo) | Navigable hub notes over a growing vault | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/methodology-vaults-maps-of-content-v0.1.0.zip) |
+| [`methodology-vaults/gtd`](methodology-vaults/gtd) | GTD (David Allen) | Trusted task and project management | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/methodology-vaults-gtd-v0.1.0.zip) |
 
 Not sure which fits? See [`docs/guides/choosing-a-methodology.md`](docs/guides/choosing-a-methodology.md).
 
@@ -156,12 +152,12 @@ Not sure which fits? See [`docs/guides/choosing-a-methodology.md`](docs/guides/c
 
 Four hand-authored starter vaults for a specific role or domain, each with a realistic folder taxonomy, typed frontmatter for its key note type, and a native Obsidian **Bases** saved view for a query that role runs (Bases is a core feature, Obsidian 1.9.10 or later). A role is a person type, not a named method, so these carry no canonical source or independence statement.
 
-| Vault | Role | Good for | Pull with degit |
-|-------|------|----------|-----------------|
-| [`role-vaults/student`](role-vaults/student) | Student | Undergrad coursework: courses, assignments, reading | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/student` |
-| [`role-vaults/writer`](role-vaults/writer) | Writer / Novelist | Fiction: scenes, characters, locations, a story-map Canvas | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/writer` |
-| [`role-vaults/researcher`](role-vaults/researcher) | Researcher / Academic | A literature corpus, experiments, and writing | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/researcher` |
-| [`role-vaults/software-developer`](role-vaults/software-developer) | Software Developer | ADRs, debugging logs, snippets, projects | `npx degit prisant-labs/obsidian-vault-collection/role-vaults/software-developer` |
+| Vault | Role | Good for | Download |
+|-------|------|----------|----------|
+| [`role-vaults/student`](role-vaults/student) | Student | Undergrad coursework: courses, assignments, reading | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/role-vaults-student-v0.1.0.zip) |
+| [`role-vaults/writer`](role-vaults/writer) | Writer / Novelist | Fiction: scenes, characters, locations, a story-map Canvas | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/role-vaults-writer-v0.1.0.zip) |
+| [`role-vaults/researcher`](role-vaults/researcher) | Researcher / Academic | A literature corpus, experiments, and writing | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/role-vaults-researcher-v0.1.0.zip) |
+| [`role-vaults/software-developer`](role-vaults/software-developer) | Software Developer | ADRs, debugging logs, snippets, projects | [`.zip`](https://github.com/prisant-labs/obsidian-vault-collection/releases/download/v1.0.0/role-vaults-software-developer-v0.1.0.zip) |
 
 Not sure which fits? See [`docs/guides/choosing-a-role-vault.md`](docs/guides/choosing-a-role-vault.md).
 
@@ -243,7 +239,7 @@ flowchart LR
 | **CI** | 7 gates in two lanes, shared by the branch and release paths |
 | **Obsidian** | 1.9.10 or later (role vaults use core Bases) |
 | **License** | [MIT](LICENSE-CODE) for code, [CC0 1.0](LICENSE-CONTENT) for vault content and docs |
-| **Distribution** | `degit` a folder, or download a per-vault zip from a Release |
+| **Distribution** | Download a per-vault zip from the Release, or `degit` a folder |
 
 ### Repo structure
 
