@@ -13,6 +13,10 @@ separators) - not bare digit runs, so a Zettelkasten timestamp ID like
 documentation are allowed: emails at example.com / .org / .net and phone numbers
 in the reserved 555-01xx exchange. Use those conventions in vault content.
 
+Every text file the vault ships is scanned - note bodies, saved views (.base),
+and canvases (.canvas) - and code spans are scanned too, since a real address
+hidden in a snippet, a saved view, or a canvas still travels in the release zip.
+
 testing/ is excluded (generated content, no personal data by construction).
 
 Usage:
@@ -45,19 +49,22 @@ _EMAIL_RE = re.compile(r"\b[\w.+-]+@([\w-]+\.[\w.-]+)\b")
 # Phone-shaped only: three, three, four digits with separators, optionally
 # parenthesized area code. Bare digit runs (IDs, dates) do not match.
 _PHONE_RE = re.compile(r"(?:\(\d{3}\)\s?|\b\d{3}[-.\s])\d{3}[-.\s]\d{4}\b")
-_FENCE_RE = re.compile(r"```.*?```", re.S)
-_INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+
+# Every text-based file an authored vault ships. Saved views (.base) and
+# canvases (.canvas) travel in the release zips too, so real contact data
+# hidden in them must be caught, not just data in note bodies.
+_SCAN_EXTS = (".md", ".base", ".canvas")
 
 
-def iter_markdown_files(roots):
+def iter_scannable_files(roots):
     for root in roots:
-        if os.path.isfile(root) and root.endswith(".md"):
+        if os.path.isfile(root) and root.endswith(_SCAN_EXTS):
             yield root
         elif os.path.isdir(root):
             for dp, dirs, files in os.walk(root):
                 dirs[:] = [d for d in dirs if d not in EXCLUDE_DIRS]
                 for fn in sorted(files):
-                    if fn.endswith(".md"):
+                    if fn.endswith(_SCAN_EXTS):
                         yield os.path.join(dp, fn)
 
 
@@ -66,9 +73,9 @@ def scan_file(path):
     findings = []
     with open(path, encoding="utf-8") as fh:
         text = fh.read()
-    # Strip code so example snippets do not trip the scan.
-    text = _FENCE_RE.sub(" ", text)
-    text = _INLINE_CODE_RE.sub(" ", text)
+    # Scan the raw text, code spans included. Real contact data hidden in a code
+    # block still ships; the reserved-domain and 555-01xx allowlists keep the
+    # legitimate example values from tripping the scan.
     for m in _EMAIL_RE.finditer(text):
         if not _email_allowed(m.group(1)):
             findings.append(("email", m.group(0)))
@@ -86,7 +93,7 @@ def main():
         return 0
     total = 0
     bad = 0
-    for path in iter_markdown_files(roots):
+    for path in iter_scannable_files(roots):
         total += 1
         for kind, hit in scan_file(path):
             bad += 1

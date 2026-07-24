@@ -7,7 +7,17 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 ## [Unreleased]
 
-Nothing yet.
+Release-integrity and gate-coverage hardening from an adversarial review of the release path.
+
+### Security
+
+- The release pipeline now runs the full validation gate set against the tagged commit before publishing any artifact. The gate set was extracted into a reusable workflow (`.github/workflows/gates.yml`) called by both `validate.yml` (on push and pull request) and `release.yml` (as a `needs:` dependency of the publish job), so the branch path and the release path enforce identical checks and cannot drift. Previously the release job asserted only the testing answer keys before publishing, so a tag on a commit that failed reproducibility, links, lint, frontmatter, privacy, or structure could still produce a published Release.
+- Pinned the write-enabled release action `softprops/action-gh-release` to a full commit SHA instead of the mutable `@v2` tag, so a retargeted or compromised upstream tag cannot run unreviewed code under `contents: write`.
+- The privacy scan (`scripts/scan_privacy.py`) now scans every text file an authored vault ships, note bodies plus `.base` saved views and `.canvas` files, and no longer strips code spans before matching, so a real address or phone number hidden in a canvas, a saved view, or a code block is caught rather than published.
+
+### Changed
+
+- The typed-frontmatter gate (`scripts/validate_frontmatter.py`) now requires each governed key note to carry its key field(s): `status` for role key notes, plus `date` for Software Developer ADRs, so a typed-but-empty note fails validation instead of passing and then dropping out of the vault's saved views.
 
 ## [0.3.0] - 2026-07-23
 

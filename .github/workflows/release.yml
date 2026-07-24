@@ -1,12 +1,14 @@
 name: release
 
-# Release pipeline for obsidian-vault-collection (E-01 AC-9; extended for E-02).
-# On an annotated v* tag, verify the testing answer keys, build one zip per
-# vault across every family - testing (version from manifest.json) and
-# methodologies (version from each vault README) - extract the release notes
-# from the matching CHANGELOG section, and attach the zips and notes to the
-# GitHub Release. Each zip unpacks to its vault folder. Zips are release assets
-# only; they are never committed (.gitignore excludes *.zip).
+# Release pipeline for obsidian-vault-collection (E-01 AC-9; extended for E-02
+# methodologies and E-03 roles). On an annotated v* tag, first run the full
+# validation gate set (reusable gates.yml) against the tagged commit; only if
+# every gate passes does build-and-release package one zip per vault across every
+# family - testing (version from manifest.json), methodologies and roles (version
+# from each vault README) - extract the release notes from the matching CHANGELOG
+# section, and attach the zips and notes to the GitHub Release. Each zip unpacks
+# to its vault folder. Zips are release assets only; they are never committed
+# (.gitignore excludes *.zip).
 
 on:
   push:
@@ -17,17 +19,22 @@ permissions:
   contents: write
 
 jobs:
+  # Gate the release on the same checks the branch runs. build-and-release has
+  # contents: write and publishes assets, so it must not start unless every gate
+  # is green on this exact tagged commit: a tag on a broken, unreproducible, or
+  # privacy-violating commit then never produces a published Release.
+  gates:
+    uses: ./.github/workflows/gates.yml
+
   build-and-release:
     name: Build per-vault zips and attach to the Release
+    needs: gates
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Verify testing answer keys before packaging
-        run: python scripts/verify_manifests.py
 
       - name: Build one zip per testing vault
         run: |
@@ -80,7 +87,12 @@ jobs:
           cat release-notes.md
 
       - name: Attach zips and notes to the GitHub Release
-        uses: softprops/action-gh-release@v2
+        # Pinned to a full commit SHA rather than the mutable @v2 tag: this
+        # third-party action runs under contents: write, so a compromised or
+        # retargeted upstream tag must not be able to run unreviewed code against
+        # the Release. Bump the SHA (and the trailing version comment) to adopt a
+        # newer release after reviewing it.
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           files: dist/*.zip
           fail_on_unmatched_files: true

@@ -7,10 +7,15 @@ frontmatter against a per-vault schema registry.
 
 Each authored vault that declares a typed key note type registers a schema here
 (E-02 decision Q2 for methodologies; E-03 baseline AC-7 for roles). A schema
-lists the allowed values for enum fields and the fields that must be dates
-(YYYY-MM-DD). A schema may be gated on a `type` value, so only the vault's key
-note type is checked and its other note types are left free. A field is checked
-only when a note actually declares it; a note with no frontmatter is skipped.
+lists the allowed values for enum fields, the fields that must be dates
+(YYYY-MM-DD), and the fields a governed key note must carry. A schema may be
+gated on a `type` value, so only the vault's key note type is checked and its
+other note types are left free. Enum and date fields are checked only when a
+note declares them; a note with no frontmatter is skipped. On a gated key note
+the `required` fields must be present, so a typed-but-empty note cannot pass and
+then silently drop out of the vault's saved views. A note that omits the gate
+`type` entirely is treated as a non-key note and left free: the gate governs
+notes that declare the key type, not folder membership.
 
 The parser is stdlib-only and handles the flat "key: value" frontmatter these
 vaults use, so CI needs no third-party YAML dependency.
@@ -40,6 +45,7 @@ _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 #              every note in the vault with the listed fields is checked.
 #   enums:     field -> allowed value set (checked only when the field is present).
 #   dates:     fields that must match YYYY-MM-DD when present.
+#   required:  fields a gated key note must carry (enforced on the key type only).
 SCHEMAS = {
     "methodologies/gtd/": {
         "gate_type": None,
@@ -53,21 +59,25 @@ SCHEMAS = {
         "gate_type": "assignment",
         "enums": {"status": {"todo", "in-progress", "submitted", "graded"}},
         "dates": ["due"],
+        "required": ["status"],
     },
     "roles/writer/": {
         "gate_type": "scene",
         "enums": {"status": {"outline", "draft", "revised", "final"}},
         "dates": [],
+        "required": ["status"],
     },
     "roles/researcher/": {
         "gate_type": "literature",
         "enums": {"status": {"to-read", "reading", "read"}},
         "dates": [],
+        "required": ["status"],
     },
     "roles/software-developer/": {
         "gate_type": "adr",
         "enums": {"status": {"proposed", "accepted", "superseded", "rejected"}},
         "dates": ["date"],
+        "required": ["status", "date"],
     },
 }
 
@@ -108,6 +118,12 @@ def validate(fm, schema):
         value = fm.get(field)
         if value and not _DATE_RE.match(value):
             errs.append(f"{field} '{value}' is not YYYY-MM-DD")
+    # A gated key note must actually carry its key fields, so a typed-but-empty
+    # note cannot pass validation and then silently drop out of the saved views.
+    if gate is not None:
+        for field in schema.get("required", []):
+            if not fm.get(field):
+                errs.append(f"missing required field '{field}' for a '{gate}' note")
     return errs
 
 
