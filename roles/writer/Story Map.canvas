@@ -1,0 +1,65 @@
+{
+  "nodes": [
+    {
+      "id": "n1",
+      "type": "text",
+      "text": "Act 1 - Setup\nMara arrives at Hollow Shore",
+      "x": 0,
+      "y": 0,
+      "width": 220,
+      "height": 80
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "text": "Rising Action\nFirst clue: the lighthouse log",
+      "x": 280,
+      "y": 0,
+      "width": 220,
+      "height": 80
+    },
+    {
+      "id": "n3",
+      "type": "text",
+      "text": "Midpoint\nMara finds her sister's journal",
+      "x": 560,
+      "y": 0,
+      "width": 220,
+      "height": 80
+    },
+    {
+      "id": "n4",
+      "type": "text",
+      "text": "Act 2 - Escalation\nRowan Sable begins to suspect Mara",
+      "x": 560,
+      "y": 140,
+      "width": 220,
+      "height": 80
+    },
+    {
+      "id": "n5",
+      "type": "text",
+      "text": "Climax\nConfrontation at the lighthouse",
+      "x": 840,
+      "y": 70,
+      "width": 220,
+      "height": 80
+    },
+    {
+      "id": "n6",
+      "type": "text",
+      "text": "Resolution\nMara leaves Hollow Shore, changed",
+      "x": 1120,
+      "y": 70,
+      "width": 220,
+      "height": 80
+    }
+  ],
+  "edges": [
+    {"id": "e1", "fromNode": "n1", "toNode": "n2"},
+    {"id": "e2", "fromNode": "n2", "toNode": "n3"},
+    {"id": "e3", "fromNode": "n3", "toNode": "n4"},
+    {"id": "e4", "fromNode": "n4", "toNode": "n5"},
+    {"id": "e5", "fromNode": "n5", "toNode": "n6"}
+  ]
+}

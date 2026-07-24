@@ -1,0 +1,11 @@
+views:
+  - type: table
+    name: "Scenes by status"
+    filters:
+      and:
+        - file.inFolder("Scenes")
+    order:
+      - status
+      - pov
+      - file.name
+    limit: 50

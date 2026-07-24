@@ -1,0 +1,13 @@
+views:
+  - type: table
+    name: "Open ADRs"
+    filters:
+      and:
+        - file.inFolder("ADRs")
+        - status != "superseded"
+        - status != "rejected"
+    order:
+      - status
+      - date
+      - file.name
+    limit: 30

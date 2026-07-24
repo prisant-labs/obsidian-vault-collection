@@ -29,8 +29,15 @@ import sys
 DEFAULT_ROOTS = ["methodologies", "roles"]
 EXCLUDE_DIRS = {"testing", "_local", ".git", "node_modules", ".github"}
 
-# Reserved-for-documentation domains, safe by convention (RFC 2606).
-_ALLOWED_EMAIL_DOMAINS = ("example.com", "example.org", "example.net")
+def _email_allowed(domain):
+    """True for a reserved documentation domain. The registrable part must be
+    example.<tld>: example.com/.net/.org (RFC 2606) and any single-TLD example
+    domain (example.edu and the like), plus subdomains of them (hpc.example.net).
+    A real host with 'example' only as a subdomain (example.attacker.com) or as a
+    look-alike second level (example-lab.net) is not allowed, because its
+    registrable label is not 'example'."""
+    labels = domain.lower().split(".")
+    return len(labels) >= 2 and labels[-2] == "example"
 # 555-0100 through 555-0199 is the reserved fictional exchange.
 _ALLOWED_PHONE = re.compile(r"555[-.\s]?01\d\d")
 
@@ -63,7 +70,7 @@ def scan_file(path):
     text = _FENCE_RE.sub(" ", text)
     text = _INLINE_CODE_RE.sub(" ", text)
     for m in _EMAIL_RE.finditer(text):
-        if not m.group(1).lower().endswith(_ALLOWED_EMAIL_DOMAINS):
+        if not _email_allowed(m.group(1)):
             findings.append(("email", m.group(0)))
     for m in _PHONE_RE.finditer(text):
         if not _ALLOWED_PHONE.search(m.group(0)):

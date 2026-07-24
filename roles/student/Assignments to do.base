@@ -1,0 +1,13 @@
+views:
+  - type: table
+    name: "Assignments to do"
+    filters:
+      and:
+        - file.inFolder("Assignments")
+        - status != "graded"
+    order:
+      - due
+      - file.name
+      - course
+      - status
+    limit: 30

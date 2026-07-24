@@ -1,0 +1,12 @@
+views:
+  - type: table
+    name: "Papers to read"
+    filters:
+      and:
+        - file.inFolder("Literature")
+        - status != "read"
+    order:
+      - status
+      - year
+      - file.name
+    limit: 50
