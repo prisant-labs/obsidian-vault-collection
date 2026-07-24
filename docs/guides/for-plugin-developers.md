@@ -21,7 +21,7 @@ Vault content in this repository is licensed CC0 1.0 (see [`LICENSE-CONTENT`](..
 
 ## What the testing family covers today
 
-The current release, v0.1.0, ships four scale-tier testing vaults under `testing-vaults/` (`scale-20`, `scale-200`, `scale-2000`, `scale-20000`), each generated deterministically by [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) from a fixed base seed (2026; the per-tier seed is the base seed plus the tier's note-count target). Because the generator is the source of truth, every tier can be reproduced byte-for-byte by re-running it, and any hand-edit to vault content is, by project rule, a bug to be fixed by changing the generator instead. The full mechanics of that guarantee, seeding, LF pinning, and the ordering hazards that could break it, are covered in [`docs/architecture/determinism-and-reproducibility.md`](../architecture/determinism-and-reproducibility.md).
+Four scale-tier testing vaults ship under `testing-vaults/` (`scale-20`, `scale-200`, `scale-2000`, `scale-20000`), each generated deterministically by [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) from a fixed base seed (2026; the per-tier seed is the base seed plus the tier's note-count target). Because the generator is the source of truth, every tier can be reproduced byte-for-byte by re-running it, and any hand-edit to vault content is, by project rule, a bug to be fixed by changing the generator instead. The full mechanics of that guarantee, seeding, LF pinning, and the ordering hazards that could break it, are covered in [`docs/architecture/determinism-and-reproducibility.md`](../architecture/determinism-and-reproducibility.md).
 
 The four tiers share the same folder structure and edge-case design (mapped in full in [`docs/architecture/repository-structure.md`](../architecture/repository-structure.md)), so you can validate correctness at a small size and then check performance and stability at larger sizes without changing what you are testing for. Every note combines YAML frontmatter tags with a body built from a heading, a few paragraphs, an inline-tag line, a links section, and a hex-color sample, and each tier reserves a `09-EdgeCases` folder for the tag-parsing edge cases below.
 
@@ -40,7 +40,7 @@ The edge cases are not random filler; each one exists because it is a documented
 
 ### What Obsidian actually does with these tokens
 
-The load-bearing rule behind the numeric and hex cases is documented, not assumed. Per Obsidian's official help: "Tags must contain at least one non-numerical character. For example, #1984 isn't a valid tag, but #y1984 is." ([Obsidian Help, Tags](https://help.obsidian.md/tags); also recorded in this project's verified-facts table under gitignored planning material, `_local/2026-07-02_strategy-brief_obsidian-vault-collection.md`, not shipped in a public clone). That rule is why a purely numeric token such as `#2024` does not register as a tag in Obsidian's own metadata cache, even though a `#\S+`-style regex will match it every time.
+The load-bearing rule behind the numeric and hex cases is documented, not assumed. Per Obsidian's official help: "Tags must contain at least one non-numerical character. For example, #1984 isn't a valid tag, but #y1984 is." ([Obsidian Help, Tags](https://help.obsidian.md/tags)). That rule is why a purely numeric token such as `#2024` does not register as a tag in Obsidian's own metadata cache, even though a `#\S+`-style regex will match it every time.
 
 The all-digit hex case (`#123456`) follows from that same rule by inference rather than being called out as its own documented example, so treat it as a reasonable extrapolation to verify against your installed Obsidian build, not as separately confirmed canon (medium confidence, not high). This is exactly the kind of gap the answer-key idea below is meant to close: instead of every plugin author re-deriving or re-guessing the rule, the vault's answer key states the verdict for each token once, so you can assert against it directly.
 
@@ -52,18 +52,16 @@ A testing vault is only as useful as your ability to check your plugin's output 
 
 With that file in hand, a plugin's test suite (or this repository's own CI) can walk a vault, recompute the same counts, and assert equality instead of a human eyeballing whether the numbers look right. A mismatch means one of two things: either the vault drifted from the generator (a reproducibility bug in this repository), or your plugin's parsing logic disagrees with Obsidian's on a specific token, which is precisely the signal you are testing for.
 
-As of this writing, `manifest.json` answer keys are being added to each testing vault as part of the current code phase. Until a given vault's manifest lands, its edge-case counts are still documented in that vault's own `README.md` (see the "At a glance" section in, for example, `testing-vaults/scale-20/README.md`), and the vault itself is still fully deterministic: you can regenerate it yourself with the pinned seed and diff the result to confirm nothing has drifted. Check each vault's README version and changelog section for its current status.
+## Possible future additions
 
-## What is coming
-
-v0.1.0 is deliberately scoped to the four scale tiers with their tag edge cases. Once that foundation is trustworthy (answer keys landed, CI asserting on them), the natural next testing surfaces are:
+The four scale tiers with their tag edge cases form the current testing foundation. The natural next testing surfaces that could extend the collection are:
 
 - **A dedicated link and graph edge-case vault**: orphan notes, broken links, circular references, and alias resolution, each with a per-link answer key (source, target, type, whether it resolves).
 - **A dedicated frontmatter and properties edge-case vault**: the standard property types (text, list, number, checkbox, date, date and time, plus link properties), and the now-removed singular `tag`, `alias`, and `cssclass` keys, which Obsidian deprecated in favor of the plural `tags`, `aliases`, and `cssclasses` list forms.
 - **A Bases testing vault**: Bases is a core Obsidian plugin that provides database-like views over your notes' properties, letting you filter, sort, and view files as tables, lists, cards, or maps ([Obsidian Help, Bases](https://help.obsidian.md/bases)). Because Bases syntax is still young and evolving, a testing vault for it needs its `.base` file syntax re-verified against the current Obsidian release before it ships.
 - **A Canvas testing vault**: Obsidian's Canvas feature is built on JSON Canvas, an open, MIT-licensed specification at version 1.0 ([jsoncanvas.org](https://jsoncanvas.org)), so a Canvas testing vault can target a stable, frozen schema rather than a moving target.
 
-None of these are scheduled to a specific release yet. They are listed here so you know the direction, not as a commitment with a date attached.
+None of these are scheduled. They are listed here so you know the direction, not as a commitment with a date attached.
 
 ## How to request coverage
 

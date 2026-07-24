@@ -27,7 +27,7 @@ Tie-breakers: a template-shaped doc that carries a load-bearing correctness clai
 1. **Self-check** by the authoring agent against an explicit definition of done.
 2. **Adversarial review** (Senior IC) for specs, decision records, schemas, correctness-bearing docs, and code: a reviewer tries to refute correctness or completeness; findings drive a revise pass.
 3. **Integration review** (Orchestrator) for cross-document consistency: terminology (no "fixtures"), naming, links, dates, license posture.
-4. **CI gates** as the automated backstop: markdown lint, link resolution, answer-key assertion, and reproducibility.
+4. **CI gates** as the automated backstop: markdown lint, link resolution, answer-key assertion, reproducibility, typed-frontmatter validation, privacy scan, and structure check (for authored vaults).
 
 Nothing is called done on first draft.
 

@@ -7,17 +7,28 @@ per-vault versions, recorded in each vault's `manifest.json` and `README.md`.
 
 ## [Unreleased]
 
-Release-integrity and gate-coverage hardening from an adversarial review of the release path.
+Nothing yet.
 
-### Security
+## [1.0.0] - 2026-07-23
 
-- The release pipeline now runs the full validation gate set against the tagged commit before publishing any artifact. The gate set was extracted into a reusable workflow (`.github/workflows/gates.yml`) called by both `validate.yml` (on push and pull request) and `release.yml` (as a `needs:` dependency of the publish job), so the branch path and the release path enforce identical checks and cannot drift. Previously the release job asserted only the testing answer keys before publishing, so a tag on a commit that failed reproducibility, links, lint, frontmatter, privacy, or structure could still produce a published Release.
-- Pinned the write-enabled release action `softprops/action-gh-release` to a full commit SHA instead of the mutable `@v2` tag, so a retargeted or compromised upstream tag cannot run unreviewed code under `contents: write`.
-- The privacy scan (`scripts/scan_privacy.py`) now scans every text file an authored vault ships, note bodies plus `.base` saved views and `.canvas` files, and no longer strips code spans before matching, so a real address or phone number hidden in a canvas, a saved view, or a code block is caught rather than published.
+First stable release. This version marks the collection's public API stable under Semantic Versioning: the vault-family directory layout and its `-vaults` naming, the degit paths, the per-testing-vault `manifest.json` answer-key schema, and the two-lane CI contract. All three vault families - testing, methodology, and role - have shipped, and the collection now grows additively without breaking these contracts. Per-vault versions stay independent of this repository version (each vault carries its own `vaultVersion`); a 1.0 repository does not force every vault to 1.0.
+
+### Added
+
+- Public landing README in the standard GitHub idiom: anchored navigation, status / license / count badges, a collapsible table of contents, diagrams of the two-audience shape and the determinism / answer-key flow, per-family catalog tables with degit commands, an at-a-glance table, a repository-structure map, and a release history.
+- [ADR-0010](docs/decisions/0010-vault-family-directory-naming.md) records the `-vaults` directory-naming standard, and [ADR-0011](docs/decisions/0011-release-gated-on-full-validation.md) records gating the release on the full validation set via a reusable workflow.
 
 ### Changed
 
+- **Vault-family directories renamed to the stable `-vaults` convention:** `testing/` to `testing-vaults/`, `methodologies/` to `methodology-vaults/`, `roles/` to `role-vaults/`. The degit paths and release-zip prefixes follow. `GENERATOR_VERSION` moved to 1.0.2 because the generated per-vault READMEs carry the new degit path and zip name; the counted answer-key fields are unchanged, so the answer keys stay valid. See [ADR-0010](docs/decisions/0010-vault-family-directory-naming.md).
+- The seven CI gates were extracted into a single reusable workflow (`.github/workflows/gates.yml`) called by both `validate.yml` and `release.yml`, so the branch path and the release path enforce identical checks and cannot drift. See [ADR-0011](docs/decisions/0011-release-gated-on-full-validation.md).
 - The typed-frontmatter gate (`scripts/validate_frontmatter.py`) now requires each governed key note to carry its key field(s): `status` for role key notes, plus `date` for Software Developer ADRs, so a typed-but-empty note fails validation instead of passing and then dropping out of the vault's saved views.
+
+### Security
+
+- The release pipeline now runs the full validation gate set against the tagged commit before publishing any artifact (previously only the testing answer-key check), so a tag on a commit that failed reproducibility, links, lint, frontmatter, privacy, or structure can no longer produce a published Release. See [ADR-0011](docs/decisions/0011-release-gated-on-full-validation.md).
+- Pinned the write-enabled release action `softprops/action-gh-release` to a full commit SHA instead of the mutable `@v2` tag, so a retargeted or compromised upstream tag cannot run unreviewed code under `contents: write`.
+- The privacy scan (`scripts/scan_privacy.py`) now scans every text file an authored vault ships, note bodies plus `.base` saved views and `.canvas` files, and no longer strips code spans before matching, so a real address or phone number hidden in a canvas, a saved view, or a code block is caught rather than published.
 
 ## [0.3.0] - 2026-07-23
 
@@ -63,7 +74,8 @@ The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults
 - Distribution zips are built in CI and attached to GitHub Releases; they are never committed.
 - The developer vault family is called "testing vaults", never "fixtures".
 
-[Unreleased]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.3.0...v1.0.0
 [0.3.0]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/prisant-labs/obsidian-vault-collection/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.1.0

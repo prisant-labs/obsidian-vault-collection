@@ -39,7 +39,7 @@ This Code of Conduct applies within all community spaces for this project, inclu
 
 ## Enforcement
 
-Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the maintainers at CONTACT-EMAIL. All complaints will be reviewed and investigated promptly and fairly.
+Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the maintainers by [opening an issue](https://github.com/prisant-labs/obsidian-vault-collection/issues/new/choose). For a report you would prefer to keep private, use the repository's Security tab and select "Report a vulnerability", which reaches the maintainers through a private channel. All complaints will be reviewed and investigated promptly and fairly.
 
 All maintainers are obligated to respect the privacy and security of the reporter of any incident.
 

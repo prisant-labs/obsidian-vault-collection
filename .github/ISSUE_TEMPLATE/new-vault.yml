@@ -8,7 +8,7 @@ body:
       value: |
         Thanks for proposing a new vault. Fill in as much as you can; maintainers will ask follow-up questions before scoping the work.
 
-        **Release note:** v0.1.0 ships the testing family only. Methodology and role vaults are planned for a later release. Proposals for those families are welcome but will not be scheduled until after v0.1.0 ships. See CONTRIBUTING.md if you are unsure which family fits.
+        See CONTRIBUTING.md if you are unsure which family fits.
 
   - type: dropdown
     id: family
@@ -17,8 +17,8 @@ body:
       description: Which family does this vault belong to?
       options:
         - "testing - a new scale tier or additional edge-case coverage for plugin developers"
-        - "methodology - a PKM methodology starter vault (later release)"
-        - "role - a role-specific starter vault (later release)"
+        - "methodology - a PKM methodology starter vault"
+        - "role - a role-specific starter vault"
     validations:
       required: true
 

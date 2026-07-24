@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-07-20
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0003: Distribution zips are CI-built release assets, never committed
@@ -39,8 +39,10 @@ Chosen option: **1 - CI-built release assets**. The release workflow triggers on
 
 - A release workflow is required before any zip can be distributed. This is acceptable because the project targets deliberate versioned releases, not rolling drops.
 
+> Update (v1.0.0): the release now runs the full validation gate set (see [ADR-0011](0011-release-gated-on-full-validation.md)) and builds one zip per vault across all three vault families, not only the testing scale tiers. The core decision - zips are CI-built Release assets, never committed - is unchanged.
+
 ## Pros and Cons of the Options
 
 **Option 2 - commit zips:** eliminates CI dependency but permanently inflates history. Rejected.
 
-**Option 3 - degit only:** works for source consumption but does not serve plugin developers who want a stable, versioned archive to check into their own test fixtures.
+**Option 3 - degit only:** works for source consumption but does not serve plugin developers who want a stable, versioned archive to check into their own test suites.

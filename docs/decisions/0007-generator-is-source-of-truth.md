@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-07-20
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0007: The generator is the source of truth; vaults are vendored output

@@ -15,6 +15,7 @@ body:
       description: Which part of the repo is affected?
       options:
         - "Testing vault content (a file inside testing-vaults/scale-*)"
+        - "Authored vault content (a file inside methodology-vaults/ or role-vaults/)"
         - "manifest.json answer key (wrong counts, wrong metadata, or missing entries)"
         - "Generator (scripts/generate_tester_vaults.py)"
         - "Validator (scripts/verify_manifests.py or another script)"

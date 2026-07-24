@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-07-22
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0009: Authored vaults use a separate CI lane

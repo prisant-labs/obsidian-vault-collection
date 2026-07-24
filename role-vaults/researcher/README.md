@@ -1,4 +1,4 @@
-# GRAD-RESEARCH Starter Vault
+# Researcher / Academic Starter Vault
 
 A realistic, minimal, worked starter for graduate students and postdocs managing a research workflow in Obsidian.
 
@@ -57,4 +57,4 @@ A grad-research Obsidian workflow typically revolves around four activities:
 
 ### 0.1.0 - 2026-07-23
 
-- Initial authored release of the GRAD-RESEARCH starter vault. Includes Literature, Experiments, Projects, Writing, and Archives folders; two literature notes, one experiment log, and one project note with illustrative fictional content; two templates (Literature Note, Experiment Log); and a Bases saved view (Papers to read.base) for the reading queue.
+- Initial authored release of the Researcher / Academic starter vault. Includes Literature, Experiments, Projects, Writing, and Archives folders; two literature notes, one experiment log, and one project note with illustrative fictional content; two templates (Literature Note, Experiment Log); and a Bases saved view (Papers to read.base) for the reading queue.

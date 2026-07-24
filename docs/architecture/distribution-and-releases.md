@@ -10,10 +10,11 @@ Three channels exist for getting a vault from this collection.
 
 ### Browse the repository in place
 
-Every vault is a tracked folder in the repository. Testing vaults live under `testing-vaults/` and methodology starters live under `methodology-vaults/`. You can browse any vault's notes directly on GitHub without cloning, which is useful for a quick preview before pulling.
+Every vault is a tracked folder in the repository. Testing vaults live under `testing-vaults/`, methodology starters under `methodology-vaults/`, and role starters under `role-vaults/`. You can browse any vault's notes directly on GitHub without cloning, which is useful for a quick preview before pulling.
 
 - Testing vaults: `testing-vaults/scale-20`, `testing-vaults/scale-200`, `testing-vaults/scale-2000`, `testing-vaults/scale-20000`
 - Methodology starters: `methodology-vaults/para`, `methodology-vaults/zettelkasten`, `methodology-vaults/maps-of-content`, `methodology-vaults/gtd`
+- Role starters: `role-vaults/student`, `role-vaults/writer`, `role-vaults/researcher`, `role-vaults/software-developer`
 
 ### Pull a single vault with degit
 
@@ -37,7 +38,8 @@ The result is the vault folder's contents in your current directory, with no `.g
 Each GitHub Release attaches one zip per vault, built by the CI release pipeline. Zip names follow a consistent pattern:
 
 - `testing-vaults-<vault>-v<version>.zip` for testing vaults (example: `testing-vaults-scale-20-v0.1.0.zip`)
-- `methodology-vaults-<slug>-v<version>.zip` for methodology starters (example: `methodology-vaults-para-v0.1.0.zip`)
+- `methodology-vaults-<slug>-v<version>.zip` for methodology starters (example: `methodology-vaults-para-v0.2.0.zip`)
+- `role-vaults-<slug>-v<version>.zip` for role starters
 
 Each zip unpacks to its vault folder, matching what degit delivers. Release zips are versioned, stable references suitable for pinning in your own test suite. Find them on the [Releases page](https://github.com/prisant-labs/obsidian-vault-collection/releases) on GitHub.
 
@@ -45,9 +47,9 @@ Each zip unpacks to its vault folder, matching what degit delivers. Release zips
 
 A GitHub Release is created and populated by pushing an annotated `v*` tag to the repository. The tag triggers [`.github/workflows/release.yml`](../../.github/workflows/release.yml), which runs four steps in sequence.
 
-### Step 1 - verify the testing answer keys
+### Step 1 - run the full validation gate set
 
-Before any packaging, the workflow runs [`scripts/verify_manifests.py`](../../scripts/verify_manifests.py). This is the same correctness gate that runs on every push in the validate workflow. It recomputes each testing vault's counts - note count, expected tag count, raw regex tag count, link count - by importing the generator's own census functions, then asserts those values match each vault's `manifest.json`. A failing answer key aborts the release before any zip is built.
+Before any packaging, the workflow calls `gates.yml` via a `needs:` dependency, running all seven gates (answer-key assertion, reproducibility, typed-frontmatter schema, privacy, structure, markdown lint, and link resolution) on the tagged commit. Only when every gate passes does the build-and-release job start. A failure in any gate aborts the release before any zip is built.
 
 ### Step 2 - build one zip per vault
 
@@ -56,6 +58,8 @@ After verification, the workflow builds a zip for every vault in every family.
 **Testing vaults:** for each directory under `testing-vaults/scale-*/`, the workflow reads the `vaultVersion` field from `manifest.json` and builds `testing-vaults-<vault>-v<version>.zip`. The archive is built from inside the `testing-vaults/` directory so it unpacks to `<vault>/`, the same structure degit delivers.
 
 **Methodology starters:** for each directory under `methodology-vaults/*/`, the workflow reads a `vaultVersion:` line from that vault's `README.md` (falling back to `0.1.0` if none is found) and builds `methodology-vaults-<slug>-v<version>.zip`. The archive unpacks to `<slug>/` for the same reason.
+
+**Role starters:** for each directory under `role-vaults/*/`, the workflow reads a `vaultVersion:` line from that vault's `README.md` and builds `role-vaults-<slug>-v<version>.zip`. The archive unpacks to `<slug>/` for the same reason.
 
 All zips land in a temporary `dist/` directory that exists only for the duration of the workflow run. They are never committed to the repository.
 

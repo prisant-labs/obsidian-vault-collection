@@ -1,8 +1,8 @@
 name: release
 
-# Release pipeline for obsidian-vault-collection (E-01 AC-9; extended for E-02
-# methodologies and E-03 roles). On an annotated v* tag, first run the full
-# validation gate set (reusable gates.yml) against the tagged commit; only if
+# Release pipeline for obsidian-vault-collection. On an annotated v* tag, first
+# run the full validation gate set (reusable gates.yml) against the tagged
+# commit; only if
 # every gate passes does build-and-release package one zip per vault across every
 # family - testing (version from manifest.json), methodologies and roles (version
 # from each vault README) - extract the release notes from the matching CHANGELOG

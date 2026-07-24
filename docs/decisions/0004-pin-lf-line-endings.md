@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-07-20
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0004: Pin LF line endings for reproducibility

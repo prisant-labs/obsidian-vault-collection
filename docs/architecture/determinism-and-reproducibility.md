@@ -77,11 +77,11 @@ The reproducibility gate is the automated backstop that proves the committed vau
    `python scripts/generate_tester_vaults.py --out /tmp/regen`
    (each tier is written to `/tmp/regen/scale-<n>`, mirroring `testing-vaults/scale-<n>`).
 2. Diff the regenerated tree against the committed tree:
-   `git diff --no-index testing /tmp/regen`
+   `git diff --no-index testing-vaults /tmp/regen`
    (both roots hold `scale-*`, so this compares out-root to out-root; there is no nested `testing-vaults/` under the out-root).
 3. **Fail the job on any difference.** A non-empty diff means the committed vaults and the generator disagree, which invalidates the answer keys until resolved.
 
-This runs in CI on every pull request as one of the vault-content gates, alongside the answer-key assertion (`verify_manifests.py`, which recomputes each `manifest.json` field and fails on mismatch). Both the CI workflow and `verify_manifests.py` land in the CI phase of the current release; the commands above are the enforced contract they implement. The negative test for the gate is deliberate: hand-edit a single note or manifest field on a throwaway branch and confirm the corresponding job turns red with the specific difference named, then discard the branch. Note that CI regenerates on a single platform, so this gate proves same-platform reproducibility; cross-platform byte-identity additionally rests on the LF pin and the generator's explicit `newline="\n"` writes plus the determinism discipline above, not on CI re-running per platform.
+This runs in CI on every pull request as one of the vault-content gates, alongside the answer-key assertion (`verify_manifests.py`, which recomputes each `manifest.json` field and fails on mismatch). Both the CI workflow and `verify_manifests.py` implement the commands above as the enforced contract. The negative test for the gate is deliberate: hand-edit a single note or manifest field on a throwaway branch and confirm the corresponding job turns red with the specific difference named, then discard the branch. Note that CI regenerates on a single platform, so this gate proves same-platform reproducibility; cross-platform byte-identity additionally rests on the LF pin and the generator's explicit `newline="\n"` writes plus the determinism discipline above, not on CI re-running per platform.
 
 Because vault note bodies intentionally contain malformed markdown and deliberately broken links (that is their purpose as edge cases), markdown lint and link-resolution gates run over documentation only. Vault content correctness is owned entirely by the answer-key and reproducibility gates, not by lint.
 
@@ -102,7 +102,7 @@ Corollaries:
 - [AGENTS.md](../../AGENTS.md) - golden rules (source-of-truth, LF-only, answer-key honesty) and the regenerate/diff common task.
 - [CLAUDE.md](../../CLAUDE.md) - Claude-specific overlay; restates that determinism is a guarantee and any generator change is followed by a reproducibility diff.
 - [docs/agentic/operating-model.md](../agentic/operating-model.md) - the verification ladder that places CI reproducibility as the automated backstop under adversarial and integration review.
-- [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) - the generator itself: seeding in `generate_vault`, traversal in `tag_census`, and README emission in `write_readme`.
+- [`scripts/generate_tester_vaults.py`](../../scripts/generate_tester_vaults.py) - the generator itself: seeding in `generate_vault`, traversal in `census_vault`, and README emission in `write_readme`.
 
 ## A note on cited facts
 

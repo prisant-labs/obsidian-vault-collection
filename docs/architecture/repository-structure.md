@@ -37,7 +37,7 @@ obsidian-vault-collection/
 
 ### `testing-vaults/`
 
-**Holds:** the four scale-tier testing vaults shipped in the current release (v0.1.0): `scale-20`, `scale-200`, `scale-2000`, `scale-20000`. Each is a self-contained, deterministic, answer-keyed Obsidian vault built for plugin developers to test against real parsing edge cases.
+**Holds:** the four scale-tier testing vaults: `scale-20`, `scale-200`, `scale-2000`, `scale-20000`. Each is a self-contained, deterministic, answer-keyed Obsidian vault built for plugin developers to test against real parsing edge cases.
 
 **Governing rule:** call this family "testing vaults," never "fixtures" - a hard, project-wide terminology rule. Content here is licensed CC0 1.0 (`LICENSE-CONTENT`). Vault content is never hand-edited: it is deterministic output of `scripts/generate_tester_vaults.py`, so a content change means changing the generator and regenerating, then diffing to confirm only the intended output changed. Line endings are pinned to LF by `.gitattributes` so the vaults are byte-identical across platforms. Distribution zips of these vaults are never committed; they are built in CI and attached to GitHub Releases.
 
@@ -150,7 +150,7 @@ testing-vaults/scale-<n>/
 
 This document is a structural reference and mostly avoids asserting Obsidian behavior. Where a folder name implies a parsing claim, here is the one load-bearing fact behind it, cited rather than assumed:
 
-- Obsidian's own tag rule: "Tags must contain at least one non-numerical character. For example, #1984 isn't a valid tag, but #y1984 is." (Obsidian Help; also recorded in the project's verified-facts table under gitignored planning material, `_local/2026-07-02_strategy-brief_obsidian-vault-collection.md`.) This is why `09-EdgeCases/numeric` exists: pure-numeric tokens are deliberately included as bait for parsers that use a naive regex instead of matching Obsidian's own metadata cache.
+- Obsidian's own tag rule: "Tags must contain at least one non-numerical character. For example, #1984 isn't a valid tag, but #y1984 is." (Obsidian Help, Tags.) This is why `09-EdgeCases/numeric` exists: pure-numeric tokens are deliberately included as bait for parsers that use a naive regex instead of matching Obsidian's own metadata cache.
 
 Any other Obsidian-specific correctness claim (Bases, Canvas, plugin API constraints, hex-tag parsing specifics) belongs in the relevant vault's `README.md` or a dedicated doc, cited to official Obsidian docs or the project's verified-facts table, not asserted here.
 

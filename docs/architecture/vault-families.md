@@ -158,6 +158,6 @@ Scripts and CI configuration are MIT (`LICENSE-CODE`). Documentation prose, incl
 
 - [`docs/architecture/repository-structure.md`](repository-structure.md) - where each family lives on disk, the per-vault internal shape, and the top-level layout.
 - [`docs/architecture/answer-key-schema.md`](answer-key-schema.md) - the full `manifest.json` schema and operational definitions for every field.
-- [`docs/ci/ci-plan.md`](../ci/ci-plan.md) - the two CI workflows and the four validation gates; explains the lint-scope decision (design principle D1) and the reproducibility gate.
+- [`docs/ci/ci-plan.md`](../ci/ci-plan.md) - the three CI workflows (gates.yml, validate.yml, release.yml) and the seven gates; explains the lint-scope design principle and the reproducibility gate.
 - [`AGENTS.md`](../../AGENTS.md) - golden rules: terminology, LF pinning, zip policy, and contribution flow.
 - [`LICENSE-CONTENT`](../../LICENSE-CONTENT) - the CC0 1.0 Universal license text.

@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-07-20
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0002: Dual license: MIT for code, CC0 for content

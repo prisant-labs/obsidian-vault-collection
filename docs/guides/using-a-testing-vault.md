@@ -54,7 +54,7 @@ Every shipped testing vault carries a `manifest.json` in its root: this is the a
 
 This is the fact that matters most if you are testing a tag-parsing or tag-curation plugin: **assert against `expectedTagCount`, not `rawRegexTagCount`.**
 
-Obsidian's own tag rule: "Tags must contain at least one non-numerical character. For example, #1984 isn't a valid tag, but #y1984 is." (Obsidian Help; also recorded in this project's verified-facts table under gitignored planning material, `_local/2026-07-01_claude-research_implement-obsidian-vault-collection.md`.) Concretely, that rule means:
+Obsidian's own tag rule: "Tags must contain at least one non-numerical character. For example, #1984 isn't a valid tag, but #y1984 is." (Obsidian Help, Tags.) Concretely, that rule means:
 
 - Purely numeric tags, like `#2024`, do not register as tags in Obsidian.
 - All-digit hex-looking tags, like `#123456`, likewise do not register. This follows from the same rule but is not spelled out as its own worked example in Obsidian's documentation, so treat it as inferred rather than a directly stated fact (medium confidence, not high).

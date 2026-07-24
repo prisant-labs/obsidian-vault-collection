@@ -1,6 +1,6 @@
 # Contributing to the Obsidian Vault Collection
 
-Thanks for considering a contribution. This repo ships deterministic, answer-keyed testing vaults for Obsidian plugin developers, plus the generator and docs behind them. This file covers how to propose and land a change. For the full operating rules (golden rules, layout, common tasks) see `AGENTS.md`; that file is canonical and this one summarizes it for contributors.
+Thanks for considering a contribution. This repo ships three families of Obsidian vaults - deterministic, answer-keyed testing vaults for plugin developers, plus hand-authored methodology and role starters for end users - along with the generator, validators, and docs behind them. This file covers how to propose and land a change. For the full operating rules (golden rules, layout, common tasks) see `AGENTS.md`; that file is canonical and this one summarizes it for contributors.
 
 ## Ways to contribute
 
@@ -9,15 +9,16 @@ Thanks for considering a contribution. This repo ships deterministic, answer-key
 - **Fix or extend the generator**: `scripts/generate_tester_vaults.py` is the source of truth for everything under `testing-vaults/`.
 - **Add or improve validators**: scripts that check manifest honesty, link resolution, or reproducibility.
 - **Improve documentation**: this file, `AGENTS.md`, `docs/agentic/operating-model.md`, or per-vault READMEs (these are generator output, so change the generator, not the README directly).
-
-Starter vaults (methodology and role families) are planned for a later release and are out of scope for v0.1.0. If you want to contribute one, open an issue first to check timing.
+- **Add or improve an authored vault**: follow `docs/guides/authoring-a-new-vault.md`.
 
 ## Repo layout
 
 See `AGENTS.md` for the canonical layout and golden rules. In short:
 
 ```
-testing-vaults/    deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
+testing-vaults/        deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
+methodology-vaults/    hand-authored PKM methodology starters (PARA, Zettelkasten, Maps of Content, GTD)
+role-vaults/           hand-authored role/domain starters (student, writer, researcher, software-developer)
 scripts/    the generator and validation/orchestration scripts
 docs/       published documentation
 _local/     planning material (gitignored, not part of the product)
@@ -52,12 +53,13 @@ Obsidian itself is optional for contributing to the generator or docs. If you wa
 
 CI runs against every PR:
 
-- **Lint**: style checks for Python and Markdown.
+- **Lint**: style checks for Python and Markdown (docs and authored vaults).
 - **Links**: internal links across docs and vault READMEs resolve to real files.
 - **Answer-key assertion**: each vault's `manifest.json` matches what a reference pass over that vault actually produces.
 - **Reproducibility**: regenerating from the committed seed reproduces the committed output byte-for-byte.
-
-Some of these checks are still landing as the answer-key schema and validators are built out. Until they are fully in place, run the equivalent checks locally before you open a PR.
+- **Typed-frontmatter schema**: required frontmatter fields are present and correctly typed in authored vaults (applies to methodology and role vault changes).
+- **Privacy scan**: no real personal data in authored vault content (applies to methodology and role vault changes).
+- **Structure check**: each authored vault opens as a vault - has a `README.md` and at least two Markdown notes (applies to authored vault changes).
 
 ## Review + merge
 
@@ -75,7 +77,7 @@ These come straight from `AGENTS.md` and are the fastest way to get a PR rejecte
 
 ## Licensing
 
-Code (`scripts/`, `.github/`) is MIT, per `LICENSE-CODE`. Vault content (`testing-vaults/` and future vault families) is CC0 1.0, per `LICENSE-CONTENT`. By submitting a PR you agree your contribution is licensed under the same terms as the part of the repo it touches.
+Code (`scripts/`, `.github/`) is MIT, per `LICENSE-CODE`. Vault content (`testing-vaults/`, `methodology-vaults/`, and `role-vaults/`) is CC0 1.0, per `LICENSE-CONTENT`. By submitting a PR you agree your contribution is licensed under the same terms as the part of the repo it touches.
 
 A Developer Certificate of Origin (DCO) style sign-off is optional: you may add a `Signed-off-by: Your Name <you@example.com>` line to your commits to certify you have the right to submit the change under these licenses. It is not currently enforced by CI, but it is welcome.
 

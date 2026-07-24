@@ -7,9 +7,9 @@ Operating instructions for any AI agent (or human) working in this repository. O
 A single, openly licensed collection of Obsidian vaults serving two audiences:
 
 - **Developer testing vaults** (`testing-vaults/`): deterministic, answer-keyed vaults for testing Obsidian plugins against real parsing edge cases. The differentiator.
-- **End-user starter vaults** (`methodology-vaults/`, `role-vaults/`; later releases): hand-crafted PKM methodology and role starters.
+- **End-user starter vaults** (`methodology-vaults/`, `role-vaults/`): hand-crafted PKM methodology and role starters.
 
-The current release (v0.1.0) ships the testing family only. See `docs/ARCHITECTURE.md` for the system view and `docs/agentic/operating-model.md` for how agents collaborate on this repo.
+All three vault families have shipped: testing vaults (`testing-vaults/`), methodology vaults (`methodology-vaults/`), and role vaults (`role-vaults/`). See `docs/ARCHITECTURE.md` for the system view and `docs/agentic/operating-model.md` for how agents collaborate on this repo.
 
 ## Golden rules (do not violate)
 
@@ -25,12 +25,14 @@ The current release (v0.1.0) ships the testing family only. See `docs/ARCHITECTU
 
 ```
 testing-vaults/            deterministic testing vaults (scale-20, scale-200, scale-2000, scale-20000)
+methodology-vaults/        hand-authored PKM methodology starters (PARA, Zettelkasten, Maps of Content, GTD)
+role-vaults/               hand-authored role/domain starters (student, writer, researcher, software-developer)
 scripts/            the generator and validation/orchestration scripts
 docs/               published documentation (architecture, guides, ci, agentic, decisions)
 .github/            CI workflows, issue/PR templates
 _local/             planning + working material (gitignored; not part of the product)
 LICENSE-CODE        MIT (applies to scripts/ and .github/)
-LICENSE-CONTENT     CC0 1.0 (applies to vault content under testing-vaults/ and future families)
+LICENSE-CONTENT     CC0 1.0 (applies to vault content under testing-vaults/, methodology-vaults/, and role-vaults/)
 ```
 
 ## Common tasks
@@ -49,7 +51,7 @@ Writes to `testing-vaults/scale-<n>/`. Base seed is 2026; per-tier seed is `seed
 python scripts/generate_tester_vaults.py --sizes 20 200
 ```
 
-**Validate locally (once CI scripts land):**
+**Validate locally:**
 
 ```
 python scripts/verify_manifests.py       # answer-key assertion
@@ -60,7 +62,7 @@ python scripts/verify_manifests.py       # answer-key assertion
 ## Adding or changing a vault
 
 1. Testing vaults: change the generator, regenerate, confirm the diff, regenerate the manifest.
-2. Starter vaults (methodology/role, later releases): follow `docs/guides/authoring-a-new-vault.md` and the per-vault README schema.
+2. Starter vaults (methodology/role): follow `docs/guides/authoring-a-new-vault.md` and the per-vault README schema.
 3. Run local validators. Open a PR. CI runs lint, link resolution, answer-key assertion, and reproducibility. A maintainer reviews for fidelity before merge.
 
 ## Commit conventions

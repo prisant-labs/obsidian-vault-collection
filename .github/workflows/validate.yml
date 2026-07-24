@@ -1,9 +1,9 @@
 name: validate
 
-# Branch and pull-request validation for obsidian-vault-collection (E-01 Phase 3,
-# AC-7 and AC-8). The gate set itself lives in the reusable gates.yml so the
-# release path enforces exactly the same checks on the tagged commit. This
-# workflow just runs that gate set on every push and pull request.
+# Branch and pull-request validation for obsidian-vault-collection. The gate set
+# itself lives in the reusable gates.yml so the release path enforces exactly the
+# same checks on the tagged commit. This workflow just runs that gate set on
+# every push and pull request.
 
 on:
   push:

@@ -77,7 +77,7 @@ The vault's own SemVer (`VAULT_VERSION`, currently `"0.1.0"`). It also names the
 
 ## How CI enforces this
 
-`verify_manifests.py` (lands in the CI phase of v0.1.0) walks each `testing-vaults/scale-*/`, imports and calls the generator's census functions to recompute `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, and asserts each equals the committed `manifest.json`. A mismatch fails the build with the differing field named. Because the checker reuses the generator's functions rather than a parallel regex, the answer key cannot silently drift from the code that produced it. See [`docs/ci/ci-plan.md`](../ci/ci-plan.md).
+`verify_manifests.py` walks each `testing-vaults/scale-*/`, imports and calls the generator's census functions to recompute `noteCount`, `expectedTagCount`, `rawRegexTagCount`, and `linkCount`, and asserts each equals the committed `manifest.json`. A mismatch fails the build with the differing field named. Because the checker reuses the generator's functions rather than a parallel regex, the answer key cannot silently drift from the code that produced it. See [`docs/ci/ci-plan.md`](../ci/ci-plan.md).
 
 ## Related documents
 

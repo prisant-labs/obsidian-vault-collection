@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-07-20
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0005: A machine-readable answer key (manifest.json) per testing vault

@@ -1,14 +1,14 @@
 ---
 status: accepted
 date: 2026-07-20
-deciders: JP Prisant
+deciders: jprisant
 ---
 
 # ADR-0001: Single monorepo over multi-repo or submodules
 
 ## Context and Problem Statement
 
-The project hosts multiple vault families (testing vaults now; methodologies and roles later), a deterministic generator, shared documentation, and CI workflows. These assets need to be published, browsed, and consumed together. The hosting strategy determines discovery friction, release complexity, and contributor experience.
+The project hosts multiple vault families (testing, methodology, and role vaults), a deterministic generator, shared documentation, and CI workflows. These assets need to be published, browsed, and consumed together. The hosting strategy determines discovery friction, release complexity, and contributor experience.
 
 ## Decision Drivers
 

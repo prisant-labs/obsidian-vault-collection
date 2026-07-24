@@ -4,7 +4,7 @@ Reference and rationale for continuous integration in this repository: the gates
 
 ## Where this comes from
 
-The gate set began with the E-01 (v0.1 testing vault foundation) implementation plan and grew a second lane when the authored vault families landed (E-02 methodology starters, E-03 role starters). That planning material is internal and lives in the gitignored `_local/` tree; this document is the published, tracked description of the same design. CI is the automated backstop at the bottom of the verification ladder in [`operating-model.md`](../agentic/operating-model.md): self-check, then adversarial review, then integration review, then CI. Nothing reaches CI expecting CI to be the first reader.
+The gate set began with the testing-vault foundation and grew a second lane when the authored vault families landed. That planning material is internal and lives in the gitignored `_local/` tree; this document is the published, tracked description of the same design. CI is the automated backstop at the bottom of the verification ladder in [`operating-model.md`](../agentic/operating-model.md): self-check, then adversarial review, then integration review, then CI. Nothing reaches CI expecting CI to be the first reader.
 
 ## One gate set, two entry points
 
@@ -22,7 +22,7 @@ Extracting the gates into a reusable workflow means the branch path and the rele
 
 Four decisions shape the whole CI surface.
 
-1. **Lint and link checks cover documentation and the authored vault families, never the generated testing vaults.** Testing vaults deliberately contain malformed Markdown and links that do not resolve. That breakage is the product: it is the parser bait a plugin developer tests against. Linting it would produce permanent false failures or a growing wall of suppressions that drowns the real signal. Correctness of testing vault content is guaranteed instead by the answer-key and reproducibility gates, whose authority is each vault's `manifest.json`. This is the resolution recorded as E-01 plan decision D1 (docs-plus-authored lint scope).
+1. **Lint and link checks cover documentation and the authored vault families, never the generated testing vaults.** Testing vaults deliberately contain malformed Markdown and links that do not resolve. That breakage is the product: it is the parser bait a plugin developer tests against. Linting it would produce permanent false failures or a growing wall of suppressions that drowns the real signal. Correctness of testing vault content is guaranteed instead by the answer-key and reproducibility gates, whose authority is each vault's `manifest.json`. This is the design principle that scopes lint and links to docs and authored vaults, not generated testing vault content.
 
 2. **Third-party actions are pinned to commit SHAs.** Every non-first-party action reference is pinned to a full commit SHA, not a floating tag like `@v2`. A mutable tag can be repointed at new code after review; a SHA cannot. This matters most for the release action, which runs with `contents: write`.
 

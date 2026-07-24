@@ -21,7 +21,7 @@
 ### Validation
 
 - [ ] `python scripts/verify_manifests.py` passes locally (or is not yet applicable for this change).
-- [ ] CI is green: answer-key assertion, reproducibility check, link resolution, and lint all pass.
+- [ ] CI is green: answer-key assertion, reproducibility check, link resolution, and lint all pass. For authored vault changes, also confirm typed-frontmatter schema validation, privacy scan, and structure check pass.
 
 ### Review notes
 

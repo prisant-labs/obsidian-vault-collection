@@ -37,7 +37,7 @@ const DEFAULT_BATCH = [
     path: 'CODE_OF_CONDUCT.md', model: 'sonnet', review: false,
     role: 'Fast IC', audience: 'community',
     purpose: 'Community behavior standard.',
-    spec: 'Adapt the Contributor Covenant v2.1 structure (Pledge, Standards, Enforcement Responsibilities, Scope, Enforcement, Guidelines, Attribution). Use a placeholder contact of CONTACT-EMAIL for the maintainer to fill in.',
+    spec: 'Adapt the Contributor Covenant v2.1 structure (Pledge, Standards, Enforcement Responsibilities, Scope, Enforcement, Guidelines, Attribution). Route reports to GitHub issues and the repository private vulnerability reporting channel; do not use an email address.',
   },
   {
     path: 'SECURITY.md', model: 'sonnet', review: false,

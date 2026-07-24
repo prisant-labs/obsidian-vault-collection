@@ -18,7 +18,7 @@ There is no backend. Distribution is GitHub (browse, `degit`, and per-vault rele
 |-----------|------|------------|
 | Testing vaults | `testing-vaults/` | Deterministic, answer-keyed vaults (`scale-20/200/2000/20000` today). Vendored output of the generator. |
 | Generator | `scripts/generate_tester_vaults.py` | The source of truth for generated content. Deterministic (base seed 2026). |
-| Validation + orchestration scripts | `scripts/` | `verify_manifests.py` (answer-key assertion) and `orchestration/` (the multi-agent doc harness). |
+| Validation + orchestration scripts | `scripts/` | `verify_manifests.py` (answer-key assertion), `check_links.py` (link resolution), `validate_frontmatter.py` (typed-frontmatter schema), `scan_privacy.py` (privacy scan), `generate_tester_vaults.py` (reproducibility), and `orchestration/` (the multi-agent doc harness). |
 | CI | `.github/workflows/` | Validation on push/PR; release zip building on tag. |
 | Documentation | `docs/`, root `*.md` | Human, architectural, and agentic docs. |
 | Planning | `_local/` (gitignored) | Program-management material; not part of the product. |
@@ -37,7 +37,7 @@ Each testing vault ships a `manifest.json` recording ground-truth counts under O
 
 ### Validation flow (CI)
 
-On push and pull request: markdown lint and local link resolution (docs only, because vault notes deliberately violate lint rules and contain intentionally broken links), the answer-key assertion, and a reproducibility check that regenerates and diffs against the committed tree. On tag: one zip per vault is built and attached to the GitHub Release. Detail: `docs/ci/ci-plan.md`.
+On push and pull request: markdown lint and local link resolution (docs and authored vaults, because testing vault notes deliberately violate lint rules and contain intentionally broken links), the answer-key assertion, and a reproducibility check that regenerates and diffs against the committed tree. On tag: one zip per vault is built and attached to the GitHub Release. Detail: `docs/ci/ci-plan.md`.
 
 ### Distribution flow
 

@@ -11,7 +11,7 @@ Every testing vault ships a machine-readable answer key and is byte-for-byte rep
 <p>
   <img src="https://img.shields.io/badge/status-active-success?style=flat-square" alt="Status: Active">
   <a href="#-license"><img src="https://img.shields.io/badge/license-MIT%20%2B%20CC0-blue?style=flat-square" alt="License: MIT for code, CC0 for content"></a>
-  <a href="https://github.com/prisant-labs/obsidian-vault-collection/releases"><img src="https://img.shields.io/badge/release-v0.3.0-blue?style=flat-square" alt="Latest release v0.3.0"></a>
+  <a href="https://github.com/prisant-labs/obsidian-vault-collection/releases"><img src="https://img.shields.io/badge/release-v1.0.0-blue?style=flat-square" alt="Latest release v1.0.0"></a>
   <a href="#-testing-vaults"><img src="https://img.shields.io/badge/vault%20families-3-brightgreen?style=flat-square" alt="Three vault families"></a>
   <img src="https://img.shields.io/badge/vaults-12-brightgreen?style=flat-square" alt="Twelve vaults">
   <img src="https://img.shields.io/badge/Obsidian-1.9.10%2B-7c3aed?style=flat-square" alt="Obsidian 1.9.10 or later">
@@ -236,7 +236,7 @@ flowchart LR
 
 |  |  |
 |---|---|
-| **Latest release** | [v0.3.0](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.3.0) |
+| **Latest release** | [v1.0.0](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v1.0.0) |
 | **Vault families** | 3 - testing (generated), methodology (authored), role (authored) |
 | **Vaults** | 12 - 4 testing tiers, 4 methodology starters, 4 role starters |
 | **Testing vaults** | `scale-20` / `200` / `2000` / `20000`, each answer-keyed and reproducible |
@@ -281,6 +281,7 @@ Full detail in [`CHANGELOG.md`](CHANGELOG.md).
 
 | Version | Highlights |
 |---|---|
+| [**1.0.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v1.0.0) | First stable release: the public API (directory layout, `-vaults` naming, `manifest.json` schema, degit paths, two-lane CI) declared stable. Release-integrity hardening (release gated on the full gate set, a SHA-pinned release action, a broader privacy scan), the `-vaults` directory rename, and a polished public README. |
 | [**0.3.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.3.0) | The role-vaults release: four hand-authored role and domain starters (Student, Writer/Novelist, Researcher/Academic, Software Developer), each with typed frontmatter and a Bases saved view. The authored-vault CI lane extended to cover role schemas. |
 | [**0.2.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.2.0) | The methodology-starters release: four faithful, minimal PKM method starters (PARA, Zettelkasten, Maps of Content, GTD), plus a second CI lane for authored content (typed-frontmatter validation, a privacy scan, and wikilink resolution). |
 | [**0.1.0**](https://github.com/prisant-labs/obsidian-vault-collection/releases/tag/v0.1.0) | The testing-vault foundation: four deterministic, answer-keyed scale-tier vaults, the generator that is their source of truth, CI validation (answer-key + reproducibility + lint + links), and the tag-based release pipeline. |

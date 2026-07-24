@@ -18,13 +18,13 @@ Do not open a public GitHub issue or pull request for a suspected vulnerability;
 
 Use GitHub's private vulnerability reporting for this repository instead: open the repository's Security tab and select "Report a vulnerability," or go directly to `https://github.com/prisant-labs/obsidian-vault-collection/security/advisories/new`. This creates a private draft security advisory visible only to maintainers until they choose to publish it.
 
-If that path is not available to you, contact the maintainers directly at CONTACT-EMAIL, the same contact used for Code of Conduct reports (see `CODE_OF_CONDUCT.md`).
+If for some reason that path is unavailable to you, open a regular issue that says only that you have a security report to make - with no vulnerability details - and a maintainer will follow up through a private channel.
 
 ## Supported versions
 
 | Version | Supported |
 |---|---|
-| Latest release (currently v0.1.0) | Yes |
+| Latest release (currently v1.0.0) | Yes |
 | Anything older | No |
 
 This project supports only the latest tagged release. As new versions ship, only the newest one is supported; there is no separate security-maintenance branch for older releases.

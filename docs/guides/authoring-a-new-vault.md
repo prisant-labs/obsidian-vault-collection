@@ -62,7 +62,7 @@ Confirm that every difference is one you intended. Unexpected diffs are a signal
 
 ```
 python scripts/generate_tester_vaults.py --out /tmp/regen
-git diff --no-index testing /tmp/regen/testing
+git diff --no-index testing-vaults /tmp/regen/testing-vaults
 ```
 
 The diff must be empty. A non-empty diff means the generator is not deterministic for some input, which breaks the reproducibility guarantee.
