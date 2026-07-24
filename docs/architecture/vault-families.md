@@ -6,13 +6,13 @@
 
 ## The three families
 
-The repository ships two vault families and plans a third.
+The repository ships three vault families.
 
 | Family | Directory | Status | Content source |
 |--------|-----------|--------|---------------|
 | Testing vaults | `testing/` | Shipped (v0.1.0) | Generator (`scripts/generate_tester_vaults.py`) |
 | Methodology vaults | `methodologies/` | Shipped (v0.2.0) | Hand-authored |
-| Role vaults | `roles/` | Planned (v0.3.0) | Hand-authored |
+| Role vaults | `roles/` | Shipped (v0.3.0) | Hand-authored |
 
 All vault content, across all families, is licensed CC0 1.0 Universal (`LICENSE-CONTENT`). That applies to notes, folders, and templates in every family, now and in future releases.
 
@@ -94,15 +94,13 @@ methodologies/<method>/
 
 No `manifest.json`. No numbered edge-case subfolders. No procedurally generated note bodies.
 
-## Role vaults (`roles/`) - planned for v0.3.0
+## Role vaults (`roles/`)
 
 Role vaults are **hand-authored, domain-specific starters** organized around a person's role or life context rather than a PKM method. Where a methodology vault teaches how to organize notes, a role vault gives a realistic starting structure for a specific use case.
 
-The v0.3.0 plan includes four P0 starters: Student, Software Developer, Writer/Novelist, and Personal Life OS. Each will include a realistic folder taxonomy for that role, typed frontmatter schemas where the role implies them, worked sample content using fictional data, and at least one Dataview or Bases view a person in that role would run regularly.
+The v0.3.0 release ships four starters: Student (`roles/student`), Writer/Novelist (`roles/writer`), Researcher/Academic (`roles/researcher`), and Software Developer (`roles/software-developer`). Each includes a realistic folder taxonomy for that role, typed frontmatter schemas where the role implies them (CI-validated), worked sample content using fictional data, and a Bases saved view (a core Obsidian feature, Obsidian 1.9.10 or later) a person in that role would run regularly.
 
 Role vaults are hand-authored for the same reason methodology vaults are: content chosen to demonstrate realistic practice in a domain cannot be produced from a seed.
-
-No role vault has shipped yet. The `roles/` directory will appear once v0.3.0 work begins.
 
 ## Why the families have two CI lanes
 
@@ -139,11 +137,11 @@ Stated plainly: a testing vault is correct when it is a valid and challenging pa
 
 ## Per-family shape at a glance
 
-| Property | Testing vaults | Methodology vaults | Role vaults (planned) |
-|----------|---------------|-------------------|-----------------------|
+| Property | Testing vaults | Methodology vaults | Role vaults |
+|----------|---------------|-------------------|-------------|
 | Content source | Generator script | Hand-authored | Hand-authored |
 | `manifest.json` | Required (answer key) | Never present | Never present |
-| START-HERE note | No (README only) | Yes | Yes (planned) |
+| START-HERE note | No (README only) | Yes | Yes |
 | Worked examples | Procedurally generated | Hand-written for clarity | Hand-written for realism |
 | Frontmatter | Tag-pool driven | Method-appropriate | Role-appropriate |
 | Dangling links | Deliberate (parser bait) | Not present | Not present |
@@ -152,7 +150,7 @@ Stated plainly: a testing vault is correct when it is a valid and challenging pa
 
 ## Licensing
 
-All vault content is CC0 1.0 Universal across every family. The CC0 waiver covers every note, folder, and template in `testing/`, `methodologies/`, and `roles/` (when shipped). The full license text is in [`LICENSE-CONTENT`](../../LICENSE-CONTENT) at the repository root.
+All vault content is CC0 1.0 Universal across every family. The CC0 waiver covers every note, folder, and template in `testing/`, `methodologies/`, and `roles/`. The full license text is in [`LICENSE-CONTENT`](../../LICENSE-CONTENT) at the repository root.
 
 Scripts and CI configuration are MIT (`LICENSE-CODE`). Documentation prose, including this file, is also CC0.
 

@@ -4,10 +4,10 @@ How the Obsidian Vault Collection is put together. This is the spine; deeper top
 
 ## Context
 
-The product is a repository, not a running service. It publishes two families of Obsidian vaults and the tooling that keeps them honest:
+The product is a repository, not a running service. It publishes three families of Obsidian vaults and the tooling that keeps them honest:
 
 - **Plugin developers** consume **testing vaults**: deterministic, answer-keyed vaults with documented edge cases, to assert their plugins against Obsidian's real behavior.
-- **End users** consume **methodology** and **role** starter vaults (later releases): faithful, minimal, worked starting points.
+- **End users** consume **methodology** and **role** starter vaults: faithful, minimal, worked starting points. Methodology starters shipped in v0.2.0; role starters shipped in v0.3.0.
 - **Contributors and AI agents** extend the collection through a validated contribution flow.
 
 There is no backend. Distribution is GitHub (browse, `degit`, and per-vault release zips). A downstream generator and a Claude skill are demand-gated, out-of-tree tracks.
@@ -23,7 +23,7 @@ There is no backend. Distribution is GitHub (browse, `degit`, and per-vault rele
 | Documentation | `docs/`, root `*.md` | Human, architectural, and agentic docs. |
 | Planning | `_local/` (gitignored) | Program-management material; not part of the product. |
 
-Starter families (`methodologies/`, `roles/`) join as later releases and are hand-crafted rather than generated.
+Starter families (`methodologies/`, `roles/`) are hand-crafted rather than generated. The methodology family shipped in v0.2.0; the role family shipped in v0.3.0.
 
 ## Components and key flows
 

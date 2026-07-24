@@ -8,7 +8,7 @@
 
 ## Choose your path
 
-Two vault families live in this repository. They are built and maintained very differently, so the right process depends on which family you are adding to.
+Three vault families live in this repository. They are built and maintained very differently, so the right process depends on which family you are adding to.
 
 | Vault family | Location | Source of truth | Hand-authored? |
 |---|---|---|---|
@@ -119,7 +119,7 @@ Use kebab-case for the slug in all cases.
 
 **1. Open an issue before you start.**
 
-Methodology and role vaults are planned for post-v0.1.0 releases. Open an issue to confirm timing and avoid duplicated effort before writing anything.
+The methodology family shipped in v0.2.0 and the role family shipped in v0.3.0. Opening an issue first is still recommended to confirm scope and avoid duplicated effort before writing anything.
 
 **2. Create the vault folder.**
 
@@ -127,7 +127,7 @@ Create `methodologies/<slug>/` or `roles/<slug>/` at the repository root.
 
 **3. Follow the design standard.**
 
-Every authored vault must include all of the following elements. Missing elements will fail review.
+The elements below are the standard for a methodology vault. A role vault follows the same shape but replaces the canonical-source and independence-statement elements - a role is a person type, not a named method, so it cites no source and needs no independence statement - with a realistic role taxonomy, typed frontmatter for its key note type, and a saved Bases view. See the four role vault READMEs for the role pattern. Missing required elements fail review.
 
 | Required element | Notes |
 |---|---|
