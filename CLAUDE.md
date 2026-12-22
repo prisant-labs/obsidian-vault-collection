@@ -1,10 +1,11 @@
 # CLAUDE.md
 
-Claude-specific overlay for this repository. Read `AGENTS.md` first - it holds the golden rules and layout that apply to every agent. This file adds only what is specific to working here with Claude Code.
+@AGENTS.md
+
+The line above loads `AGENTS.md`, which holds the golden rules, layout, common tasks and contribution flow that apply to every agent. This file adds only what is specific to working here with Claude Code.
 
 ## Start here
 
-- `AGENTS.md` - golden rules, layout, common tasks, contribution flow.
 - `docs/agentic/operating-model.md` - how work is split across Fable (orchestrator), Opus (senior IC), and Sonnet (fast IC), and how the orchestration harness runs.
 - `_local/planning/00_program-index.md` - the program manifest (gitignored; present only in a working checkout that has planning material).
 
